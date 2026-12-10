@@ -128,13 +128,13 @@
  {
   "nom": "NetApp",
   "niveau": "premium",
-  "logo": null,
+  "logo": "netapp.webp",
   "url": ""
  },
  {
   "nom": "Mast",
   "niveau": "premium",
-  "logo": null,
+  "logo": "mast.webp",
   "url": ""
  },
  {
@@ -147,7 +147,7 @@
  {
   "nom": "Damien Jardin",
   "niveau": "premium",
-  "logo": null,
+  "logo": "damien-jardin.webp",
   "url": "",
   "fiche": {
    "activite": "Entretien de jardins, tonte, élagage, débroussaillage",
@@ -158,7 +158,7 @@
  {
   "nom": "Dephys",
   "niveau": "premium",
-  "logo": null,
+  "logo": "dephys.webp",
   "url": ""
  },
  {
@@ -182,7 +182,7 @@
  {
   "nom": "Idealle",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "idealle.webp",
   "url": ""
  },
  {
@@ -218,7 +218,7 @@
  {
   "nom": "Le Hangar Training Escalquens",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "le-hangar-training-escalquens.webp",
   "url": ""
  },
  {
@@ -230,19 +230,19 @@
  {
   "nom": "Au Boulot",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "au-boulot.webp",
   "url": ""
  },
  {
   "nom": "Sol Conseil",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "sol-conseil.webp",
   "url": ""
  },
  {
   "nom": "Mytria",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "mytria.webp",
   "url": ""
  },
  {
@@ -266,13 +266,13 @@
  {
   "nom": "Cuisines Omega",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "cuisines-omega.webp",
   "url": ""
  },
  {
   "nom": "Excédent",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "excedent.webp",
   "url": ""
  },
  {
@@ -314,13 +314,13 @@
  {
   "nom": "O2 Castanet-Tolosan",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "o2-castanet-tolosan.webp",
   "url": ""
  },
  {
   "nom": "Nacejan TP",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "nacejan-tp.webp",
   "url": ""
  },
  {
@@ -332,7 +332,7 @@
  {
   "nom": "Rydge",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "rydge.webp",
   "url": ""
  },
  {
@@ -350,7 +350,7 @@
  {
   "nom": "Groupama Castanet-Tolosan",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "groupama-castanet-tolosan.webp",
   "url": ""
  },
  {
@@ -368,13 +368,13 @@
  {
   "nom": "Copy SLD",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "copy-sld.webp",
   "url": ""
  },
  {
   "nom": "Attila",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "attila.webp",
   "url": ""
  },
  {
@@ -392,7 +392,7 @@
  {
   "nom": "Carrefour City Castanet",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "carrefour-city-castanet.webp",
   "url": ""
  },
  {
@@ -404,13 +404,13 @@
  {
   "nom": "Liechti Plomberie",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "liechti-plomberie.webp",
   "url": ""
  },
  {
   "nom": "Regard",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "regard.webp",
   "url": ""
  },
  {
@@ -422,7 +422,7 @@
  {
   "nom": "Lauragais Motoculture",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "lauragais-motoculture.webp",
   "url": ""
  },
  {
@@ -446,43 +446,43 @@
  {
   "nom": "ECS Saphir",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "ecs-saphir.webp",
   "url": ""
  },
  {
   "nom": "Terres Cuites du Saves",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "terres-cuites-du-saves.webp",
   "url": ""
  },
  {
   "nom": "Bonici Pizza",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "bonici-pizza.webp",
   "url": ""
  },
  {
   "nom": "Ibis Styles Labège",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "ibis-styles-labege.webp",
   "url": ""
  },
  {
   "nom": "Cryo Control",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "cryo-control.webp",
   "url": ""
  },
  {
   "nom": "Les Climaticiens Toulousains",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "les-climaticiens-toulousains.webp",
   "url": ""
  },
  {
   "nom": "Climatopac",
   "niveau": "partenaire",
-  "logo": null,
+  "logo": "climatopac.webp",
   "url": ""
  }
 ]
