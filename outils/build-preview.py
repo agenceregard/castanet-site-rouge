@@ -83,6 +83,12 @@ def strip_js(x):
 sitejs=get(BASE+'/wp-content/themes/acr/assets/js/site.js')[0].decode('utf8','ignore')
 head=strip_js(head); foot=strip_js(foot)
 head=re.sub(r'<link[^>]+(rel=.(?:alternate|EditURI|https://api.w.org/|shortlink|canonical|icon|apple-touch-icon)[^>]*)>','',head)
+# favicon du thème, embarqué dans le fichier (le lien vers le WordPress local ne marcherait pas hors de cette machine)
+import base64 as _b64
+_fav=os.path.join(os.path.dirname(os.path.abspath(__file__)),'wp','wp-content','themes','acr','assets','favicon')
+if os.path.isdir(_fav):
+    _i=lambda f: 'data:image/png;base64,'+_b64.b64encode(open(os.path.join(_fav,f),'rb').read()).decode()
+    head=head.replace('</head>','<link rel="icon" type="image/png" sizes="32x32" href="'+_i('icon-32.png')+'"><link rel="icon" type="image/png" sizes="192x192" href="'+_i('icon-192.png')+'"><link rel="apple-touch-icon" href="'+_i('apple-touch-icon.png')+'"></head>',1)
 data={'pages':pages,'img':{v[0]:v[1] for v in imgs.values()}}
 router='''<script>
 (function(){var D=%s;var main=document.getElementById('main');
