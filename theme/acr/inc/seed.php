@@ -330,7 +330,7 @@ function acr_inscriptions_content() {
  * ceux qui ne sont plus partenaires (récupérables dans Partenaires › Brouillons).
  * Ne tourne qu'une fois par version de la liste : les changements faits ensuite à la main sont gardés.
  */
-define( 'ACR_PARTNERS_VERSION', '2026-27e' );
+define( 'ACR_PARTNERS_VERSION', '2026-27f' );
 function acr_partners_sync() {
 	$list = json_decode( (string) file_get_contents( ACR_DIR . '/data/partners.json' ), true ) ?: array(); // phpcs:ignore
 	$find = function ( $title ) {
