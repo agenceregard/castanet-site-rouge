@@ -312,3 +312,7 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 
 /* Partenaire mis en avant (case « Mettre en avant ») : seul, centré sous le titre du niveau */
 .partners .plogos.pg-une{margin-bottom:12px}
+
+/* Crédit Regard cliquable dans le pied de page */
+.f-legal .credit a{color:inherit;text-decoration:none}
+.f-legal .credit a:hover b,.f-legal .credit a:focus-visible b{text-decoration:underline}

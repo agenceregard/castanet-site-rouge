@@ -25,7 +25,7 @@ $acr_socials = array(
 	<div class="f-legal">
 		<div class="wrap">
 			<nav aria-label="Liens légaux"><?php acr_nav_legal(); ?></nav>
-			<span class="credit">Réalisé avec passion par <b>regard</b></span>
+			<span class="credit">Réalisé avec passion par <a href="https://agenceregard.pro" target="_blank" rel="noopener"><b>regard</b></a></span>
 		</div>
 	</div>
 	<div class="f-name">Avenir Castanéen Rugby</div>
