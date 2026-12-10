@@ -7,14 +7,23 @@
   "fiche": {
    "activite": "Magasin de sport multi-spécialiste",
    "texte": "Le magasin Intersport Toulouse - Labège accueille le public du lundi au samedi. Vêtements, chaussures et matériel pour le running, le fitness, la randonnée, la natation et les sports collectifs.\nRayon cycle complet à l'étage, entretien et réparation de vélos, cordage de raquettes, flocage de maillots. E-réservation et retrait gratuit en magasin.",
-   "adresse": "Parc commercial de l'Innopole (face à Carrefour), Labège"
+   "adresse": "Parc commercial de l'Innopole (face à Carrefour), Labège",
+   "contact": "Hélène Feral (clubs, collectivités, entreprises)",
+   "email": "hferal@intersport-segef.com",
+   "tel": "06 45 02 79 11"
   }
  },
  {
   "nom": "Kappa",
   "url": "https://www.kappa.fr/",
   "niveau": "officiel",
-  "logo": "kappa.webp"
+  "logo": "kappa.webp",
+  "fiche": {
+   "activite": "Équipementier du club, avec Intersport Labège",
+   "contact": "Hélène Feral (Intersport Labège)",
+   "email": "hferal@intersport-segef.com",
+   "tel": "06 45 02 79 11"
+  }
  },
  {
   "nom": "Mairie de Castanet-Tolosan",
@@ -74,56 +83,117 @@
   "nom": "Groupe Alliaserv",
   "url": "",
   "niveau": "majeur",
-  "logo": "groupe-alliaserv.webp"
+  "logo": "groupe-alliaserv.webp",
+  "fiche": {
+   "activite": "BTP",
+   "contact": "Pascal Girault",
+   "adresse": "3 rue Isabelle Eberhardt, 31200 Toulouse",
+   "email": "contact@alliaserv.fr",
+   "tel": "05 61 71 51 14"
+  }
  },
  {
   "nom": "Intermarché Castanet-Tolosan",
   "url": "",
   "niveau": "majeur",
-  "logo": "intermarche-castanet-tolosan.webp"
+  "logo": "intermarche-castanet-tolosan.webp",
+  "fiche": {
+   "activite": "Supermarché",
+   "contact": "Mathieu Lebreton",
+   "adresse": "Centre commercial, route de Labège, 31320 Castanet-Tolosan",
+   "email": "pdv11301@mousquetaires.com",
+   "tel": "05 34 66 79 79"
+  }
  },
  {
   "nom": "Green Energy",
   "url": "https://www.greenenergypv.com/realisations/castanet-2022-05-15-17-56-23.html",
   "niveau": "majeur",
-  "logo": "green-energy.webp"
+  "logo": "green-energy.webp",
+  "fiche": {
+   "activite": "Énergie photovoltaïque",
+   "contact": "Abraham Remache",
+   "adresse": "505 rue Morhange, 31450 Deyme",
+   "email": "ar@greenenergypv.com",
+   "tel": "05 62 72 19 73"
+  }
  },
  {
   "nom": "Citroën Toulouse Montaudran",
   "url": "",
   "niveau": "majeur",
-  "logo": "citroen-toulouse-montaudran.webp"
+  "logo": "citroen-toulouse-montaudran.webp",
+  "fiche": {
+   "activite": "Automobile",
+   "contact": "Laurent Cousin",
+   "adresse": "24 avenue Didier Daurat, 31400 Toulouse",
+   "email": "lcousin@citroen-montaudran.fr",
+   "tel": "05 62 16 65 85"
+  }
  },
  {
   "nom": "Jean Lefebvre",
   "url": "",
   "niveau": "majeur",
-  "logo": "jean-lefebvre.webp"
+  "logo": "jean-lefebvre.webp",
+  "fiche": {
+   "activite": "Travaux publics",
+   "contact": "Marc Langlade",
+   "adresse": "1 rue de la Production, ZI Vic, 31320 Castanet-Tolosan",
+   "email": "marc.langlade@ejl.fr",
+   "tel": "05 62 71 78 78"
+  }
  },
  {
   "nom": "Alter Ego",
   "url": "https://alterego-rh.fr/",
   "niveau": "premium",
-  "logo": "alter-ego.webp"
+  "logo": "alter-ego.webp",
+  "fiche": {
+   "activite": "Travail temporaire et recrutement",
+   "contact": "Charline Lebreton",
+   "adresse": "3 rue Ariane, 31520 Ramonville-Saint-Agne",
+   "email": "clebreton@ae-rh.fr",
+   "tel": "05 82 95 04 05"
+  }
  },
  {
   "nom": "Noguera et Fils",
   "url": "https://nogueraetfils.com/",
   "niveau": "premium",
-  "logo": "noguera-et-fils.webp"
+  "logo": "noguera-et-fils.webp",
+  "fiche": {
+   "activite": "BTP",
+   "contact": "Thibaud Noguéra",
+   "adresse": "6 rue du Développement, 31320 Castanet-Tolosan",
+   "email": "thibaud-noguera@nogueraetfils.com",
+   "tel": "06 03 03 78 94"
+  }
  },
  {
   "nom": "Boucherie Terres d'Oc",
   "url": "",
   "niveau": "premium",
   "logo": "boucherie-charcuterie-traiteur.webp",
-  "ancien_nom": "Boucherie charcuterie traiteur"
+  "ancien_nom": "Boucherie charcuterie traiteur",
+  "fiche": {
+   "activite": "Boucherie, charcuterie, traiteur",
+   "adresse": "4 avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "terredoccastanet31@gmail.com",
+   "tel": "07 82 89 46 52"
+  }
  },
  {
   "nom": "La Compagnie des Déboucheurs",
   "url": "",
   "niveau": "premium",
-  "logo": "la-compagnie-des-deboucheurs.webp"
+  "logo": "la-compagnie-des-deboucheurs.webp",
+  "fiche": {
+   "activite": "Débouchage et assainissement",
+   "contact": "Julien Canezin",
+   "email": "j.canezin@compagnie-deboucheurs.com",
+   "tel": "06 70 89 22 35"
+  }
  },
  {
   "nom": "NetApp",
@@ -135,14 +205,27 @@
   "nom": "Mast",
   "niveau": "premium",
   "logo": "mast.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Fournitures pour collectivités et pros",
+   "contact": "Mélanie Garcia",
+   "adresse": "65 rue du Bolé, 31670 Labège",
+   "email": "m.garcia@mast-collectivites.com",
+   "tel": "06 79 75 60 17"
+  }
  },
  {
-  "nom": "AXA – Richard Saint-Arromas",
+  "nom": "AXA – Richard Saint Arroman",
   "url": "https://agence.axa.fr/distributeur/0004096204",
   "niveau": "premium",
   "logo": "axa.webp",
-  "ancien_nom": "AXA"
+  "ancien_nom": "AXA",
+  "fiche": {
+   "activite": "Assurance · prévoyance et patrimoine",
+   "texte": "Protéger vos projets, préparer votre avenir : un accompagnement familial, expert et de proximité.\nPlus de 10 ans d'expérience. Prévoyance (arrêt de travail, invalidité, décès), santé, épargne, retraite, assurance emprunteur, banque.\nRichard Saint Arroman, agent général AXA, et Enzo Saint Arroman, collaborateur.",
+   "contact": "Richard Saint Arroman (06 43 45 76 93), Enzo Saint Arroman (06 32 50 71 52)",
+   "email": "agence2p.richard.saintarroman@axa.fr"
+  }
  },
  {
   "nom": "Damien Jardin",
@@ -152,134 +235,293 @@
   "fiche": {
    "activite": "Entretien de jardins, tonte, élagage, débroussaillage",
    "texte": "Fidèle soutien de l'ACR, Damien Jardin accompagne le club et son école de rugby.\nBasé à Saint-Orens-de-Gameville, il intervient sur tout le secteur toulousain, du lundi au samedi, auprès des particuliers et des copropriétés : entretien, tonte, élagage et débroussaillage, avec du matériel professionnel. Il assure aussi le broyage et l'évacuation des déchets verts.",
-   "adresse": "Saint-Orens-de-Gameville"
+   "adresse": "Saint-Orens-de-Gameville",
+   "contact": "Damien Aznar",
+   "email": "damienaznarcfa@gmail.com",
+   "tel": "06 69 00 08 83"
   }
  },
  {
   "nom": "Dephys",
   "niveau": "premium",
   "logo": "dephys.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "La propreté à votre service",
+   "contact": "Raphaël de Oliveira (06 27 79 41 59), Théo Faures (07 68 96 96 04)",
+   "email": "raphael.deoliveira@dephys-services.com"
+  }
  },
  {
   "nom": "Stordata",
   "url": "https://www.stordata.fr/",
   "niveau": "premium",
-  "logo": "stordata.webp"
+  "logo": "stordata.webp",
+  "fiche": {
+   "activite": "Technologies de l'information",
+   "contact": "Pascal Fontaine",
+   "email": "pascal.fontaine@stordata.fr",
+   "tel": "06 33 36 71 65"
+  }
  },
  {
   "nom": "Starbat",
   "url": "https://www.starbatiment.fr/",
   "niveau": "partenaire",
-  "logo": "starbat.webp"
+  "logo": "starbat.webp",
+  "fiche": {
+   "activite": "Construction et rénovation",
+   "contact": "Thomas Arcangeli",
+   "adresse": "1 ter rue de l'Industrie, 31320 Castanet-Tolosan",
+   "email": "contact@starbatiment.fr",
+   "tel": "05 61 81 52 50"
+  }
+ },
+ {
+  "nom": "Regard",
+  "niveau": "partenaire",
+  "logo": "regard.webp",
+  "url": "https://agenceregard.pro",
+  "fiche": {
+   "activite": "Agence de communication",
+   "contact": "Charles de Beauregard",
+   "email": "contact@agenceregard.pro",
+   "tel": "06 09 07 87 73"
+  }
  },
  {
   "nom": "Socex",
   "url": "http://www.socex.fr/socex.php",
   "niveau": "partenaire",
-  "logo": "socex.webp"
+  "logo": "socex.webp",
+  "fiche": {
+   "activite": "Service",
+   "contact": "Franck Barbet",
+   "adresse": "2 route d'Escalquens, 31320 Castanet-Tolosan",
+   "email": "franc.barbet@socexpor.fr",
+   "tel": "05 61 27 78 00"
+  }
  },
  {
-  "nom": "Idealle",
+  "nom": "Idéelle",
   "niveau": "partenaire",
-  "logo": "idealle.webp",
-  "url": ""
+  "logo": "ideelle.webp",
+  "url": "",
+  "ancien_nom": "Idealle",
+  "fiche": {
+   "activite": "Agencement",
+   "contact": "Élodie Pemerle",
+   "email": "elodie@ideelle-agencement.fr",
+   "tel": "06 50 08 01 54"
+  }
  },
  {
   "nom": "A+ Glass",
   "url": "https://www.aplusglass.com/",
   "niveau": "partenaire",
-  "logo": "a-glass.webp"
+  "logo": "a-glass.webp",
+  "fiche": {
+   "activite": "Automobile · vitrage",
+   "contact": "Thierry Meyer",
+   "adresse": "265 route de Narbonne, 31400 Toulouse",
+   "email": "thierry.meyer@a+glass.com",
+   "tel": "05 62 17 91 20"
+  }
  },
  {
   "nom": "Imprimerie Delort",
   "url": "https://www.imprimeriedelort.com/",
   "niveau": "partenaire",
-  "logo": "imprimerie-delort.webp"
+  "logo": "imprimerie-delort.webp",
+  "fiche": {
+   "activite": "Imprimerie",
+   "contact": "Denis Thouron",
+   "adresse": "2 rue de l'Industrie, 31320 Castanet-Tolosan",
+   "email": "dthouron@ogham-delort.com",
+   "tel": "06 73 94 98 92"
+  }
  },
  {
   "nom": "Illico Travaux",
   "url": "https://www.illico-travaux.com/",
   "niveau": "partenaire",
-  "logo": "illico-travaux.webp"
+  "logo": "illico-travaux.webp",
+  "fiche": {
+   "activite": "Courtier en travaux",
+   "contact": "Mathieu Marty",
+   "adresse": "3 ter avenue Salvador Allende, 31320 Castanet-Tolosan",
+   "email": "mathieu.marty@illico-travaux.com",
+   "tel": "06 85 03 57 49"
+  }
  },
  {
   "nom": "Service Technic Gaz",
   "url": "https://www.stg-bilotte-chauffagiste31.fr/",
   "niveau": "partenaire",
-  "logo": "service-technic-gaz.webp"
+  "logo": "service-technic-gaz.webp",
+  "fiche": {
+   "activite": "Chauffage, climatisation",
+   "contact": "Bertrand Bilotte",
+   "adresse": "77 route des Pyrénées, 31320 Pechbusque",
+   "email": "bertrandbilotte@gmail.com",
+   "tel": "06 30 07 23 07"
+  }
  },
  {
   "nom": "Vitréal",
   "url": "https://www.vitreal.fr/",
   "niveau": "partenaire",
-  "logo": "vitreal.webp"
+  "logo": "vitreal.webp",
+  "fiche": {
+   "activite": "Menuiseries, pergolas, sur-mesure",
+   "contact": "Laurent Bressan",
+   "adresse": "1 impasse du Rouat, 31190 Auterive",
+   "email": "laurent@vitreal.fr",
+   "tel": "06 25 35 26 86"
+  }
  },
  {
   "nom": "Le Hangar Training Escalquens",
   "niveau": "partenaire",
   "logo": "le-hangar-training-escalquens.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Salle de sport",
+   "contact": "Brice Fischer",
+   "adresse": "448 avenue de Toulouse, 31750 Escalquens",
+   "email": "lehangar2026@gmail.com",
+   "tel": "06 15 85 14 65"
+  }
  },
  {
   "nom": "Infynergie",
   "url": "https://www.infynergie.fr/",
   "niveau": "partenaire",
-  "logo": "infynergie.webp"
+  "logo": "infynergie.webp",
+  "fiche": {
+   "activite": "BTP · énergie",
+   "contact": "Yoann Montassie",
+   "adresse": "6 rue du Développement, 31320 Castanet-Tolosan",
+   "email": "infynergie@gmail.com",
+   "tel": "06 60 68 72 54"
+  }
  },
  {
   "nom": "Au Boulot",
   "niveau": "partenaire",
   "logo": "au-boulot.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Intérim, CDD, CDI (SCOP)",
+   "contact": "Sabine Roosli",
+   "adresse": "51 rue Ampère, 31670 Labège",
+   "email": "sabine.Roosli@scop-au-boulot.com",
+   "tel": "05 67 16 28 20"
+  }
  },
  {
-  "nom": "Sol Conseil",
+  "nom": "SG Conseil",
   "niveau": "partenaire",
-  "logo": "sol-conseil.webp",
-  "url": ""
+  "logo": "sg-conseil.webp",
+  "url": "",
+  "ancien_nom": "Sol Conseil",
+  "fiche": {
+   "activite": "Secrétariat, gestion, conseil RH",
+   "contact": "Séverine Gal",
+   "email": "severine.sgconseil@gmail.com"
+  }
  },
  {
-  "nom": "Mytria",
+  "nom": "Métria",
   "niveau": "partenaire",
-  "logo": "mytria.webp",
-  "url": ""
+  "logo": "metria.webp",
+  "url": "",
+  "ancien_nom": "Mytria",
+  "fiche": {
+   "activite": "Isolation thermique par l'extérieur, combles, planchers",
+   "contact": "Nicolas Bruty",
+   "adresse": "9 rue du Chapitre, 31100 Toulouse",
+   "email": "n.bruty@betmetria.fr",
+   "tel": "06 32 99 29 65"
+  }
  },
  {
   "nom": "Autobilan contrôle technique",
   "url": "https://www.controle-technique-escalquens.fr/",
   "niveau": "partenaire",
-  "logo": "autobilan-controle-technique.webp"
+  "logo": "autobilan-controle-technique.webp",
+  "fiche": {
+   "activite": "Contrôle technique automobile",
+   "contact": "Jonathan Fanara",
+   "adresse": "2B Les Monges, 31450 Deyme",
+   "email": "controletechniquejonathan@gmail.com",
+   "tel": "05 61 45 87 47"
+  }
  },
  {
   "nom": "Le Mas des Canelles",
   "url": "https://lemasdescanelles.fr/",
   "niveau": "partenaire",
-  "logo": "le-mas-des-canelles.webp"
+  "logo": "le-mas-des-canelles.webp",
+  "fiche": {
+   "activite": "Événementiel",
+   "contact": "Anne-Catherine Satgé",
+   "adresse": "Chemin des Canelles, 31320 Castanet-Tolosan",
+   "email": "anne-catherine@miharu.fr",
+   "tel": "05 61 83 88 49"
+  }
  },
  {
   "nom": "Audition Tolosane",
   "url": "https://auditiontolosane.fr/",
   "niveau": "partenaire",
-  "logo": "audition-tolosane.webp"
+  "logo": "audition-tolosane.webp",
+  "fiche": {
+   "activite": "Audioprothésiste",
+   "contact": "Julien Bourdieu",
+   "adresse": "2 rue du Stade, 31320 Castanet-Tolosan",
+   "email": "castanet@auditiontolosane.fr",
+   "tel": "05 61 20 77 71"
+  }
  },
  {
   "nom": "Cuisines Omega",
   "niveau": "partenaire",
   "logo": "cuisines-omega.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Cuisines, dressing, salles de bains, agencement",
+   "contact": "M. Perez",
+   "adresse": "1 La Salle, 11400 Laurabuc",
+   "email": "cuisinesomega7@gmail.com",
+   "tel": "06 42 45 84 56"
+  }
  },
  {
   "nom": "Excédent",
   "niveau": "partenaire",
   "logo": "excedent.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Électroménager et literie",
+   "contact": "Thomas Maury",
+   "adresse": "1 route de Narbonne, 31320 Auzeville-Tolosane",
+   "email": "thomas@excedent.fr",
+   "tel": "06 34 21 30 11"
+  }
  },
  {
   "nom": "Crédit Mutuel",
   "url": "https://www.creditmutuel.fr/fr/particuliers.html",
   "niveau": "partenaire",
-  "logo": "credit-mutuel.webp"
+  "logo": "credit-mutuel.webp",
+  "fiche": {
+   "activite": "Banque",
+   "contact": "Lilian Cohen",
+   "adresse": "37 rue Jean Ingres, 31320 Castanet-Tolosan",
+   "email": "lilian.cohen@creditmutuel.fr",
+   "tel": "05 34 66 62 43"
+  }
  },
  {
   "nom": "JD Bâtiment",
@@ -291,49 +533,104 @@
   "nom": "Kesame Balma",
   "url": "",
   "niveau": "partenaire",
-  "logo": "kesame-balma.webp"
+  "logo": "kesame-balma.webp",
+  "fiche": {
+   "activite": "Courtage en crédits professionnels",
+   "contact": "Frédéric Boyer",
+   "adresse": "76 route de Lavaur, 31130 Balma",
+   "email": "frederic.boyer@fbcf.fr",
+   "tel": "06 51 28 32 43"
+  }
  },
  {
   "nom": "Empruntis",
   "url": "https://www.empruntis.com/agences/courtier-immobilier-toulouse-labege-470.php",
   "niveau": "partenaire",
-  "logo": "empruntis.webp"
+  "logo": "empruntis.webp",
+  "fiche": {
+   "activite": "Courtage en crédit",
+   "contact": "Fabien Sevoz",
+   "adresse": "209 rue Jean Bart, 31670 Labège",
+   "email": "labege@empruntis.com",
+   "tel": "06 63 68 17 31"
+  }
  },
  {
   "nom": "Garage Jarguel",
   "url": "https://www.pagesjaunes.fr/pros/09341802",
   "niveau": "partenaire",
-  "logo": "garage-jarguel.webp"
+  "logo": "garage-jarguel.webp",
+  "fiche": {
+   "activite": "Garage automobile",
+   "contact": "Alex Jarguel",
+   "adresse": "D113 ZA Les Monges, 31450 Deyme",
+   "email": "garageajauto@orange.fr",
+   "tel": "05 34 66 58 04"
+  }
  },
  {
   "nom": "A.T.R.O",
   "url": "https://www.pagesjaunes.fr/pros/62345547",
   "niveau": "partenaire",
-  "logo": "a-t-r-o.webp"
+  "logo": "a-t-r-o.webp",
+  "fiche": {
+   "activite": "Affrètement travaux routiers",
+   "contact": "Laurent Pech",
+   "adresse": "21 rue de Latécoère, 31600 Muret",
+   "email": "lpech@atro31.com",
+   "tel": "07 82 03 05 03"
+  }
  },
  {
   "nom": "O2 Castanet-Tolosan",
   "niveau": "partenaire",
   "logo": "o2-castanet-tolosan.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Services à domicile",
+   "contact": "Mélanie Bottier",
+   "adresse": "15 avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "castanet.@o2.fr",
+   "tel": "06 61 48 41 74"
+  }
  },
  {
   "nom": "Nacejan TP",
   "niveau": "partenaire",
   "logo": "nacejan-tp.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Travaux publics · aménagements extérieurs",
+   "contact": "Anthony Solle",
+   "adresse": "1071 route du Volvestre, 31310 Castagnac",
+   "email": "nacejantp@gmail.com"
+  }
  },
  {
   "nom": "Mareti",
   "url": "https://www.pagesjaunes.fr/siret/98218560500010",
   "niveau": "partenaire",
-  "logo": "mareti.webp"
+  "logo": "mareti.webp",
+  "fiche": {
+   "activite": "Boulangerie, pâtisserie artisanale",
+   "contact": "Vincent Trémoulet",
+   "adresse": "14 avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "vincent.tremoulet@wanadoo.fr",
+   "tel": "05 61 27 76 92"
+  }
  },
  {
   "nom": "Rydge",
   "niveau": "partenaire",
   "logo": "rydge.webp",
-  "url": ""
+  "url": "https://www.rydge.fr",
+  "fiche": {
+   "activite": "Expertise comptable, conseil",
+   "contact": "Thierry Augarde",
+   "adresse": "224 rue Carmin, 31670 Labège",
+   "email": "taugarde@rydge.fr",
+   "tel": "06 63 16 59 51"
+  }
  },
  {
   "nom": "Cegetp",
@@ -345,133 +642,271 @@
   "nom": "KB Immo 31",
   "url": "https://www.kbimmo31.fr/",
   "niveau": "partenaire",
-  "logo": "kb-immo-31.webp"
+  "logo": "kb-immo-31.webp",
+  "fiche": {
+   "activite": "Immobilier",
+   "contact": "Aurélie Revel-Henrio",
+   "adresse": "4 place Richard, 31320 Castanet-Tolosan",
+   "email": "aurelie.henrio@kbimmo31.fr",
+   "tel": "05 61 20 41 52"
+  }
  },
  {
   "nom": "Groupama Castanet-Tolosan",
   "niveau": "partenaire",
   "logo": "groupama-castanet-tolosan.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Assurance",
+   "contact": "Mathilde Milan",
+   "adresse": "Avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "mathilde.milan@groupama-oc.com",
+   "tel": "06 31 00 41 14"
+  }
  },
  {
   "nom": "SG Courtois",
   "url": "https://banque.sg.fr/fr/regions/courtois/",
   "niveau": "partenaire",
-  "logo": "sg-courtois.webp"
+  "logo": "sg-courtois.webp",
+  "fiche": {
+   "activite": "Banque",
+   "contact": "Alexandre Da Silva",
+   "adresse": "47 bis avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "alexandre.da-silva@socgen.com",
+   "tel": "05 16 57 77 10"
+  }
  },
  {
   "nom": "Castanet Optique",
   "url": "https://www.castanetoptique.fr/",
   "niveau": "partenaire",
-  "logo": "castanet-optique.webp"
+  "logo": "castanet-optique.webp",
+  "fiche": {
+   "activite": "Opticien",
+   "contact": "Jean-François Pacouil",
+   "adresse": "17 avenue de Toulouse, 31320 Castanet-Tolosan",
+   "email": "jf.pacouil@laposte.net",
+   "tel": "05 61 27 89 09"
+  }
  },
  {
-  "nom": "Copy SLD",
+  "nom": "Copy Sud",
   "niveau": "partenaire",
-  "logo": "copy-sld.webp",
-  "url": ""
+  "logo": "copy-sud.webp",
+  "url": "",
+  "ancien_nom": "Copy SLD",
+  "fiche": {
+   "activite": "Impression et reprographie",
+   "contact": "Florian Frau",
+   "adresse": "21 avenue Marcel Dassault, 31500 Toulouse",
+   "email": "florian.frau@copysud.fr",
+   "tel": "07 57 76 85 83"
+  }
  },
  {
   "nom": "Attila",
   "niveau": "partenaire",
   "logo": "attila.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Réparation et entretien de toitures",
+   "contact": "Maxime de Bodinat",
+   "adresse": "1 ter rue de l'Industrie, 31320 Castanet-Tolosan",
+   "email": "mdebodinat@attila.fr",
+   "tel": "06 58 67 93 19"
+  }
  },
  {
   "nom": "Jean Latour",
   "url": "https://www.jean-latour.com/",
   "niveau": "partenaire",
-  "logo": "jean-latour.webp"
+  "logo": "jean-latour.webp",
+  "fiche": {
+   "activite": "Peinture · depuis 1920",
+   "contact": "Mathias Martin",
+   "adresse": "4 avenue des Crêtes, 31520 Ramonville-Saint-Agne",
+   "email": "m.martin@jean-latour.com",
+   "tel": "09 67 11 75 68"
+  }
  },
  {
   "nom": "Olives Castanet",
   "url": "https://www.instagram.com/olives_castanet/",
   "niveau": "partenaire",
-  "logo": "olives-castanet.webp"
+  "logo": "olives-castanet.webp",
+  "fiche": {
+   "activite": "Café, restaurant",
+   "contact": "Manon Lapasset",
+   "adresse": "20 avenue du Lauragais, 31320 Castanet-Tolosan",
+   "email": "manon.lapasset@hotmail.fr",
+   "tel": "05 61 47 51 23"
+  }
  },
  {
   "nom": "Carrefour City Castanet",
   "niveau": "partenaire",
   "logo": "carrefour-city-castanet.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Supérette de proximité",
+   "texte": "Ouvert du lundi au samedi de 7 h à 21 h et le dimanche de 8 h à 20 h.\nServices : point relais colis (Pickup, Colissimo, Chronopost, DPD), Uber Eats, Too Good To Go.",
+   "adresse": "3 avenue du Lauragais, 31320 Castanet-Tolosan",
+   "tel": "05 62 71 08 74"
+  }
  },
  {
   "nom": "Couret Voyages",
   "url": "http://www.couretvoyages.com/",
   "niveau": "partenaire",
-  "logo": "couret-voyages.webp"
+  "logo": "couret-voyages.webp",
+  "fiche": {
+   "activite": "Transport de voyageurs",
+   "contact": "Jean-Marc Couret",
+   "adresse": "104 route d'Espagne, 31120 Portet-sur-Garonne",
+   "email": "portet@couretvoyages.com",
+   "tel": "06 80 25 05 32"
+  }
  },
  {
   "nom": "Liechti Plomberie",
   "niveau": "partenaire",
   "logo": "liechti-plomberie.webp",
-  "url": ""
- },
- {
-  "nom": "Regard",
-  "niveau": "partenaire",
-  "logo": "regard.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Plomberie",
+   "contact": "Clément Liechti",
+   "adresse": "32 rue Matabiau, 31000 Toulouse",
+   "email": "liechtiplomberie@gmail.com",
+   "tel": "06 31 37 52 30"
+  }
  },
  {
   "nom": "Majie",
   "url": "https://majie.pro/",
   "niveau": "partenaire",
-  "logo": "majie.webp"
+  "logo": "majie.webp",
+  "fiche": {
+   "activite": "Télécom · alarme, vidéosurveillance, interphonie",
+   "texte": "À domicile aussi, jouez la défense ! Une entreprise locale pour protéger votre maison et ce qui compte vraiment, pour les pros et les particuliers.",
+   "adresse": "Castanet-Tolosan",
+   "tel": "05 32 09 40 95"
+  }
  },
  {
   "nom": "Lauragais Motoculture",
   "niveau": "partenaire",
   "logo": "lauragais-motoculture.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Motoculture",
+   "contact": "David Monnier",
+   "adresse": "2 chemin des Monges, 31450 Deyme",
+   "email": "contact@lauragais-motoculture.fr",
+   "tel": "05 62 57 06 03"
+  }
  },
  {
   "nom": "Les Bois du Midi",
   "url": "https://www.lesboisdumidi.com/",
   "niveau": "partenaire",
-  "logo": "les-bois-du-midi.webp"
+  "logo": "les-bois-du-midi.webp",
+  "fiche": {
+   "activite": "BTP · bois",
+   "contact": "Marc Rivière",
+   "adresse": "4252 route de Baziège, La Lauragaise, 31670 Labège",
+   "tel": "06 82 15 33 12"
+  }
  },
  {
   "nom": "France Signalétique",
   "url": "https://francesignaletique.fr/",
   "niveau": "partenaire",
-  "logo": "france-signaletique.webp"
+  "logo": "france-signaletique.webp",
+  "fiche": {
+   "activite": "Signalétique",
+   "contact": "Maël Varennes",
+   "adresse": "737 rue de l'Hers, 31750 Escalquens",
+   "email": "mael.varennes@francesignaletique.fr",
+   "tel": "06 59 71 02 46"
+  }
  },
  {
   "nom": "Marie Koller Lunetier",
   "url": "https://www.mariekollerlunetier.com/",
   "niveau": "partenaire",
-  "logo": "marie-koller-lunetier.webp"
+  "logo": "marie-koller-lunetier.webp",
+  "fiche": {
+   "activite": "Opticien lunetier",
+   "contact": "Christophe Lagarrigue",
+   "adresse": "4 avenue du Lauragais, 31320 Castanet-Tolosan",
+   "email": "mariekollerlunetier@gmal.com",
+   "tel": "05 61 81 77 24"
+  }
  },
  {
   "nom": "ECS Saphir",
   "niveau": "partenaire",
   "logo": "ecs-saphir.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Auto-école",
+   "contact": "Alexandre Bellur",
+   "email": "alexandre.ecsaphir@gmail.com",
+   "tel": "06 75 99 41 13"
+  }
  },
  {
   "nom": "Terres Cuites du Saves",
   "niveau": "partenaire",
   "logo": "terres-cuites-du-saves.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Tuiles et briques en terre cuite",
+   "contact": "Denis Bazin",
+   "adresse": "Le Couzin, 31470 Empeaux",
+   "email": "denis.bazin@terrescuitesdusaves.com",
+   "tel": "06 16 90 64 44"
+  }
  },
  {
   "nom": "Bonici Pizza",
   "niveau": "partenaire",
   "logo": "bonici-pizza.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Pizzeria",
+   "contact": "Luc Tonon",
+   "adresse": "112 avenue du Lauragais, 31320 Castanet-Tolosan",
+   "email": "luctoto@gmail.com",
+   "tel": "05 61 34 17 74"
+  }
  },
  {
   "nom": "Ibis Styles Labège",
   "niveau": "partenaire",
   "logo": "ibis-styles-labege.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Hôtellerie",
+   "contact": "Charles Noblet",
+   "adresse": "120 rue Garance, 31677 Labège",
+   "email": "charles.noblet@accor.com",
+   "tel": "06 43 50 15 55"
+  }
  },
  {
   "nom": "Cryo Control",
   "niveau": "partenaire",
   "logo": "cryo-control.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Santé sport · cryothérapie",
+   "contact": "Bertrand Avignon",
+   "adresse": "Rue de l'Industrie, 31320 Castanet-Tolosan",
+   "email": "bertrand@cryocontrol.fr",
+   "tel": "08 11 38 60 50"
+  }
  },
  {
   "nom": "Les Climaticiens Toulousains",
@@ -483,6 +918,13 @@
   "nom": "Climatopac",
   "niveau": "partenaire",
   "logo": "climatopac.webp",
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Climatisation et pompes à chaleur",
+   "contact": "Antony Bouteiller",
+   "adresse": "6 route d'Espagne, 31000 Toulouse",
+   "email": "contact@climatopac.fr",
+   "tel": "06 85 21 39 33"
+  }
  }
 ]

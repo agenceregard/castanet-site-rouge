@@ -63,6 +63,7 @@ function acr_partenaire_box( $post ) {
 function acr_fiche_fields() {
 	return array(
 		'acr_activite'   => array( 'Activité (une ligne)', 'text' ),
+		'acr_contact'    => array( 'Contact', 'text' ),
 		'acr_texte'      => array( 'Présentation', 'textarea' ),
 		'acr_adresse'    => array( 'Adresse', 'text' ),
 		'acr_tel'        => array( 'Téléphone', 'text' ),

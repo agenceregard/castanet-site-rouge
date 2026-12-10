@@ -70,9 +70,9 @@
 			txt('.fiche-niv', d.niveau); txt('h2', d.nom); txt('.fiche-act', d.activite);
 			var t = q('.fiche-txt'); t.innerHTML = ''; (d.texte || '').split(/\n+/).forEach(function (l) { if (l.trim()) { var p = document.createElement('p'); p.textContent = l; t.appendChild(p); } }); t.hidden = !d.texte;
 			var ul = q('.fiche-infos'); ul.innerHTML = '';
-			[['adresse', 'Adresse'], ['tel', 'Téléphone'], ['email', 'E-mail']].forEach(function (f) {
+			[['contact', 'Contact'], ['adresse', 'Adresse'], ['tel', 'Téléphone'], ['email', 'E-mail']].forEach(function (f) {
 				if (!d[f[0]]) return; var li = document.createElement('li'), b = document.createElement('b'); b.textContent = f[1];
-				var v = f[0] === 'adresse' ? document.createElement('span') : document.createElement('a');
+				var v = (f[0] === 'adresse' || f[0] === 'contact') ? document.createElement('span') : document.createElement('a');
 				v.textContent = d[f[0]]; if (f[0] === 'tel') v.href = 'tel:' + d.tel.replace(/[^0-9+]/g, ''); if (f[0] === 'email') v.href = 'mailto:' + d.email;
 				li.appendChild(b); li.appendChild(v); ul.appendChild(li);
 			}); ul.hidden = !ul.children.length;
