@@ -330,7 +330,7 @@ function acr_inscriptions_content() {
  * ceux qui ne sont plus partenaires (récupérables dans Partenaires › Brouillons).
  * Ne tourne qu'une fois par version de la liste : les changements faits ensuite à la main sont gardés.
  */
-define( 'ACR_PARTNERS_VERSION', '2026-27d' );
+define( 'ACR_PARTNERS_VERSION', '2026-27e' );
 function acr_partners_sync() {
 	$list = json_decode( (string) file_get_contents( ACR_DIR . '/data/partners.json' ), true ) ?: array(); // phpcs:ignore
 	$find = function ( $title ) {
@@ -351,6 +351,7 @@ function acr_partners_sync() {
 			$new++;
 		}
 		update_post_meta( $id, 'acr_niveau', $p['niveau'] );
+		if ( isset( $p['une'] ) ) { update_post_meta( $id, 'acr_une', $p['une'] ? '1' : '0' ); }
 		if ( ! empty( $p['url'] ) && '' === (string) get_post_meta( $id, 'acr_url', true ) ) { update_post_meta( $id, 'acr_url', $p['url'] ); }
 		foreach ( (array) ( $p['fiche'] ?? array() ) as $fk => $fv ) {
 			if ( '' === (string) get_post_meta( $id, 'acr_' . $fk, true ) ) { update_post_meta( $id, 'acr_' . $fk, $fv ); }

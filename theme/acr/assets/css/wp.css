@@ -309,3 +309,6 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 .fiche-av{margin:14px 0 0;font-weight:700;color:var(--red)}
 .fiche-go{margin:20px 0 0}
 .fiche-dlg [hidden]{display:none!important}
+
+/* Partenaire mis en avant (case « Mettre en avant ») : seul, centré sous le titre du niveau */
+.partners .plogos.pg-une{margin-bottom:12px}

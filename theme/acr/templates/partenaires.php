@@ -15,7 +15,16 @@ while ( have_posts() ) :
 		foreach ( acr_niveaux_partenaires() as $niv => $label ) {
 			$list = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ), 'meta_key' => 'acr_niveau', 'meta_value' => $niv ) );
 			if ( ! $list ) { continue; }
-			echo '<h2 class="s-title p-group">' . esc_html( $label ) . '</h2><div class="plogos ' . esc_attr( $cls[ $niv ] ?? 'pg-part' ) . '">';
+			echo '<h2 class="s-title p-group">' . esc_html( $label ) . '</h2>';
+			// Partenaires mis en avant : seuls, centrés, sous le titre du niveau.
+			$une  = array_filter( $list, function ( $p ) { return '1' === get_post_meta( $p->ID, 'acr_une', true ); } );
+			$list = array_diff_key( $list, $une );
+			if ( $une ) {
+				echo '<div class="plogos pg-une ' . esc_attr( $cls[ $niv ] ?? 'pg-part' ) . '">';
+				foreach ( $une as $p ) { echo acr_partner_tile( $p ); } // phpcs:ignore
+				echo '</div>';
+			}
+			echo '<div class="plogos ' . esc_attr( $cls[ $niv ] ?? 'pg-part' ) . '">';
 			foreach ( $list as $p ) {
 				echo acr_partner_tile( $p ); // phpcs:ignore
 			}

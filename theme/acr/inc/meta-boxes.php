@@ -51,6 +51,7 @@ function acr_partenaire_box( $post ) {
 	echo '<p><label><strong>Lien vers le site du partenaire</strong><br><input type="url" class="widefat" name="acr_url" value="' . esc_attr( get_post_meta( $post->ID, 'acr_url', true ) ) . '" placeholder="https://"></label></p>';
 	$b = get_post_meta( $post->ID, 'acr_bandeau', true );
 	echo '<p><label><input type="checkbox" name="acr_bandeau" value="1"' . checked( '' === $b || '1' === $b, true, false ) . '> Afficher dans le bandeau défilant de l\'accueil (partenaires officiels, institutionnels et majors uniquement)</label></p>';
+	echo '<p><label><input type="checkbox" name="acr_une" value="1"' . checked( '1', get_post_meta( $post->ID, 'acr_une', true ), false ) . '> Mettre en avant : seul, centré, en tête de son niveau sur la page Partenaires</label></p>';
 	echo '<hr><p><strong>Fiche affichée au clic sur le logo</strong></p>';
 	foreach ( acr_fiche_fields() as $k => $f ) {
 		$v = get_post_meta( $post->ID, $k, true );
@@ -108,6 +109,7 @@ add_action( 'save_post', function ( $post_id ) {
 		update_post_meta( $post_id, 'acr_niveau', array_key_exists( $g( 'acr_niveau' ), acr_niveaux_partenaires() ) ? $g( 'acr_niveau' ) : 'partenaire' );
 		update_post_meta( $post_id, 'acr_url', isset( $_POST['acr_url'] ) ? esc_url_raw( wp_unslash( $_POST['acr_url'] ) ) : '' );
 		update_post_meta( $post_id, 'acr_bandeau', isset( $_POST['acr_bandeau'] ) ? '1' : '0' );
+		update_post_meta( $post_id, 'acr_une', isset( $_POST['acr_une'] ) ? '1' : '0' );
 		foreach ( acr_fiche_fields() as $k => $f ) {
 			update_post_meta( $post_id, $k, isset( $_POST[ $k ] ) ? ( 'textarea' === $f[1] ? sanitize_textarea_field( wp_unslash( $_POST[ $k ] ) ) : sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) ) : '' );
 		}
