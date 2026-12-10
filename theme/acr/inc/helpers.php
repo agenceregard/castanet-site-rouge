@@ -132,3 +132,24 @@ function acr_org_banner() {
 	echo '<span class="ob-logo"><img src="' . esc_url( ACR_URI . '/assets/img/logo-rouge.png' ) . '" width="360" height="360" alt="Avenir Castanéen Rugby"></span>';
 	echo '<span class="ob-side ob-r" aria-hidden="true">' . $bands . '</span></div>'; // phpcs:ignore
 }
+
+
+/**
+ * Logo de partenaire cliquable : ouvre la fiche (pop-up) au lieu du site.
+ * Sans JavaScript, le lien mène au site du partenaire s'il y en a un.
+ */
+function acr_partner_tile( $p, $size = 'medium', $hidden = false ) {
+	$title = get_the_title( $p );
+	$url   = get_post_meta( $p->ID, 'acr_url', true );
+	$niv   = acr_niveaux_partenaires()[ get_post_meta( $p->ID, 'acr_niveau', true ) ] ?? '';
+	$img   = has_post_thumbnail( $p ) ? get_the_post_thumbnail( $p, $size, array( 'alt' => $hidden ? '' : $title, 'loading' => 'lazy' ) ) : '<b>' . esc_html( $title ) . '</b>';
+	$data  = array( 'nom' => $title, 'niveau' => $niv, 'logo' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'medium' ) : '', 'url' => $url );
+	foreach ( array_keys( acr_fiche_fields() ) as $k ) { $data[ substr( $k, 4 ) ] = (string) get_post_meta( $p->ID, $k, true ); }
+	$attr = ' class="pfiche" data-fiche="' . esc_attr( wp_json_encode( $data ) ) . '" title="' . esc_attr( $title ) . '"' . ( $hidden ? ' aria-hidden="true" tabindex="-1"' : ' aria-haspopup="dialog"' );
+	return '<a href="' . esc_url( $url ?: '#fiche' ) . '"' . $attr . '>' . $img . '</a>';
+}
+
+/** Fenêtre de fiche partenaire, une seule par page (remplie en JavaScript). */
+add_action( 'wp_footer', function () {
+	echo '<dialog id="acr-fiche" class="fiche-dlg" aria-labelledby="acr-fiche-t"><div class="fiche-in"><button type="button" class="fiche-x" aria-label="Fermer">&times;</button><div class="fiche-logo"></div><p class="fiche-niv"></p><h2 id="acr-fiche-t"></h2><p class="fiche-act"></p><div class="fiche-txt"></div><ul class="fiche-infos"></ul><p class="fiche-av"></p><p class="fiche-go"><a class="btn" target="_blank" rel="noopener">Voir le site internet</a></p></div></dialog>';
+} );

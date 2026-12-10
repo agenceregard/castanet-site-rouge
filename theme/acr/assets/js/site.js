@@ -58,6 +58,30 @@
 		if (tx === null) return; var sw = tmSwitch(); var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
 		if (sw && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) tmShow(sw, tmCur(sw) + (dx < 0 ? 1 : -1));
 	}, { passive: true });
+	// Fiche partenaire : un clic sur un logo ouvre une petite fiche au lieu du site.
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('.pfiche'); var dlg = document.getElementById('acr-fiche');
+		if (a && dlg && dlg.showModal) {
+			e.preventDefault();
+			var d = {}; try { d = JSON.parse(a.getAttribute('data-fiche')); } catch (x) {}
+			var q = function (s) { return dlg.querySelector(s); }, txt = function (s, v) { var el = q(s); el.textContent = v || ''; el.hidden = !v; };
+			q('.fiche-logo').innerHTML = ''; q('.fiche-logo').hidden = !d.logo;
+			if (d.logo) { var im = new Image(); im.src = d.logo; im.alt = ''; q('.fiche-logo').appendChild(im); }
+			txt('.fiche-niv', d.niveau); txt('h2', d.nom); txt('.fiche-act', d.activite);
+			var t = q('.fiche-txt'); t.innerHTML = ''; (d.texte || '').split(/\n+/).forEach(function (l) { if (l.trim()) { var p = document.createElement('p'); p.textContent = l; t.appendChild(p); } }); t.hidden = !d.texte;
+			var ul = q('.fiche-infos'); ul.innerHTML = '';
+			[['adresse', 'Adresse'], ['tel', 'Téléphone'], ['email', 'E-mail']].forEach(function (f) {
+				if (!d[f[0]]) return; var li = document.createElement('li'), b = document.createElement('b'); b.textContent = f[1];
+				var v = f[0] === 'adresse' ? document.createElement('span') : document.createElement('a');
+				v.textContent = d[f[0]]; if (f[0] === 'tel') v.href = 'tel:' + d.tel.replace(/[^0-9+]/g, ''); if (f[0] === 'email') v.href = 'mailto:' + d.email;
+				li.appendChild(b); li.appendChild(v); ul.appendChild(li);
+			}); ul.hidden = !ul.children.length;
+			txt('.fiche-av', d.avantage ? 'Avantage licenciés : ' + d.avantage : '');
+			var go = q('.fiche-go'); go.hidden = !d.url; if (d.url) go.querySelector('a').href = d.url;
+			dlg.showModal(); return;
+		}
+		if (dlg && dlg.open && (e.target === dlg || (e.target.closest && e.target.closest('.fiche-x')))) dlg.close();
+	});
 	// Compte à rebours
 	var nc = document.querySelector('.next-card[data-kickoff]');
 	if (nc) {

@@ -123,10 +123,7 @@ if ( $logos ) :
 		<?php
 		foreach ( array( 0, 1 ) as $copy ) {
 			foreach ( $logos as $p ) {
-				$url = get_post_meta( $p->ID, 'acr_url', true );
-				$img = get_the_post_thumbnail( $p, 'medium', array( 'alt' => $copy ? '' : get_the_title( $p ), 'loading' => 'lazy' ) );
-				$hid = $copy ? ' aria-hidden="true" tabindex="-1"' : '';
-				echo $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener" title="' . esc_attr( get_the_title( $p ) ) . '"' . $hid . '>' . $img . '</a>' : '<span title="' . esc_attr( get_the_title( $p ) ) . '"' . ( $copy ? ' aria-hidden="true"' : '' ) . '>' . $img . '</span>'; // phpcs:ignore
+				echo acr_partner_tile( $p, 'medium', (bool) $copy ); // phpcs:ignore
 			}
 		}
 		?>

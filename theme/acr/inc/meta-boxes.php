@@ -51,7 +51,24 @@ function acr_partenaire_box( $post ) {
 	echo '<p><label><strong>Lien vers le site du partenaire</strong><br><input type="url" class="widefat" name="acr_url" value="' . esc_attr( get_post_meta( $post->ID, 'acr_url', true ) ) . '" placeholder="https://"></label></p>';
 	$b = get_post_meta( $post->ID, 'acr_bandeau', true );
 	echo '<p><label><input type="checkbox" name="acr_bandeau" value="1"' . checked( '' === $b || '1' === $b, true, false ) . '> Afficher dans le bandeau défilant de l\'accueil (partenaires officiels, institutionnels et majors uniquement)</label></p>';
-	echo '<p class="description">Le logo se choisit dans le bloc « Logo ». L\'ordre se règle dans « Attributs » (plus petit = plus haut).</p>';
+	echo '<hr><p><strong>Fiche affichée au clic sur le logo</strong></p>';
+	foreach ( acr_fiche_fields() as $k => $f ) {
+		$v = get_post_meta( $post->ID, $k, true );
+		echo '<p><label>' . esc_html( $f[0] ) . '<br>' . ( 'textarea' === $f[1] ? '<textarea class="widefat" rows="5" name="' . esc_attr( $k ) . '">' . esc_textarea( $v ) . '</textarea>' : '<input type="text" class="widefat" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">' ) . '</label></p>';
+	}
+	echo '<p class="description">Le logo se choisit dans le bloc « Logo ». L\'ordre se règle dans « Attributs » (plus petit = plus haut). Les champs vides ne s\'affichent pas dans la fiche.</p>';
+}
+
+/** Champs de la fiche partenaire (pop-up). */
+function acr_fiche_fields() {
+	return array(
+		'acr_activite'   => array( 'Activité (une ligne)', 'text' ),
+		'acr_texte'      => array( 'Présentation', 'textarea' ),
+		'acr_adresse'    => array( 'Adresse', 'text' ),
+		'acr_tel'        => array( 'Téléphone', 'text' ),
+		'acr_email'      => array( 'E-mail', 'text' ),
+		'acr_avantage'   => array( 'Avantage licenciés (carte Club des partenaires)', 'text' ),
+	);
 }
 
 function acr_page_box( $post ) {
@@ -90,6 +107,9 @@ add_action( 'save_post', function ( $post_id ) {
 		update_post_meta( $post_id, 'acr_niveau', array_key_exists( $g( 'acr_niveau' ), acr_niveaux_partenaires() ) ? $g( 'acr_niveau' ) : 'partenaire' );
 		update_post_meta( $post_id, 'acr_url', isset( $_POST['acr_url'] ) ? esc_url_raw( wp_unslash( $_POST['acr_url'] ) ) : '' );
 		update_post_meta( $post_id, 'acr_bandeau', isset( $_POST['acr_bandeau'] ) ? '1' : '0' );
+		foreach ( acr_fiche_fields() as $k => $f ) {
+			update_post_meta( $post_id, $k, isset( $_POST[ $k ] ) ? ( 'textarea' === $f[1] ? sanitize_textarea_field( wp_unslash( $_POST[ $k ] ) ) : sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) ) : '' );
+		}
 	}
 	if ( 'page' === $pt ) {
 		update_post_meta( $post_id, 'acr_equipe', $g( 'acr_equipe' ) );

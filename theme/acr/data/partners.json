@@ -3,7 +3,12 @@
   "nom": "Intersport Labège",
   "url": "",
   "niveau": "officiel",
-  "logo": "intersport-labege.webp"
+  "logo": "intersport-labege.webp",
+  "fiche": {
+   "activite": "Magasin de sport multi-spécialiste",
+   "texte": "Le magasin Intersport Toulouse - Labège accueille le public du lundi au samedi. Vêtements, chaussures et matériel pour le running, le fitness, la randonnée, la natation et les sports collectifs.\nRayon cycle complet à l'étage, entretien et réparation de vélos, cordage de raquettes, flocage de maillots. E-réservation et retrait gratuit en magasin.",
+   "adresse": "Parc commercial de l'Innopole (face à Carrefour), Labège"
+  }
  },
  {
   "nom": "Kappa",
@@ -143,7 +148,12 @@
   "nom": "Damien Jardin",
   "niveau": "premium",
   "logo": null,
-  "url": ""
+  "url": "",
+  "fiche": {
+   "activite": "Entretien de jardins, tonte, élagage, débroussaillage",
+   "texte": "Fidèle soutien de l'ACR, Damien Jardin accompagne le club et son école de rugby.\nBasé à Saint-Orens-de-Gameville, il intervient sur tout le secteur toulousain, du lundi au samedi, auprès des particuliers et des copropriétés : entretien, tonte, élagage et débroussaillage, avec du matériel professionnel. Il assure aussi le broyage et l'évacuation des déchets verts.",
+   "adresse": "Saint-Orens-de-Gameville"
+  }
  },
  {
   "nom": "Dephys",

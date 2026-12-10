@@ -17,9 +17,7 @@ while ( have_posts() ) :
 			if ( ! $list ) { continue; }
 			echo '<h2 class="s-title p-group">' . esc_html( $label ) . '</h2><div class="plogos ' . esc_attr( $cls[ $niv ] ?? 'pg-part' ) . '">';
 			foreach ( $list as $p ) {
-				$url = get_post_meta( $p->ID, 'acr_url', true );
-				$img = has_post_thumbnail( $p ) ? get_the_post_thumbnail( $p, 'medium', array( 'alt' => get_the_title( $p ), 'loading' => 'lazy' ) ) : '<b>' . esc_html( get_the_title( $p ) ) . '</b>';
-				echo $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener" title="' . esc_attr( get_the_title( $p ) ) . '">' . $img . '</a>' : '<span title="' . esc_attr( get_the_title( $p ) ) . '">' . $img . '</span>'; // phpcs:ignore
+				echo acr_partner_tile( $p ); // phpcs:ignore
 			}
 			echo '</div>';
 		}

@@ -264,7 +264,7 @@ function acr_seed_menus( $ids ) {
 	$kids = function ( $paths ) use ( $pid ) {
 		$out = array();
 		foreach ( $paths as $path => $title ) {
-			if ( $pid( $path ) ) { $out[] = array( 'title' => $title ?: get_the_title( $pid( $path ) ), 'page' => $pid( $path ) ); }
+			if ( $pid( $path ) && 'publish' === get_post_status( $pid( $path ) ) ) { $out[] = array( 'title' => $title ?: get_the_title( $pid( $path ) ), 'page' => $pid( $path ) ); }
 		}
 		return $out;
 	};
@@ -284,7 +284,7 @@ function acr_seed_menus( $ids ) {
 	$rejoindre = acr_opt( 'rejoindre_url' );
 	$make( 'Menu droite', 'droite', array(
 		array( 'title' => 'EDR', 'url' => '#', 'kids' => $kids( array( 'ecole-de-rugby' => "Le rugby à l'EDR", 'ecole-de-rugby/organigramme' => 'Organigramme', 'ecole-de-rugby/planning' => 'Planning des séances' ) ) ),
-		array( 'title' => 'Entreprises', 'url' => '#', 'kids' => $kids( array( 'partenaires' => 'Nos partenaires', 'partenaires/offres-partenaires' => 'Offres partenaires', 'partenaires/acr-business-club' => 'ACR Business Club', 'partenaires/offres-emploi' => "Offres d'emploi" ) ) ),
+		array( 'title' => 'Entreprises', 'url' => '#', 'kids' => $kids( array( 'partenaires' => 'Nos partenaires', 'partenaires/offres-partenaires' => 'Offres partenaires', 'partenaires/acr-business-club' => 'ACR Business Club' ) ) ), // Offres d'emploi retirées pour l'instant (acr_masquer_offres_emploi).
 		array( 'title' => 'Boutique', 'url' => acr_url( 'boutique_url' ), 'blank' => true ),
 		$rejoindre ? array( 'title' => 'Nous rejoindre', 'url' => $rejoindre, 'class' => 'pill' ) : array( 'title' => 'Nous rejoindre', 'page' => $pid( 'nous-rejoindre' ), 'class' => 'pill' ),
 	) );
@@ -330,7 +330,7 @@ function acr_inscriptions_content() {
  * ceux qui ne sont plus partenaires (récupérables dans Partenaires › Brouillons).
  * Ne tourne qu'une fois par version de la liste : les changements faits ensuite à la main sont gardés.
  */
-define( 'ACR_PARTNERS_VERSION', '2026-27' );
+define( 'ACR_PARTNERS_VERSION', '2026-27b' );
 function acr_partners_sync() {
 	$list = json_decode( (string) file_get_contents( ACR_DIR . '/data/partners.json' ), true ) ?: array(); // phpcs:ignore
 	$find = function ( $title ) {
@@ -351,6 +351,9 @@ function acr_partners_sync() {
 			$new++;
 		}
 		update_post_meta( $id, 'acr_niveau', $p['niveau'] );
+		foreach ( (array) ( $p['fiche'] ?? array() ) as $fk => $fv ) {
+			if ( '' === (string) get_post_meta( $id, 'acr_' . $fk, true ) ) { update_post_meta( $id, 'acr_' . $fk, $fv ); }
+		}
 		if ( ! has_post_thumbnail( $id ) && ! empty( $p['logo'] ) ) {
 			$logo = acr_seed_media( ACR_DIR . '/assets/partners/' . $p['logo'], $p['nom'] );
 			if ( $logo ) { set_post_thumbnail( $id, $logo ); }
@@ -368,3 +371,23 @@ add_action( 'init', function () {
 		acr_partners_sync();
 	}
 }, 30 );
+
+/**
+ * Offres d'emploi retirées du site pour l'instant (demande du club, 10/12/2026).
+ * La page passe en brouillon (récupérable dans Pages › Brouillons) et ses liens de menu sont supprimés.
+ * Pour la remettre : publier la page et l'ajouter au menu Entreprises dans Apparence › Menus.
+ */
+function acr_masquer_offres_emploi() {
+	$p = get_page_by_path( 'partenaires/offres-emploi' );
+	if ( ! $p ) { return; }
+	if ( 'publish' === $p->post_status ) { wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) ); }
+	foreach ( wp_get_nav_menus() as $m ) {
+		foreach ( (array) wp_get_nav_menu_items( $m->term_id, array( 'post_status' => 'any' ) ) as $it ) {
+			if ( 'post_type' === $it->type && (int) $it->object_id === (int) $p->ID ) { wp_delete_post( $it->ID, true ); }
+		}
+	}
+	update_option( 'acr_emploi_masque', 1 );
+}
+add_action( 'init', function () {
+	if ( ! get_option( 'acr_emploi_masque' ) ) { acr_masquer_offres_emploi(); }
+}, 31 );
