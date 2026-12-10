@@ -1,0 +1,18 @@
+/* Aperçu hors ligne : l'assistant répond avec les réponses calculées par le site (même moteur, mêmes données). */
+(function(){
+var DB=__BOTDB__;
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+var T={evenement:['evenement','soiree','fete','tournoi','actualite','nouvelle','agenda','loto','repas','breve','quoi de neuf'],classement:['classement','classe','rang','position','place','poule','leader','premier du'],resultat:['resultat','score','gagne','perdu','victoire','defaite','dernier match','match d hier','ce week end'],match:['prochain','match','rencontre','calendrier','adversaire','joue','jouent','coup d envoi','domicile','deplacement'],tarif:['tarif','prix','cout','combien','cotisation','payer','paiement','pass sport','licence coute'],horaire:['horaire','heure','entrainement','entraine','planning','seance','quel jour','quels jours'],inscription:['inscri','licence','adhe','rejoindre','essai','essayer','debuter','commencer','recrut','jouer au rugby','mon fils','ma fille','mon enfant','enfant'],partenaire:['partenaire','sponsor','mecen','partenariat','entreprise','offre'],benevole:['benevole','volontaire','aider le club','donner du temps'],boutique:['boutique','maillot','acheter','produit','helloasso','tenue'],don:['don ','faire un don','soutenir','defiscal'],acces:['acces','venir','stade','lautard','parking','ou se trouve','situe','itineraire','adresse du'],histoire:['histoire','creation','fonde','cree','1969','palmares','titre','valeurs'],organigramme:['president','tresorier','secretaire','bureau','dirigeant','organigramme','conseil d administration','responsable'],equipe:['equipe','effectif','joueur','staff','entraineur','coach','categorie','senior','junior','cadet','ecole de rugby','edr','cel','academie','u6','u8','u10','u12','u14'],contact:['contact','mail','telephone','tel','joindre','appeler','ecrire','numero']};
+function topic(nq){var b='',top=0,h=' '+nq+' ';for(var t in T){var s=0;T[t].forEach(function(w){if(h.indexOf(' '+w)>=0)s+=w.trim().length;});if(s>top){top=s;b=t;}}return b;}
+function team(nq){var nat=nq.indexOf('nation')>=0,reg=nq.indexOf('region')>=0;
+ if(/\b(2b|federale b|reserve|equipe b|b)\b/.test(nq)&&nq.indexOf('u1')<0)return 'federale-2b';
+ if(/junior|u18|u19/.test(nq))return reg&&!nat?'juniors-regionaux':'juniors-nationaux';
+ if(/cadet|u16/.test(nq))return reg&&!nat?'cadets-regionaux':'cadets-nationaux';return '';}
+function cat(nq){var m=nq.match(/\bu ?(6|8|10|12|14)\b/);if(m)return 'u'+m[1];m=nq.match(/\b([3-9]|1[0-3]) ans\b/);if(m){var a=+m[1];return a<6?'u6':a<8?'u8':a<10?'u10':a<12?'u12':'u14';}return '';}
+function answer(q){var nq=norm(q);if(DB.exact[nq])return DB.exact[nq];
+ var t=topic(nq);if(t==='horaire'&&/\bjou(e|ent|ons)\b|\bmatch/.test(nq))t='match';if(t==='horaire'&&/\bqui\b/.test(nq))t='equipe';
+ if(!t)return {ok:false,texte:"Je n'ai pas trouvé de réponse à cette question. Essayez avec d'autres mots (matchs, inscriptions, horaires, tarifs, partenaires…) ou écrivez au club.",liens:[{label:'Nous écrire',url:'#/nous-rejoindre/'}]};
+ var tm=team(nq),c=cat(nq),k=(c||/enfant|fils|fille|ecole de rugby|edr|petit/.test(nq))?1:0;if(tm)k=0;
+ return DB.keyed[t+'|'+tm+'|'+c+'|'+k]||DB.keyed[t+'|'+tm+'||0']||DB.keyed[t+'|||'+k]||DB.keyed[t+'|||0'];}
+var f0=window.fetch;window.fetch=function(u,o){var C=window.ACR_ASSISTANT;if(C&&u===C.url){var q='';try{q=JSON.parse(o.body).q}catch(e){}var a=answer(q);return new Promise(function(r){setTimeout(function(){r({json:function(){return Promise.resolve(a)}})},350)});}return f0.apply(this,arguments);};
+})();

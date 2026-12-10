@@ -1,0 +1,265 @@
+/* Ajustements WordPress du thème ACR (en complément de maquette.css) */
+body:not(.acr-editor) .todo{display:none}
+.admin-bar .header{top:32px}
+.crest.has-logo{background:#fff;border:1px solid #E4E4E7}
+.crest.has-logo img{width:78%;height:78%;object-fit:contain}
+a.fx{color:var(--ink);text-decoration:none;transition:transform var(--dur)}
+a.fx:hover{transform:translateY(-3px)}
+img.pimg{width:100%;height:100%;object-fit:cover;background:none}
+img.pimg.big{height:auto;object-fit:cover;width:100%}
+.breves .nolink{display:grid;grid-template-columns:64px 1fr;min-height:64px;border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden;background:rgba(0,0,0,.18)}
+.upd-band{text-align:center;font-size:.8rem;opacity:.75;margin-top:12px}
+.filters a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;text-decoration:none}
+.filters a.on,.filters a:hover{background:var(--red);color:#fff}
+.team-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.team-tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--bd);font-weight:700;font-size:.85rem;color:var(--ink2);text-decoration:none}
+.team-tabs a.on,.team-tabs a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.rank.full th,.rank.full td{text-align:center}
+.rank.full td:nth-child(2),.rank.full th:nth-child(2){text-align:left}
+@media (max-width:760px){.rank .opt{display:none}}
+.art-meta{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;color:var(--red);margin:6px 0 0}
+.art-meta a{color:inherit}
+.article{margin:0 auto 40px}
+.art-photo{margin:0 0 28px}
+.art-photo img{width:100%;height:auto;border-radius:var(--radius)}
+.prose img{max-width:100%;height:auto;border-radius:var(--radius)}
+.prose h2:not(.s-title){font-family:var(--font-h);font-weight:400;font-size:2rem;margin:36px 0 14px;color:var(--ink2)}
+.prose ul:not(.chips):not(.ticks){margin:0 0 18px 1.2em}
+.prose a:not(.btn){color:var(--red);text-decoration:underline}
+.pager .nav-links{display:flex;gap:8px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.pager .page-numbers{min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--bd);border-radius:999px;font-weight:700}
+.pager .current{background:var(--red);color:#fff;border-color:var(--red)}
+.screen-reader-text{position:absolute!important;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden}
+.plogos b{font-size:.85rem;text-align:center;color:var(--ink2)}
+.nav > li.open .drop{opacity:1;visibility:visible;transform:none}
+
+/* Colonne de lecture centrée (pages de texte et articles), comme rugbyclubvannes.bzh */
+:root{--col:800px}
+.acr-narrow .content .prose,.acr-narrow .article{max-width:var(--col);margin-left:auto;margin-right:auto}
+.acr-narrow .ph-plain h1,.acr-narrow .art-meta{max-width:var(--col);margin-left:auto;margin-right:auto}
+.acr-narrow .ph-img .wrap h1,.acr-narrow .ph-img .wrap p{max-width:var(--col);margin-left:auto;margin-right:auto}
+.acr-narrow .ph-img .wrap{text-align:left}
+.acr-narrow .prose > .lead:first-child{text-align:center}
+.acr-narrow .prose .people{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.acr-narrow .content .wrap > .s-title,.acr-narrow .content .wrap > .news-list{max-width:var(--col);margin-left:auto;margin-right:auto}
+.acr-narrow .prose .people{display:flex;flex-wrap:wrap;justify-content:center}
+.acr-narrow .prose .people .person{flex:0 1 180px}
+.acr-narrow .prose .chips,.acr-narrow .prose .names,.acr-narrow .prose .cat-grid{justify-content:center}
+@media (max-width:600px){.acr-narrow .prose .people .person{flex:0 1 calc(50% - 8px)}}
+.prose .cat-grid a,.prose .people a{text-decoration:none;color:inherit}
+
+/* Bandeau logo de l'organigramme (le-club/organigramme uniquement).
+   Bandes reprises du bandeau de Vannes, mêmes proportions rapportées à la hauteur
+   de l'écusson (--lh) : 5 bandes, épaisseur 3,57 %, pas 7,75 %, placées entre 42 et
+   77 % de la hauteur, bout extérieur droit, bout intérieur coupé en biais et en escalier.
+   Le PNG fait 360x360 avec une marge transparente (dessin : x 35-325, y 64-296),
+   rognée par des marges négatives pour garder les proportions du fichier. */
+.org-band{--lh:170px;display:flex;align-items:stretch;max-width:var(--col,800px);margin:8px auto 48px}
+.org-band .ob-side{flex:1 1 0;min-width:0;position:relative;height:var(--lh)}
+.org-band .ob-side i{position:absolute;left:0;right:0;height:calc(var(--lh)*.0357);background:var(--red,#DC2626)}
+.org-band .ob-logo{flex:none;width:calc(var(--lh)*1.25);height:var(--lh);overflow:hidden}
+.org-band .ob-logo img{display:block;width:calc(var(--lh)*1.5517);height:auto;max-width:none;margin:calc(var(--lh)*-.2759) calc(var(--lh)*-.1509)}
+.org-band .ob-l i:nth-child(1){top:calc(var(--lh)*0.4204);right:calc(var(--lh)*0.2549);clip-path:polygon(0 0,calc(100% - var(--lh)*0.0034) 0,100% 100%,0 100%)}
+.org-band .ob-r i:nth-child(1){top:calc(var(--lh)*0.4204);left:calc(var(--lh)*0.2549);clip-path:polygon(calc(var(--lh)*0.0034) 0,100% 0,100% 100%,0 100%)}
+.org-band .ob-l i:nth-child(2){top:calc(var(--lh)*0.4979);right:calc(var(--lh)*0.2433);clip-path:polygon(0 0,calc(100% - var(--lh)*0.0062) 0,100% 100%,0 100%)}
+.org-band .ob-r i:nth-child(2){top:calc(var(--lh)*0.4979);left:calc(var(--lh)*0.2433);clip-path:polygon(calc(var(--lh)*0.0062) 0,100% 0,100% 100%,0 100%)}
+.org-band .ob-l i:nth-child(3){top:calc(var(--lh)*0.5754);right:calc(var(--lh)*0.2241);clip-path:polygon(0 0,calc(100% - var(--lh)*0.0096) 0,100% 100%,0 100%)}
+.org-band .ob-r i:nth-child(3){top:calc(var(--lh)*0.5754);left:calc(var(--lh)*0.2241);clip-path:polygon(calc(var(--lh)*0.0096) 0,100% 0,100% 100%,0 100%)}
+.org-band .ob-l i:nth-child(4){top:calc(var(--lh)*0.6536);right:calc(var(--lh)*0.1966);clip-path:polygon(0 0,calc(100% - var(--lh)*0.013) 0,100% 100%,0 100%)}
+.org-band .ob-r i:nth-child(4){top:calc(var(--lh)*0.6536);left:calc(var(--lh)*0.1966);clip-path:polygon(calc(var(--lh)*0.013) 0,100% 0,100% 100%,0 100%)}
+.org-band .ob-l i:nth-child(5){top:calc(var(--lh)*0.7311);right:calc(var(--lh)*0.1617);clip-path:polygon(0 0,calc(100% - var(--lh)*0.0165) 0,100% 100%,0 100%)}
+.org-band .ob-r i:nth-child(5){top:calc(var(--lh)*0.7311);left:calc(var(--lh)*0.1617);clip-path:polygon(calc(var(--lh)*0.0165) 0,100% 0,100% 100%,0 100%)}
+@media (max-width:600px){
+	.org-band{--lh:110px;justify-content:center;margin:0 auto 32px}
+	.org-band .ob-side{flex:0 1 92px}
+}
+
+/* Rubrique « Nous rejoindre » (page d'entrée, inscriptions, contacts). */
+.join-col{max-width:var(--col,800px);margin:0 auto}
+.join-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.join-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px 22px;background:var(--soft);border-top:4px solid var(--red);border-radius:var(--radius,6px);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.join-card:hover,.join-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(127,29,29,.45)}
+.join-card .jc-num{font-family:var(--font-h);font-size:2.6rem;line-height:1;color:var(--red)}
+.join-card b{font-family:var(--font-h);font-weight:400;font-size:1.7rem;line-height:1.05;letter-spacing:.3px;text-transform:uppercase}
+.join-card small{font-size:1rem;color:var(--ink2);line-height:1.45;flex:1}
+.join-card .jc-go{margin-top:6px;font-weight:700;font-size:.85rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}
+.join-info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.join-info p{margin:0;padding:20px 14px;border:1px solid var(--bd);border-radius:var(--radius,6px);font-size:1.02rem}
+.join-info b{display:block;font-size:.78rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.join-info a{color:inherit;text-decoration:none;font-weight:600;word-break:break-word}
+.join-more{text-align:center;margin:18px 0 0}
+.join .todo{margin-top:18px}
+.tbl-wrap{overflow-x:auto;margin:0 0 8px}
+.acr-table{width:100%;border-collapse:collapse;font-size:1rem}
+.acr-table th,.acr-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+.acr-table thead th{background:var(--red);color:#fff;font-size:.78rem;letter-spacing:1.3px;text-transform:uppercase;border:0}
+.acr-table tbody th{font-weight:700}
+.acr-table tbody tr:nth-child(even){background:var(--soft)}
+.acr-table a{color:var(--red);font-weight:600;text-decoration:none}
+.steps{list-style:none;counter-reset:st;margin:0 0 10px;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:st;position:relative;padding:4px 0 4px 62px;min-height:46px;color:var(--txt)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--font-h);font-size:1.6rem;display:flex;align-items:center;justify-content:center}
+.steps li b{display:block;font-size:1.1rem;margin-bottom:2px}
+.acr-form{display:grid;gap:16px;background:var(--soft);padding:28px;border-radius:var(--radius,6px);border-top:4px solid var(--red)}
+.acr-form .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.acr-form label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.acr-form input[type=text],.acr-form input[type=email],.acr-form input[type=tel],.acr-form select,.acr-form textarea{width:100%;font:inherit;font-weight:400;font-size:1rem;padding:12px 14px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink,#111)}
+.acr-form input:focus,.acr-form select:focus,.acr-form textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.acr-form .f-check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:var(--ink2)}
+.acr-form .f-check input{margin-top:4px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.acr-form .f-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0}
+.acr-form .f-foot small{color:var(--ink2)}
+.acr-form .req{color:var(--red)}
+.acr-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{padding:16px 18px;border-radius:6px;font-weight:600;margin:0 0 18px}
+.form-msg.ok{background:#ECFDF5;color:#065F46;border-left:5px solid #10B981}
+.form-msg.err{background:#FEF2F2;color:var(--r800,#991B1B);border-left:5px solid var(--red)}
+@media (max-width:700px){
+	.join-grid,.join-info,.acr-form .f-row{grid-template-columns:1fr}
+	.acr-form{padding:20px}
+	.acr-table th,.acr-table td{padding:11px 12px}
+}
+
+/* « Suivant » de la pagination : neutralise la règle .next de l'accueil. */
+.pager .page-numbers.next,.pager .page-numbers.prev{margin-top:0;position:static;z-index:auto}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 30px}
+.gal-item{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#111}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-weight:600;font-size:.9rem;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.timeline.palmares span{color:var(--ink);font-size:1.05rem}
+.timeline.palmares li.vice b{background:var(--ink)}
+.timeline.palmares li.vice span{font-weight:500}
+
+/* Titres et textes centrés sur tous les écrans (demande du 06/12/2026). Listes, tableaux et formulaires restent alignés à gauche pour la lecture. */
+@media all{
+  .ph-plain .wrap,.page-head .wrap{text-align:center}
+  .ph-plain .crumb,.page-head .crumb{justify-content:center}
+  .ph-plain h1,.page-head h1{text-wrap:balance}
+  .s-title{justify-content:center;text-align:center;text-wrap:balance}
+  .s-title::before{content:"";width:50px;height:3px;background:var(--red);flex:none}
+  .s-title::after{width:50px}
+  .page:not([data-page="home"]) .s-title::before,.page:not([data-page="home"]) .s-title::after{flex:0 0 36px;width:36px;height:1px;background:var(--bd)}
+  .hero .wrap{text-align:center}
+  .hero h1{margin-left:auto;margin-right:auto}
+  .hero p{margin-left:auto;margin-right:auto}
+  .prose > p,.prose > h2,.prose > h3,.prose > h4,.prose .lead,.prose blockquote,.prose figcaption{text-align:center}
+  .prose h2:not(.s-title),.prose h3{text-wrap:balance}
+  .prose ul,.prose ol,.prose table,.prose dl,.prose form,.prose .timeline li{text-align:left}
+  .chips,.filters,.tabs,.team-tabs{justify-content:center}
+  .ncard h3,.ncard .cat{text-align:center}
+  .news-sec .breves{text-align:left}
+  .band .s-title,.pm-head{justify-content:center;text-align:center}
+  .upd-band,.p-intro,.p-cta,.cta-box,.join-info,.join-more{text-align:center}
+  .f-hero,.footer .wrap{text-align:center}
+}
+
+@media all{
+  .hero .wrap{display:flex;flex-direction:column;align-items:center}
+  .ph-plain .wrap > *,.page-head .wrap > *{margin-left:auto;margin-right:auto}
+  .s-title::before{width:90px;height:3px}
+  .next-info,.band-grid > div > p,.shop-strip{text-align:center}
+}
+@media (max-width:600px){.s-title::before,.s-title::after{width:50px}}
+@media all{
+  .f-legal .wrap{justify-content:center;text-align:center;flex-wrap:wrap;gap:6px 18px}
+  .f-legal nav{justify-content:center}
+  .breves-empty,.news-sec .breves + p,.breves-more{text-align:center;justify-content:center}
+}
+@media (min-width:1281px){.ph-plain{padding-top:46px}.ph-plain h1{margin-top:18px}}
+
+/* ===== Design plus sobre (07/12/2026) =====
+   Moins d'effets « par défaut » : neutres chauds au lieu des gris standard, angles nets,
+   données en rangées séparées par des filets au lieu de cartes, étiquettes en texte au lieu de badges,
+   un seul trait rouge sous les titres. Le rouge du logo reste la couleur du club. */
+:root{--radius:2px;--red-hover:#B91F1F}
+.page{--bd:#E7E2DC;--soft:#F7F4F0;--txt:#3A3530;--ink2:#1C1917}
+.btn{border-radius:0}
+
+/* Titres de section : centrés, un trait rouge court en dessous. */
+.s-title,.page:not([data-page="home"]) .s-title{display:block;text-align:center;text-wrap:balance}
+.s-title::before,.page:not([data-page="home"]) .s-title::before{content:none}
+.s-title::after,.page:not([data-page="home"]) .s-title::after{content:"";display:block;width:44px;height:3px;margin:14px auto 0;background:var(--red);flex:none}
+.band .s-title::after,.news-sec .s-title::after,.partners .s-title::after,.pmarquee .s-title::after{background:#fff}
+
+/* Onglets d'équipes et filtres : texte souligné, plus de pastilles. */
+.team-tabs,.filters{gap:4px 22px;border-bottom:1px solid var(--bd);padding-bottom:0;margin-bottom:22px}
+.team-tabs a,.filters a,.filters button{border:0;border-radius:0;background:none;padding:10px 2px;min-height:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--txt);font-size:.85rem;letter-spacing:1px;text-transform:uppercase}
+.team-tabs a.on,.team-tabs a:hover,.filters a.on,.filters a:hover,.filters button.on,.filters button:hover,.filters a[aria-current],.filters button[aria-pressed="true"]{background:none;color:var(--red);border-color:var(--red)}
+.pager .page-numbers{border-radius:0}
+
+/* Valeurs et listes de noms : mots séparés par un trait, plus de bulles. */
+.names li,.chips li{background:none;border:0;border-radius:0;padding:0;font-family:var(--font-h);font-weight:400;font-size:1.45rem;letter-spacing:.5px;color:var(--ink2)}
+.names,.chips{gap:6px 0;justify-content:center}
+.names li+li::before,.chips li+li::before{content:"/";color:var(--red);margin:0 14px}
+
+/* Palmarès et frises : rangées pleine largeur séparées par un filet. */
+.timeline{gap:0;border-top:1px solid var(--bd)}
+.timeline li{border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:58px}
+.timeline b{background:none;color:var(--red);font-size:1.5rem;place-items:center start;padding-left:4px}
+.timeline.palmares li.vice b{background:none;color:var(--ink2)}
+.timeline span{padding:0 12px}
+
+/* Puces : un petit tiret rouge au lieu du rond à halo. */
+.ticks li::before{width:12px;height:3px;border-radius:0;top:.7em;box-shadow:none}
+
+/* Étiquettes : du texte, pas des badges. */
+.ncard .cat{border:0;background:none;padding:0;letter-spacing:1.5px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ncard .cat::before{content:"";display:inline-block;width:14px;height:2px;background:var(--red);vertical-align:middle;margin-right:8px}
+.fx .where{background:none;border-radius:0;padding:0;color:#77706A}
+.hero .tag{border-radius:0}
+
+/* Moins d'ombres et d'effets de survol. */
+.next-card{box-shadow:0 1px 0 rgba(0,0,0,.08);border-radius:0}
+.drop{box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.join-card,.join-card:hover,.join-card:focus-visible{border-radius:0;transform:none;box-shadow:none}
+.join-card:hover,.join-card:focus-visible{background:#EFEAE4}
+.cal-month{border-radius:0}
+.gal-item{border-radius:0}
+.gal-item:hover img{transform:none}
+@media (max-width:600px){
+  .timeline li,.timeline.palmares li{grid-template-columns:104px 1fr}
+  .timeline b{font-size:1.25rem}
+}
+
+/* Listes de mots (valeurs, noms) : grille régulière et centrée, sans « / » (09/12/2026). */
+.prose .chips,.prose .names,.chips,.names{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:8px auto 32px;max-width:720px;list-style:none;padding:0}
+.chips li,.names li{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 10px 16px;margin:0;background:none;border:0;border-radius:0;text-wrap:balance}
+.names li+li::before{content:none}
+.chips li::before,.chips li+li::before{content:"";display:block;width:22px;height:3px;background:var(--red);margin:0 auto 12px;color:transparent}
+.chips li{font-family:var(--font-h);font-weight:400;font-size:1.5rem;letter-spacing:.5px;line-height:1.05;color:var(--ink2)}
+.names li{flex-basis:33.333%;padding:10px;font-family:var(--font-b);font-size:1rem;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--bd)}
+@media (max-width:600px){
+  .chips li{flex-basis:50%;font-size:1.3rem;padding:14px 6px}
+  .names li{flex-basis:50%;font-size:.95rem}
+}
+
+/* Carte d'accès au stade (09/12/2026). */
+.acr-map{margin:8px 0 28px;text-align:center}
+.acr-map-frame{position:relative;aspect-ratio:16/9;border-top:3px solid var(--red);background:var(--soft)}
+.acr-map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.acr-map-adr{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 6px;font-weight:700;color:var(--ink2)}
+.acr-map-adr .icon{color:var(--red)}
+.acr-map-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin:12px 0 0}
+.acr-map-go a:not(.btn){font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:600px){.acr-map-frame{aspect-ratio:4/5}}
+.content .prose{margin-left:auto;margin-right:auto}
+/* Blocs « Voir la page » : toujours centrés, quel que soit leur nombre (09/12/2026). */
+.cat-grid,.prose .cat-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cat-grid a{flex:0 1 220px;border-radius:0}
+.cat-grid a:hover{transform:none;background:#EFEAE4}
+@media (max-width:600px){.cat-grid a{flex-basis:calc(50% - 7px)}}
+.people,.pgrid,.join-grid{justify-content:center}
+
+/* Accueil : bandeau matchs par équipe (09/12/2026). */
+.tm-switch{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 46px;max-width:100%}
+.tm-tabs{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.tm-tabs::-webkit-scrollbar{display:none}
+.tm-tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 2px;color:rgba(255,255,255,.75);font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.tm-tabs button[aria-selected="true"],.tm-tabs button:hover{color:#fff;border-color:#fff}
+.tm-arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;display:grid;place-items:center}
+.tm-arrow:hover{background:#fff;color:var(--red)}
+.tm-panel[hidden]{display:none}
+.band .track-nav{justify-content:center}
+.band .upd-band{text-align:center;margin-top:30px}
+@media (max-width:600px){.tm-switch{gap:6px;margin-bottom:30px}.tm-arrow{width:36px;height:36px}.tm-tabs{gap:4px 18px}}

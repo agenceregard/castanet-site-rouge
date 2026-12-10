@@ -1,0 +1,398 @@
+[
+ {
+  "nom": "Mairie de Castanet-Tolosan",
+  "url": "https://www.castanet-tolosan.fr/accueil-3.html",
+  "niveau": "institutionnel",
+  "logo": "mairie-de-castanet-tolosan.webp"
+ },
+ {
+  "nom": "Région Occitanie",
+  "url": "https://www.laregion.fr/",
+  "niveau": "institutionnel",
+  "logo": "region-occitanie.webp"
+ },
+ {
+  "nom": "Département de la Haute-Garonne",
+  "url": "https://www.haute-garonne.fr/",
+  "niveau": "institutionnel",
+  "logo": "departement-de-la-haute-garonne.webp"
+ },
+ {
+  "nom": "Sicoval",
+  "url": "https://www.sicoval.fr/",
+  "niveau": "institutionnel",
+  "logo": "sicoval.webp"
+ },
+ {
+  "nom": "Fédération Française de Rugby",
+  "url": "https://www.ffr.fr/",
+  "niveau": "institutionnel",
+  "logo": "federation-francaise-de-rugby.webp"
+ },
+ {
+  "nom": "Ligue Occitanie de Rugby",
+  "url": "https://ligueoccitanie.ffr.fr/",
+  "niveau": "institutionnel",
+  "logo": "ligue-occitanie-de-rugby.webp"
+ },
+ {
+  "nom": "Comité de Haute-Garonne de Rugby",
+  "url": "https://comitehautegaronnerugby.ffr.fr/",
+  "niveau": "institutionnel",
+  "logo": "comite-de-haute-garonne-de-rugby.webp"
+ },
+ {
+  "nom": "Agence nationale du Sport",
+  "url": "http://www.agencedusport.fr/",
+  "niveau": "institutionnel",
+  "logo": "agence-nationale-du-sport.webp"
+ },
+ {
+  "nom": "France Travail",
+  "url": "https://www.francetravail.fr/annuaire/votre-agence-francetravail/labege-31670",
+  "niveau": "institutionnel",
+  "logo": "france-travail.webp"
+ },
+ {
+  "nom": "Intersport Labège",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "intersport-labege.webp"
+ },
+ {
+  "nom": "Intermarché Castanet-Tolosan",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "intermarche-castanet-tolosan.webp"
+ },
+ {
+  "nom": "Groupe Alliaserv",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "groupe-alliaserv.webp"
+ },
+ {
+  "nom": "Green Energy",
+  "url": "https://www.greenenergypv.com/realisations/castanet-2022-05-15-17-56-23.html",
+  "niveau": "majeur",
+  "logo": "green-energy.webp"
+ },
+ {
+  "nom": "Citroën Toulouse Montaudran",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "citroen-toulouse-montaudran.webp"
+ },
+ {
+  "nom": "Noguera et Fils",
+  "url": "https://nogueraetfils.com/",
+  "niveau": "majeur",
+  "logo": "noguera-et-fils.webp"
+ },
+ {
+  "nom": "Boucherie charcuterie traiteur",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "boucherie-charcuterie-traiteur.webp"
+ },
+ {
+  "nom": "Kappa",
+  "url": "https://www.kappa.fr/",
+  "niveau": "majeur",
+  "logo": "kappa.webp"
+ },
+ {
+  "nom": "Suez",
+  "url": "https://www.toutsurmoneau.fr/",
+  "niveau": "majeur",
+  "logo": "suez.webp"
+ },
+ {
+  "nom": "Jean Lefebvre",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "jean-lefebvre.webp"
+ },
+ {
+  "nom": "Abeille Verte",
+  "url": "https://abeille-verte.fr/",
+  "niveau": "majeur",
+  "logo": "abeille-verte.webp"
+ },
+ {
+  "nom": "Alter Ego",
+  "url": "https://alterego-rh.fr/",
+  "niveau": "majeur",
+  "logo": "alter-ego.webp"
+ },
+ {
+  "nom": "La Compagnie des Déboucheurs",
+  "url": "",
+  "niveau": "majeur",
+  "logo": "la-compagnie-des-deboucheurs.webp"
+ },
+ {
+  "nom": "Starbat",
+  "url": "https://www.starbatiment.fr/",
+  "niveau": "partenaire",
+  "logo": "starbat.webp"
+ },
+ {
+  "nom": "Socex",
+  "url": "http://www.socex.fr/socex.php",
+  "niveau": "partenaire",
+  "logo": "socex.webp"
+ },
+ {
+  "nom": "Altevia Expertise",
+  "url": "",
+  "niveau": "partenaire",
+  "logo": "altevia-expertise.webp"
+ },
+ {
+  "nom": "Stordata",
+  "url": "https://www.stordata.fr/",
+  "niveau": "partenaire",
+  "logo": "stordata.webp"
+ },
+ {
+  "nom": "A+ Glass",
+  "url": "https://www.aplusglass.com/",
+  "niveau": "partenaire",
+  "logo": "a-glass.webp"
+ },
+ {
+  "nom": "Imprimerie Delort",
+  "url": "https://www.imprimeriedelort.com/",
+  "niveau": "partenaire",
+  "logo": "imprimerie-delort.webp"
+ },
+ {
+  "nom": "Illico Travaux",
+  "url": "https://www.illico-travaux.com/",
+  "niveau": "partenaire",
+  "logo": "illico-travaux.webp"
+ },
+ {
+  "nom": "Service Technic Gaz",
+  "url": "https://www.stg-bilotte-chauffagiste31.fr/",
+  "niveau": "partenaire",
+  "logo": "service-technic-gaz.webp"
+ },
+ {
+  "nom": "Vitréal",
+  "url": "https://www.vitreal.fr/",
+  "niveau": "partenaire",
+  "logo": "vitreal.webp"
+ },
+ {
+  "nom": "Elsan Clinique Saint-Orens",
+  "url": "https://www.elsan.care/fr",
+  "niveau": "partenaire",
+  "logo": "elsan-clinique-saint-orens.webp"
+ },
+ {
+  "nom": "Le Rêve Intérieur",
+  "url": "https://www.unreveinterieur.fr/",
+  "niveau": "partenaire",
+  "logo": "le-reve-interieur.webp"
+ },
+ {
+  "nom": "Infynergie",
+  "url": "https://www.infynergie.fr/",
+  "niveau": "partenaire",
+  "logo": "infynergie.webp"
+ },
+ {
+  "nom": "AXA",
+  "url": "https://agence.axa.fr/distributeur/0004096204",
+  "niveau": "partenaire",
+  "logo": "axa.webp"
+ },
+ {
+  "nom": "Authié Rénovation",
+  "url": "https://authie-renovation.com/",
+  "niveau": "partenaire",
+  "logo": "authie-renovation.webp"
+ },
+ {
+  "nom": "Autobilan contrôle technique",
+  "url": "https://www.controle-technique-escalquens.fr/",
+  "niveau": "partenaire",
+  "logo": "autobilan-controle-technique.webp"
+ },
+ {
+  "nom": "Le Mas des Canelles",
+  "url": "https://lemasdescanelles.fr/",
+  "niveau": "partenaire",
+  "logo": "le-mas-des-canelles.webp"
+ },
+ {
+  "nom": "Audition Tolosane",
+  "url": "https://auditiontolosane.fr/",
+  "niveau": "partenaire",
+  "logo": "audition-tolosane.webp"
+ },
+ {
+  "nom": "Le Jardin de Lana",
+  "url": "https://lejardindelana.fr/",
+  "niveau": "partenaire",
+  "logo": "le-jardin-de-lana.webp"
+ },
+ {
+  "nom": "Crédit Mutuel",
+  "url": "https://www.creditmutuel.fr/fr/particuliers.html",
+  "niveau": "partenaire",
+  "logo": "credit-mutuel.webp"
+ },
+ {
+  "nom": "JD Bâtiment",
+  "url": "https://www.jdbatiment.fr/",
+  "niveau": "partenaire",
+  "logo": "jd-batiment.webp"
+ },
+ {
+  "nom": "Kesame Balma",
+  "url": "",
+  "niveau": "partenaire",
+  "logo": "kesame-balma.webp"
+ },
+ {
+  "nom": "Empruntis",
+  "url": "https://www.empruntis.com/agences/courtier-immobilier-toulouse-labege-470.php",
+  "niveau": "partenaire",
+  "logo": "empruntis.webp"
+ },
+ {
+  "nom": "Garage Jarguel",
+  "url": "https://www.pagesjaunes.fr/pros/09341802",
+  "niveau": "partenaire",
+  "logo": "garage-jarguel.webp"
+ },
+ {
+  "nom": "A.T.R.O",
+  "url": "https://www.pagesjaunes.fr/pros/62345547",
+  "niveau": "partenaire",
+  "logo": "a-t-r-o.webp"
+ },
+ {
+  "nom": "No Code Toulouse",
+  "url": "https://nocodetoulouse.fr/",
+  "niveau": "partenaire",
+  "logo": "no-code-toulouse.webp"
+ },
+ {
+  "nom": "Mareti",
+  "url": "https://www.pagesjaunes.fr/siret/98218560500010",
+  "niveau": "partenaire",
+  "logo": "mareti.webp"
+ },
+ {
+  "nom": "Cegetp",
+  "url": "https://www.groupe-etchart.fr/le-groupe/implantations/agence-toulouse/",
+  "niveau": "partenaire",
+  "logo": "cegetp.webp"
+ },
+ {
+  "nom": "KB Immo 31",
+  "url": "https://www.kbimmo31.fr/",
+  "niveau": "partenaire",
+  "logo": "kb-immo-31.webp"
+ },
+ {
+  "nom": "SG Courtois",
+  "url": "https://banque.sg.fr/fr/regions/courtois/",
+  "niveau": "partenaire",
+  "logo": "sg-courtois.webp"
+ },
+ {
+  "nom": "Castanet Optique",
+  "url": "https://www.castanetoptique.fr/",
+  "niveau": "partenaire",
+  "logo": "castanet-optique.webp"
+ },
+ {
+  "nom": "Koesio",
+  "url": "https://koesio.com/",
+  "niveau": "partenaire",
+  "logo": "koesio.webp"
+ },
+ {
+  "nom": "Jean Latour",
+  "url": "https://www.jean-latour.com/",
+  "niveau": "partenaire",
+  "logo": "jean-latour.webp"
+ },
+ {
+  "nom": "Olives Castanet",
+  "url": "https://www.instagram.com/olives_castanet/",
+  "niveau": "partenaire",
+  "logo": "olives-castanet.webp"
+ },
+ {
+  "nom": "McDonald's Castanet",
+  "url": "https://www.mcdonalds.fr/restaurants/mcdonalds-castanet/958",
+  "niveau": "partenaire",
+  "logo": "mcdonald-s-castanet.webp"
+ },
+ {
+  "nom": "Couret Voyages",
+  "url": "http://www.couretvoyages.com/",
+  "niveau": "partenaire",
+  "logo": "couret-voyages.webp"
+ },
+ {
+  "nom": "CDP Conseil",
+  "url": "https://www.cdp-conseil.fr/",
+  "niveau": "partenaire",
+  "logo": "cdp-conseil.webp"
+ },
+ {
+  "nom": "Majie",
+  "url": "https://majie.pro/",
+  "niveau": "partenaire",
+  "logo": "majie.webp"
+ },
+ {
+  "nom": "Les Bois du Midi",
+  "url": "https://www.lesboisdumidi.com/",
+  "niveau": "partenaire",
+  "logo": "les-bois-du-midi.webp"
+ },
+ {
+  "nom": "France Signalétique",
+  "url": "https://francesignaletique.fr/",
+  "niveau": "partenaire",
+  "logo": "france-signaletique.webp"
+ },
+ {
+  "nom": "Marie Koller Lunetier",
+  "url": "https://www.mariekollerlunetier.com/",
+  "niveau": "partenaire",
+  "logo": "marie-koller-lunetier.webp"
+ },
+ {
+  "nom": "Eurécia",
+  "url": "https://www.eurecia.com/",
+  "niveau": "partenaire",
+  "logo": "eurecia.webp"
+ },
+ {
+  "nom": "Cru La Livinière",
+  "url": "https://www.cru-la-liviniere.com/",
+  "niveau": "partenaire",
+  "logo": "cru-la-liviniere.webp"
+ },
+ {
+  "nom": "Pradel Paysagiste",
+  "url": "https://www.pradel-paysagiste.com/",
+  "niveau": "partenaire",
+  "logo": "pradel-paysagiste.webp"
+ },
+ {
+  "nom": "Sobcal",
+  "url": "https://www.sobcal.com/",
+  "niveau": "partenaire",
+  "logo": "sobcal.webp"
+ }
+]
