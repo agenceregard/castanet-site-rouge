@@ -309,10 +309,11 @@
   "logo": "regard.webp",
   "url": "https://agenceregard.pro",
   "fiche": {
-   "activite": "Agence de communication",
+   "activite": "Agence de communication, marketing et IA à Toulouse",
    "contact": "Charles de Beauregard",
    "email": "contact@agenceregard.pro",
-   "tel": "06 09 07 87 73"
+   "tel": "06 09 07 87 73",
+   "texte": "Regard accompagne les entreprises, commerces, entrepreneurs et clubs sportifs sur toute leur communication, de la stratégie à la création. Une seule équipe pilote l'ensemble, de A à Z : plus besoin de coordonner plusieurs prestataires.\nCommunication : réseaux sociaux et community management, création de contenus (visuels, Reels, motion design, photo, vidéo), identité visuelle et sites internet.\nMarketing : stratégie, référencement naturel (SEO), publicité en ligne sur Meta et Google, communication d'événements.\nIntelligence artificielle : audit et conseil aux dirigeants, référencement dans ChatGPT et Gemini, ateliers pour les équipes, automatisation et assistants IA sur mesure.\nPartenaire de l'Avenir Castanéen Rugby, Regard conçoit le nouveau site du club."
   },
   "une": false
  },
