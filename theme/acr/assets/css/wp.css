@@ -263,3 +263,9 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 .band .track-nav{justify-content:center}
 .band .upd-band{text-align:center;margin-top:30px}
 @media (max-width:600px){.tm-switch{gap:6px;margin-bottom:30px}.tm-arrow{width:36px;height:36px}.tm-tabs{gap:4px 18px}}
+/* Accueil sans brèves : les actualités prennent toute la largeur (10/12/2026). */
+.news-layout.news-solo{grid-template-columns:1fr}
+.news-solo .news-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:260px}
+.news-solo .ncard.big{grid-column:span 2;grid-row:span 2}
+@media (max-width:860px){.news-solo .news-grid{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.news-solo .ncard.big{grid-column:span 2;grid-row:auto}}
+@media (max-width:560px){.news-solo .news-grid{grid-template-columns:1fr}.news-solo .ncard.big{grid-column:auto}}

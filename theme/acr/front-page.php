@@ -1,6 +1,6 @@
 <?php
 /**
- * Accueil : article à la une, prochain match, actualités + brèves, matchs et classement, boutique, partenaires.
+ * Accueil : article à la une, prochain match, actualités, matchs et classement, boutique, partenaires.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 get_header();
@@ -38,7 +38,7 @@ $une = $une ? $une[0] : null;
 <?php acr_render_next_card(); ?>
 
 <section class="news-sec" id="actualites">
-	<div class="wrap news-layout">
+	<div class="wrap news-layout news-solo">
 		<div>
 			<h2 class="s-title">Les actualités</h2>
 			<div class="news-grid">
@@ -56,26 +56,6 @@ $une = $une ? $une[0] : null;
 			</div>
 			<div class="center"><a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/' ) ); ?>" class="btn">Toutes les actualités</a></div>
 		</div>
-		<aside aria-labelledby="breves-t">
-			<h2 class="s-title" id="breves-t">Les brèves</h2>
-			<ul class="breves">
-				<?php
-				$breves = $breves_cat ? get_posts( array( 'numberposts' => 6, 'cat' => $breves_cat->term_id ) ) : array();
-				foreach ( $breves as $b ) {
-					$ts   = get_post_timestamp( $b );
-					$link = get_post_meta( $b->ID, 'acr_lien', true ) ?: ( trim( $b->post_content ) ? get_permalink( $b ) : '' );
-					echo '<li>' . ( $link ? '<a href="' . esc_url( $link ) . '">' : '<div class="nolink">' );
-					echo '<span class="d"><b>' . esc_html( wp_date( 'j', $ts ) ) . '</b><small>' . esc_html( acr_mois_court( $ts ) ) . '</small></span><span class="t">' . esc_html( get_the_title( $b ) ) . '</span>';
-					echo ( $link ? '</a>' : '</div>' ) . '</li>';
-				}
-				if ( ! $breves ) { echo '<li><span class="t">Aucune brève pour le moment.</span></li>'; }
-				?>
-				<li><a href="<?php echo esc_url( acr_url( 'don_url' ) ); ?>" target="_blank" rel="noopener"><span class="d"><b>♥</b><small>don</small></span><span class="t">Soutenez le club : don défiscalisé via HelloAsso</span></a></li>
-			</ul>
-			<?php if ( $breves_cat ) : ?>
-				<a href="<?php echo esc_url( get_category_link( $breves_cat ) ); ?>" class="breves-more">Toutes les brèves <?php echo acr_icon( 'arrow' ); // phpcs:ignore ?></a>
-			<?php endif; ?>
-		</aside>
 	</div>
 </section>
 

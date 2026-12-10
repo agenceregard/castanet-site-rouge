@@ -205,19 +205,7 @@ function acr_seed() {
 			if ( ! empty( $n['une'] ) ) { stick_post( $id ); }
 			$count['posts']++;
 		}
-		$y      = (int) wp_date( 'Y' );
-		$breves = array(
-			array( "Soirée de l'ACR Business Club au Mas des Canelles", "$y-10-12" ),
-			array( 'Fin des séances « Essaie le rugby » au Lautard', "$y-09-30" ),
-			array( 'Lancement des séances découverte pour les 3-13 ans', "$y-09-02" ),
-			array( 'Recrutement ouvert : joueurs, staff et bénévoles', "$y-08-28" ),
-			array( 'La campagne partenaires de la saison est lancée', "$y-08-20" ),
-		);
-		foreach ( $breves as $b ) {
-			$id = wp_insert_post( wp_slash( array( 'post_status' => 'publish', 'post_title' => $b[0], 'post_content' => '', 'post_category' => array( $cid['breves'] ), 'post_date' => $b[1] . ' 10:00:00' ) ) );
-			update_post_meta( $id, '_acr_demo', 1 );
-			$count['posts']++;
-		}
+		// Plus de brèves d'exemple : la rubrique a été retirée du site (10/12/2026).
 	}
 
 	// Actualités reprises du site actuel (une seule fois par article).
