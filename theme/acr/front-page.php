@@ -109,7 +109,7 @@ $labels    = wp_list_pluck( acr_ffr_teams(), 'label' );
 </div>
 
 <?php
-$logos = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'meta_query' => array( 'relation' => 'AND', array( 'key' => 'acr_niveau', 'value' => array( 'institutionnel', 'majeur' ), 'compare' => 'IN' ), array( 'relation' => 'OR', array( 'key' => 'acr_bandeau', 'value' => '1' ), array( 'key' => 'acr_bandeau', 'compare' => 'NOT EXISTS' ) ) ) ) ); // Accueil : partenaires institutionnels et majeurs.
+$logos = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'meta_query' => array( 'relation' => 'AND', array( 'key' => 'acr_niveau', 'value' => array( 'officiel', 'institutionnel', 'majeur' ), 'compare' => 'IN' ), array( 'relation' => 'OR', array( 'key' => 'acr_bandeau', 'value' => '1' ), array( 'key' => 'acr_bandeau', 'compare' => 'NOT EXISTS' ) ) ) ) ); // Accueil : partenaires officiels, institutionnels et majors.
 $logos = array_values( array_filter( $logos, 'has_post_thumbnail' ) );
 if ( $logos ) :
 	$partners_page = acr_template_url( 'templates/partenaires.php' );

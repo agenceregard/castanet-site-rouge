@@ -165,17 +165,8 @@ function acr_seed() {
 	update_option( 'posts_per_page', 12 );
 	if ( ! get_option( 'permalink_structure' ) ) { update_option( 'permalink_structure', '/%postname%/' ); }
 
-	// 3. Partenaires.
-	foreach ( json_decode( file_get_contents( ACR_DIR . '/data/partners.json' ), true ) as $k => $p ) { // phpcs:ignore
-		if ( get_posts( array( 'post_type' => 'acr_partenaire', 'title' => $p['nom'], 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids' ) ) ) { continue; }
-		$id = wp_insert_post( array( 'post_type' => 'acr_partenaire', 'post_status' => 'publish', 'post_title' => $p['nom'], 'menu_order' => $k ) );
-		update_post_meta( $id, 'acr_niveau', $p['niveau'] );
-		update_post_meta( $id, 'acr_url', $p['url'] ?? '' );
-		update_post_meta( $id, 'acr_bandeau', '1' );
-		$logo = acr_seed_media( ACR_DIR . '/assets/partners/' . $p['logo'], $p['nom'] );
-		if ( $logo ) { set_post_thumbnail( $id, $logo ); }
-		$count['partners']++;
-	}
+	// 3. Partenaires (répartition de la saison, data/partners.json).
+	$count['partners'] += acr_partners_sync();
 
 	// 4. Catégories, exemples d'actualités et brèves.
 	$cats = array( 'seniors' => 'Séniors', 'academie' => 'Académie', 'ecole-de-rugby' => 'École de rugby', 'partenaires' => 'Partenaires', 'club' => 'Club', 'breves' => 'Brèves' );
@@ -331,3 +322,49 @@ function acr_inscriptions_content() {
 		. "<p class=\"todo\"><b>À fournir par le club</b> · cotisations cadets, juniors, CEL et séniors, dates des séances d'essai et documents d'inscription à télécharger.</p>"
 		. "<div class=\"cta-box\"><span>Une question sur votre inscription ?</span><a class=\"btn\" href=\"{$home}nous-rejoindre/?sujet=inscription#contact-form\">Nous écrire</a></div>\n<!-- /wp:html -->";
 }
+
+
+/**
+ * Aligne les partenaires sur data/partners.json (répartition de la saison affichée au Lautard).
+ * Crée les nouveaux, renomme, change le niveau et l'ordre des existants, et met en brouillon
+ * ceux qui ne sont plus partenaires (récupérables dans Partenaires › Brouillons).
+ * Ne tourne qu'une fois par version de la liste : les changements faits ensuite à la main sont gardés.
+ */
+define( 'ACR_PARTNERS_VERSION', '2026-27' );
+function acr_partners_sync() {
+	$list = json_decode( (string) file_get_contents( ACR_DIR . '/data/partners.json' ), true ) ?: array(); // phpcs:ignore
+	$find = function ( $title ) {
+		$q = get_posts( array( 'post_type' => 'acr_partenaire', 'title' => $title, 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids' ) );
+		return $q ? (int) $q[0] : 0;
+	};
+	$keep = array();
+	$new  = 0;
+	foreach ( $list as $k => $p ) {
+		$id = $find( $p['nom'] );
+		if ( ! $id && ! empty( $p['ancien_nom'] ) ) { $id = $find( $p['ancien_nom'] ); }
+		if ( $id ) {
+			wp_update_post( array( 'ID' => $id, 'post_title' => $p['nom'], 'menu_order' => $k, 'post_status' => 'publish' ) );
+		} else {
+			$id = wp_insert_post( array( 'post_type' => 'acr_partenaire', 'post_status' => 'publish', 'post_title' => $p['nom'], 'menu_order' => $k ) );
+			update_post_meta( $id, 'acr_url', $p['url'] ?? '' );
+			update_post_meta( $id, 'acr_bandeau', '1' );
+			$new++;
+		}
+		update_post_meta( $id, 'acr_niveau', $p['niveau'] );
+		if ( ! has_post_thumbnail( $id ) && ! empty( $p['logo'] ) ) {
+			$logo = acr_seed_media( ACR_DIR . '/assets/partners/' . $p['logo'], $p['nom'] );
+			if ( $logo ) { set_post_thumbnail( $id, $logo ); }
+		}
+		$keep[] = $id;
+	}
+	foreach ( get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => -1, 'post_status' => 'publish', 'fields' => 'ids', 'post__not_in' => $keep ?: array( 0 ) ) ) as $old ) {
+		wp_update_post( array( 'ID' => $old, 'post_status' => 'draft' ) );
+	}
+	update_option( 'acr_partners_version', ACR_PARTNERS_VERSION );
+	return $new;
+}
+add_action( 'init', function () {
+	if ( get_option( 'acr_partners_version' ) !== ACR_PARTNERS_VERSION && get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		acr_partners_sync();
+	}
+}, 30 );

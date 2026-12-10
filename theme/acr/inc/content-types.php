@@ -21,8 +21,10 @@ function acr_postes() {
 
 function acr_niveaux_partenaires() {
 	return array(
-		'institutionnel' => 'Partenaires institutionnels',
-		'majeur'         => 'Partenaires majeurs',
+		'officiel'       => 'Partenaires officiels',
+		'institutionnel' => 'Institutionnels',
+		'majeur'         => 'Majors',
+		'premium'        => 'Premium',
 		'partenaire'     => 'Partenaires',
 	);
 }

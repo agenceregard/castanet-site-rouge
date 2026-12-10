@@ -472,7 +472,7 @@ function acr_answer_partners( $nq ) {
 	if ( preg_match( '/offre|avantage|reduction|carte/', $nq ) ) {
 		return acr_from_pages( 'partenaire', array( 'partenaires/offres-partenaires' ), $nq, 'La liste des offres partenaires n\'est pas encore publiée.' );
 	}
-	$maj = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => 6, 'meta_key' => 'acr_niveau', 'meta_value' => 'majeur', 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+	$maj = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => 6, 'meta_key' => 'acr_niveau', 'meta_value' => array( 'officiel', 'majeur' ), 'meta_compare' => 'IN', 'orderby' => 'menu_order', 'order' => 'ASC' ) );
 	return array( 'ok' => true, 'sujet' => 'partenaire', 'texte' => count( $all ) . ' partenaires soutiennent l\'ACR' . ( $maj ? ', dont ' . implode( ', ', wp_list_pluck( $maj, 'post_title' ) ) . '.' : '.' ) . ' Contact partenariats : ' . $mail . '.', 'liens' => array_filter( array( $page ? acr_a( 'Nos partenaires', $page ) : null, acr_a( 'Devenir partenaire', ( get_page_by_path( 'partenaires/devenir-partenaire' ) ? get_permalink( get_page_by_path( 'partenaires/devenir-partenaire' ) ) : 'mailto:' . $mail ) ) ) ) );
 }
 

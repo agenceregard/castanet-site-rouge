@@ -50,7 +50,7 @@ function acr_partenaire_box( $post ) {
 	echo '</select></label></p>';
 	echo '<p><label><strong>Lien vers le site du partenaire</strong><br><input type="url" class="widefat" name="acr_url" value="' . esc_attr( get_post_meta( $post->ID, 'acr_url', true ) ) . '" placeholder="https://"></label></p>';
 	$b = get_post_meta( $post->ID, 'acr_bandeau', true );
-	echo '<p><label><input type="checkbox" name="acr_bandeau" value="1"' . checked( '' === $b || '1' === $b, true, false ) . '> Afficher dans le bandeau défilant de l\'accueil (partenaires institutionnels et majeurs uniquement)</label></p>';
+	echo '<p><label><input type="checkbox" name="acr_bandeau" value="1"' . checked( '' === $b || '1' === $b, true, false ) . '> Afficher dans le bandeau défilant de l\'accueil (partenaires officiels, institutionnels et majors uniquement)</label></p>';
 	echo '<p class="description">Le logo se choisit dans le bloc « Logo ». L\'ordre se règle dans « Attributs » (plus petit = plus haut).</p>';
 }
 

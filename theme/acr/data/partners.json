@@ -1,27 +1,21 @@
 [
  {
+  "nom": "Intersport Labège",
+  "url": "",
+  "niveau": "officiel",
+  "logo": "intersport-labege.webp"
+ },
+ {
+  "nom": "Kappa",
+  "url": "https://www.kappa.fr/",
+  "niveau": "officiel",
+  "logo": "kappa.webp"
+ },
+ {
   "nom": "Mairie de Castanet-Tolosan",
   "url": "https://www.castanet-tolosan.fr/accueil-3.html",
   "niveau": "institutionnel",
   "logo": "mairie-de-castanet-tolosan.webp"
- },
- {
-  "nom": "Région Occitanie",
-  "url": "https://www.laregion.fr/",
-  "niveau": "institutionnel",
-  "logo": "region-occitanie.webp"
- },
- {
-  "nom": "Département de la Haute-Garonne",
-  "url": "https://www.haute-garonne.fr/",
-  "niveau": "institutionnel",
-  "logo": "departement-de-la-haute-garonne.webp"
- },
- {
-  "nom": "Sicoval",
-  "url": "https://www.sicoval.fr/",
-  "niveau": "institutionnel",
-  "logo": "sicoval.webp"
  },
  {
   "nom": "Fédération Française de Rugby",
@@ -42,6 +36,24 @@
   "logo": "comite-de-haute-garonne-de-rugby.webp"
  },
  {
+  "nom": "Région Occitanie",
+  "url": "https://www.laregion.fr/",
+  "niveau": "institutionnel",
+  "logo": "region-occitanie.webp"
+ },
+ {
+  "nom": "Département de la Haute-Garonne",
+  "url": "https://www.haute-garonne.fr/",
+  "niveau": "institutionnel",
+  "logo": "departement-de-la-haute-garonne.webp"
+ },
+ {
+  "nom": "Sicoval",
+  "url": "https://www.sicoval.fr/",
+  "niveau": "institutionnel",
+  "logo": "sicoval.webp"
+ },
+ {
   "nom": "Agence nationale du Sport",
   "url": "http://www.agencedusport.fr/",
   "niveau": "institutionnel",
@@ -54,22 +66,16 @@
   "logo": "france-travail.webp"
  },
  {
-  "nom": "Intersport Labège",
+  "nom": "Groupe Alliaserv",
   "url": "",
   "niveau": "majeur",
-  "logo": "intersport-labege.webp"
+  "logo": "groupe-alliaserv.webp"
  },
  {
   "nom": "Intermarché Castanet-Tolosan",
   "url": "",
   "niveau": "majeur",
   "logo": "intermarche-castanet-tolosan.webp"
- },
- {
-  "nom": "Groupe Alliaserv",
-  "url": "",
-  "niveau": "majeur",
-  "logo": "groupe-alliaserv.webp"
  },
  {
   "nom": "Green Energy",
@@ -84,52 +90,72 @@
   "logo": "citroen-toulouse-montaudran.webp"
  },
  {
-  "nom": "Noguera et Fils",
-  "url": "https://nogueraetfils.com/",
-  "niveau": "majeur",
-  "logo": "noguera-et-fils.webp"
- },
- {
-  "nom": "Boucherie charcuterie traiteur",
-  "url": "",
-  "niveau": "majeur",
-  "logo": "boucherie-charcuterie-traiteur.webp"
- },
- {
-  "nom": "Kappa",
-  "url": "https://www.kappa.fr/",
-  "niveau": "majeur",
-  "logo": "kappa.webp"
- },
- {
-  "nom": "Suez",
-  "url": "https://www.toutsurmoneau.fr/",
-  "niveau": "majeur",
-  "logo": "suez.webp"
- },
- {
   "nom": "Jean Lefebvre",
   "url": "",
   "niveau": "majeur",
   "logo": "jean-lefebvre.webp"
  },
  {
-  "nom": "Abeille Verte",
-  "url": "https://abeille-verte.fr/",
-  "niveau": "majeur",
-  "logo": "abeille-verte.webp"
- },
- {
   "nom": "Alter Ego",
   "url": "https://alterego-rh.fr/",
-  "niveau": "majeur",
+  "niveau": "premium",
   "logo": "alter-ego.webp"
+ },
+ {
+  "nom": "Noguera et Fils",
+  "url": "https://nogueraetfils.com/",
+  "niveau": "premium",
+  "logo": "noguera-et-fils.webp"
+ },
+ {
+  "nom": "Boucherie Terres d'Oc",
+  "url": "",
+  "niveau": "premium",
+  "logo": "boucherie-charcuterie-traiteur.webp",
+  "ancien_nom": "Boucherie charcuterie traiteur"
  },
  {
   "nom": "La Compagnie des Déboucheurs",
   "url": "",
-  "niveau": "majeur",
+  "niveau": "premium",
   "logo": "la-compagnie-des-deboucheurs.webp"
+ },
+ {
+  "nom": "NetApp",
+  "niveau": "premium",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Mast",
+  "niveau": "premium",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "AXA – Richard Saint-Arromas",
+  "url": "https://agence.axa.fr/distributeur/0004096204",
+  "niveau": "premium",
+  "logo": "axa.webp",
+  "ancien_nom": "AXA"
+ },
+ {
+  "nom": "Damien Jardin",
+  "niveau": "premium",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Dephys",
+  "niveau": "premium",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Stordata",
+  "url": "https://www.stordata.fr/",
+  "niveau": "premium",
+  "logo": "stordata.webp"
  },
  {
   "nom": "Starbat",
@@ -144,16 +170,10 @@
   "logo": "socex.webp"
  },
  {
-  "nom": "Altevia Expertise",
-  "url": "",
+  "nom": "Idealle",
   "niveau": "partenaire",
-  "logo": "altevia-expertise.webp"
- },
- {
-  "nom": "Stordata",
-  "url": "https://www.stordata.fr/",
-  "niveau": "partenaire",
-  "logo": "stordata.webp"
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "A+ Glass",
@@ -186,16 +206,10 @@
   "logo": "vitreal.webp"
  },
  {
-  "nom": "Elsan Clinique Saint-Orens",
-  "url": "https://www.elsan.care/fr",
+  "nom": "Le Hangar Training Escalquens",
   "niveau": "partenaire",
-  "logo": "elsan-clinique-saint-orens.webp"
- },
- {
-  "nom": "Le Rêve Intérieur",
-  "url": "https://www.unreveinterieur.fr/",
-  "niveau": "partenaire",
-  "logo": "le-reve-interieur.webp"
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Infynergie",
@@ -204,16 +218,22 @@
   "logo": "infynergie.webp"
  },
  {
-  "nom": "AXA",
-  "url": "https://agence.axa.fr/distributeur/0004096204",
+  "nom": "Au Boulot",
   "niveau": "partenaire",
-  "logo": "axa.webp"
+  "logo": null,
+  "url": ""
  },
  {
-  "nom": "Authié Rénovation",
-  "url": "https://authie-renovation.com/",
+  "nom": "Sol Conseil",
   "niveau": "partenaire",
-  "logo": "authie-renovation.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Mytria",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Autobilan contrôle technique",
@@ -234,10 +254,16 @@
   "logo": "audition-tolosane.webp"
  },
  {
-  "nom": "Le Jardin de Lana",
-  "url": "https://lejardindelana.fr/",
+  "nom": "Cuisines Omega",
   "niveau": "partenaire",
-  "logo": "le-jardin-de-lana.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Excédent",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Crédit Mutuel",
@@ -276,16 +302,28 @@
   "logo": "a-t-r-o.webp"
  },
  {
-  "nom": "No Code Toulouse",
-  "url": "https://nocodetoulouse.fr/",
+  "nom": "O2 Castanet-Tolosan",
   "niveau": "partenaire",
-  "logo": "no-code-toulouse.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Nacejan TP",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Mareti",
   "url": "https://www.pagesjaunes.fr/siret/98218560500010",
   "niveau": "partenaire",
   "logo": "mareti.webp"
+ },
+ {
+  "nom": "Rydge",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Cegetp",
@@ -300,6 +338,12 @@
   "logo": "kb-immo-31.webp"
  },
  {
+  "nom": "Groupama Castanet-Tolosan",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
+ },
+ {
   "nom": "SG Courtois",
   "url": "https://banque.sg.fr/fr/regions/courtois/",
   "niveau": "partenaire",
@@ -312,10 +356,16 @@
   "logo": "castanet-optique.webp"
  },
  {
-  "nom": "Koesio",
-  "url": "https://koesio.com/",
+  "nom": "Copy SLD",
   "niveau": "partenaire",
-  "logo": "koesio.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Attila",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Jean Latour",
@@ -330,10 +380,10 @@
   "logo": "olives-castanet.webp"
  },
  {
-  "nom": "McDonald's Castanet",
-  "url": "https://www.mcdonalds.fr/restaurants/mcdonalds-castanet/958",
+  "nom": "Carrefour City Castanet",
   "niveau": "partenaire",
-  "logo": "mcdonald-s-castanet.webp"
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Couret Voyages",
@@ -342,16 +392,28 @@
   "logo": "couret-voyages.webp"
  },
  {
-  "nom": "CDP Conseil",
-  "url": "https://www.cdp-conseil.fr/",
+  "nom": "Liechti Plomberie",
   "niveau": "partenaire",
-  "logo": "cdp-conseil.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Regard",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Majie",
   "url": "https://majie.pro/",
   "niveau": "partenaire",
   "logo": "majie.webp"
+ },
+ {
+  "nom": "Lauragais Motoculture",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  },
  {
   "nom": "Les Bois du Midi",
@@ -372,27 +434,45 @@
   "logo": "marie-koller-lunetier.webp"
  },
  {
-  "nom": "Eurécia",
-  "url": "https://www.eurecia.com/",
+  "nom": "ECS Saphir",
   "niveau": "partenaire",
-  "logo": "eurecia.webp"
+  "logo": null,
+  "url": ""
  },
  {
-  "nom": "Cru La Livinière",
-  "url": "https://www.cru-la-liviniere.com/",
+  "nom": "Terres Cuites du Saves",
   "niveau": "partenaire",
-  "logo": "cru-la-liviniere.webp"
+  "logo": null,
+  "url": ""
  },
  {
-  "nom": "Pradel Paysagiste",
-  "url": "https://www.pradel-paysagiste.com/",
+  "nom": "Bonici Pizza",
   "niveau": "partenaire",
-  "logo": "pradel-paysagiste.webp"
+  "logo": null,
+  "url": ""
  },
  {
-  "nom": "Sobcal",
-  "url": "https://www.sobcal.com/",
+  "nom": "Ibis Styles Labège",
   "niveau": "partenaire",
-  "logo": "sobcal.webp"
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Cryo Control",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Les Climaticiens Toulousains",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
+ },
+ {
+  "nom": "Climatopac",
+  "niveau": "partenaire",
+  "logo": null,
+  "url": ""
  }
 ]

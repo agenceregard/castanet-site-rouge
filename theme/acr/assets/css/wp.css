@@ -269,3 +269,22 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 .news-solo .ncard.big{grid-column:span 2;grid-row:span 2}
 @media (max-width:860px){.news-solo .news-grid{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.news-solo .ncard.big{grid-column:span 2;grid-row:auto}}
 @media (max-width:560px){.news-solo .news-grid{grid-template-columns:1fr}.news-solo .ncard.big{grid-column:auto}}
+
+/* Partenaires 2026-27 : officiels, institutionnels, majors, premium, partenaires (10/12/2026). */
+.pg-off{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:20px}
+.pg-off > *{aspect-ratio:2/1;padding:18px 24px}
+.pg-maj{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pg-prem{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pg-prem > *{aspect-ratio:2/1}
+.plogos b{display:grid;place-items:center;position:absolute;inset:8%;font-family:var(--font-h);font-weight:400;font-size:1.15rem;line-height:1.05;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);text-align:center;text-wrap:balance}
+@media (max-width:860px){.pg-prem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.pg-off{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-prem{grid-template-columns:repeat(2,minmax(0,1fr))}.plogos b{font-size:.95rem}}
+/* Grilles de logos centrées même quand la dernière ligne est incomplète. */
+.partners .plogos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;--n:8}
+.partners .plogos > *{flex:0 0 calc((100% - (var(--n) - 1) * 12px) / var(--n))}
+.partners .pg-off{--n:2;max-width:580px;margin:0 auto}
+.partners .pg-inst{--n:9}
+.partners .pg-maj,.partners .pg-prem{--n:5}
+@media (max-width:860px){.partners .plogos{--n:5}.partners .pg-maj,.partners .pg-prem{--n:3}.partners .pg-off{--n:2}}
+@media (max-width:560px){.partners .plogos{--n:3}.partners .pg-maj,.partners .pg-prem,.partners .pg-off{--n:2}}
+.p-intro{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
