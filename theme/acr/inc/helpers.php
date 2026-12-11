@@ -143,7 +143,7 @@ function acr_partner_tile( $p, $size = 'medium', $hidden = false ) {
 	$url   = get_post_meta( $p->ID, 'acr_url', true );
 	$niv   = acr_niveaux_partenaires()[ get_post_meta( $p->ID, 'acr_niveau', true ) ] ?? '';
 	$img   = has_post_thumbnail( $p ) ? get_the_post_thumbnail( $p, $size, array( 'alt' => $hidden ? '' : $title, 'loading' => 'lazy' ) ) : '<b>' . esc_html( $title ) . '</b>';
-	$data  = array( 'nom' => $title, 'niveau' => $niv, 'logo' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'medium' ) : '', 'url' => $url );
+	$data  = array( 'nom' => $title, 'niveau' => $niv, 'logo' => has_post_thumbnail( $p ) ? get_the_post_thumbnail_url( $p, 'large' ) : '', 'url' => $url );
 	foreach ( array_keys( acr_fiche_fields() ) as $k ) { $data[ substr( $k, 4 ) ] = (string) get_post_meta( $p->ID, $k, true ); }
 	$attr = ' class="pfiche" data-fiche="' . esc_attr( wp_json_encode( $data ) ) . '" title="' . esc_attr( $title ) . '"' . ( $hidden ? ' aria-hidden="true" tabindex="-1"' : ' aria-haspopup="dialog"' );
 	return '<a href="' . esc_url( $url ?: '#fiche' ) . '"' . $attr . '>' . $img . '</a>';

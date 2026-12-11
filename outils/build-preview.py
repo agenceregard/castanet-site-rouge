@@ -57,6 +57,7 @@ def links(fr):
         return m.group(1)+'data-acr-src="'+k+'"' if k else m.group(0)
     fr=re.sub(r'(<img\b[^>]*?)src="(http://localhost:8088[^"]+)"',img,fr)
     fr=re.sub(r'\s(srcset|sizes)="[^"]*"','',fr)
+    fr=re.sub(r'(&quot;logo&quot;:&quot;)(http:\\/\\/localhost:8088[^&]+)(&quot;)', lambda m: m.group(1)+'@acr:'+(datauri(m.group(2).replace('\\/','/')) or '')+m.group(3), fr)
     fr=re.sub(r'style="([^"]*?)url\(([\'"]?)(http://localhost:8088[^)\'"]+)\2\)', lambda m: 'data-acr-bg="'+(datauri(m.group(3)) or '')+'" style="'+m.group(1)+'', fr)
     return fr
 shell=None
@@ -92,7 +93,7 @@ if os.path.isdir(_fav):
 data={'pages':pages,'img':{v[0]:v[1] for v in imgs.values()}}
 router='''<script>
 (function(){var D=%s;var main=document.getElementById('main');
-function img(r){r.querySelectorAll('[data-acr-src]').forEach(function(e){e.src=D.img[e.getAttribute('data-acr-src')]||''});r.querySelectorAll('[data-acr-bg]').forEach(function(e){var k=D.img[e.getAttribute('data-acr-bg')];if(k)e.style.backgroundImage='url('+k+')'})}
+function img(r){r.querySelectorAll('[data-fiche]').forEach(function(e){var v=e.getAttribute('data-fiche');if(v.indexOf('@acr:')>-1)e.setAttribute('data-fiche',v.replace(/@acr:(i\\d+)/g,function(m,k){return D.img[k]||''}))});r.querySelectorAll('[data-acr-src]').forEach(function(e){e.src=D.img[e.getAttribute('data-acr-src')]||''});r.querySelectorAll('[data-acr-bg]').forEach(function(e){var k=D.img[e.getAttribute('data-acr-bg')];if(k)e.style.backgroundImage='url('+k+')'})}
 function show(){var h=location.hash.replace(/^#/,'')||'/';var a=h.split('#');var p=a[0];if(!D.pages[p]){var q=p.split('?')[0];p=D.pages[q]?q:'/';}var P=D.pages[p];main.innerHTML=P.h;document.body.className=P.c;document.title=P.t;img(main);main.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=document.createElement('p');m.className='form-msg ok';m.textContent='Prévisualisation : l\\u2019envoi est désactivé. Sur le site en ligne, ce message partira par e-mail au club.';f.parentNode.insertBefore(m,f);m.scrollIntoView({block:'center'})})});document.querySelectorAll('.nav li.open').forEach(function(l){l.classList.remove('open')});document.body.classList.remove('menu-open');window.scrollTo(0,0);main.querySelectorAll('.track-nav button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.parentNode.dataset.for);if(t)t.scrollBy({left:276*b.dataset.dir,behavior:'smooth'})})});if(a[1]){var el=document.getElementById(a[1]);if(el)setTimeout(function(){el.scrollIntoView()},0)}}
 window.addEventListener('hashchange',show);img(document);show();})();
 </script>'''%json.dumps(data,ensure_ascii=False)
