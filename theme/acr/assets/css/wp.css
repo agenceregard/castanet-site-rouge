@@ -316,3 +316,14 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 /* Crédit Regard cliquable dans le pied de page */
 .f-legal .credit a{color:inherit;text-decoration:none}
 .f-legal .credit a:hover b,.f-legal .credit a:focus-visible b{text-decoration:underline}
+/* Archive des newsletters (page Newsletter, sous l'inscription) */
+.nl-archive{max-width:1000px;margin:56px auto 0}
+.nl-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:8px}
+.nl-card{flex:0 1 250px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink2);text-decoration:none}
+.nl-cover{display:block;width:100%;aspect-ratio:595/842;background:#F4F1EE;border:1px solid var(--bd);overflow:hidden;margin-bottom:10px;transition:transform .2s}
+.nl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.nl-card b{font-family:var(--font-h);font-weight:400;font-size:1.6rem;line-height:1}
+.nl-card small{color:#6B635C;font-weight:600}
+.nl-read{margin-top:6px;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+a.nl-card:hover .nl-cover{transform:translateY(-3px)}
+a.nl-card:hover .nl-read{text-decoration:underline}

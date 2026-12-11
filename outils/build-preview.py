@@ -51,6 +51,7 @@ def links(fr):
         if n not in seen and len(seen)<400: seen.add(n); queue.append(n)
         fr_=m.group(2).split('#',1)
         return m.group(1)+'="#'+n+('#'+fr_[1] if len(fr_)>1 and fr_[1] else '')+'"'
+    fr=re.sub(r'href="(http://localhost:8088[^"]+\.pdf)"', lambda m: 'href="#" data-acr-file="'+(datauri(m.group(1)) or '')+'"', fr)
     fr=re.sub(r'(href)="(http://localhost:8088[^"]*)"',rep,fr)
     def img(m):
         k=datauri(m.group(2))
@@ -93,7 +94,7 @@ if os.path.isdir(_fav):
 data={'pages':pages,'img':{v[0]:v[1] for v in imgs.values()}}
 router='''<script>
 (function(){var D=%s;var main=document.getElementById('main');
-function img(r){r.querySelectorAll('[data-fiche]').forEach(function(e){var v=e.getAttribute('data-fiche');if(v.indexOf('@acr:')>-1)e.setAttribute('data-fiche',v.replace(/@acr:(i\\d+)/g,function(m,k){return D.img[k]||''}))});r.querySelectorAll('[data-acr-src]').forEach(function(e){e.src=D.img[e.getAttribute('data-acr-src')]||''});r.querySelectorAll('[data-acr-bg]').forEach(function(e){var k=D.img[e.getAttribute('data-acr-bg')];if(k)e.style.backgroundImage='url('+k+')'})}
+function img(r){r.querySelectorAll('[data-acr-file]').forEach(function(e){var d=D.img[e.getAttribute('data-acr-file')];if(!d)return;var i=d.indexOf(','),bin=atob(d.slice(i+1)),u=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);e.href=URL.createObjectURL(new Blob([u],{type:d.slice(5,d.indexOf(';'))}));e.removeAttribute('data-acr-file')});r.querySelectorAll('[data-fiche]').forEach(function(e){var v=e.getAttribute('data-fiche');if(v.indexOf('@acr:')>-1)e.setAttribute('data-fiche',v.replace(/@acr:(i\\d+)/g,function(m,k){return D.img[k]||''}))});r.querySelectorAll('[data-acr-src]').forEach(function(e){e.src=D.img[e.getAttribute('data-acr-src')]||''});r.querySelectorAll('[data-acr-bg]').forEach(function(e){var k=D.img[e.getAttribute('data-acr-bg')];if(k)e.style.backgroundImage='url('+k+')'})}
 function show(){var h=location.hash.replace(/^#/,'')||'/';var a=h.split('#');var p=a[0];if(!D.pages[p]){var q=p.split('?')[0];p=D.pages[q]?q:'/';}var P=D.pages[p];main.innerHTML=P.h;document.body.className=P.c;document.title=P.t;img(main);main.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=document.createElement('p');m.className='form-msg ok';m.textContent='Prévisualisation : l\\u2019envoi est désactivé. Sur le site en ligne, ce message partira par e-mail au club.';f.parentNode.insertBefore(m,f);m.scrollIntoView({block:'center'})})});document.querySelectorAll('.nav li.open').forEach(function(l){l.classList.remove('open')});document.body.classList.remove('menu-open');window.scrollTo(0,0);main.querySelectorAll('.track-nav button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.parentNode.dataset.for);if(t)t.scrollBy({left:276*b.dataset.dir,behavior:'smooth'})})});if(a[1]){var el=document.getElementById(a[1]);if(el)setTimeout(function(){el.scrollIntoView()},0)}}
 window.addEventListener('hashchange',show);img(document);show();})();
 </script>'''%json.dumps(data,ensure_ascii=False)

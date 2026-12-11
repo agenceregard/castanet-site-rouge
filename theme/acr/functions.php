@@ -21,4 +21,5 @@ require ACR_DIR . '/inc/seed.php';
 require ACR_DIR . '/inc/assistant.php';
 require ACR_DIR . '/inc/contact.php';
 require ACR_DIR . '/inc/newsletter.php';
+require ACR_DIR . '/inc/newsletters.php';
 require ACR_DIR . '/inc/map.php';
