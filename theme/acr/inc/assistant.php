@@ -98,7 +98,7 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'acr/v1', '/assistant', array(
 		'methods'             => 'POST',
 		'permission_callback' => 'acr_assistant_allowed',
-		'args'                => array( 'q' => array( 'type' => 'string', 'required' => true ) ),
+		'args'                => array( 'q' => array( 'type' => 'string', 'required' => true ), 'h' => array( 'type' => 'array', 'required' => false ) ),
 		'callback'            => function ( WP_REST_Request $r ) {
 			$q = trim( wp_strip_all_tags( (string) $r->get_param( 'q' ) ) );
 			$q = mb_substr( $q, 0, 300 );
@@ -108,7 +108,8 @@ add_action( 'rest_api_init', function () {
 			$n = (int) get_transient( $k );
 			if ( $n > 40 && ! current_user_can( 'edit_posts' ) ) { return new WP_Error( 'trop', 'Trop de questions, réessayez dans quelques minutes.', array( 'status' => 429 ) ); }
 			set_transient( $k, $n + 1, 10 * MINUTE_IN_SECONDS );
-			$a = acr_assistant_answer( $q );
+			$h = $r->get_param( 'h' );
+			$a = acr_ia_answer( $q, is_array( $h ) ? $h : array() ) ?: acr_assistant_answer( $q );
 			acr_assistant_log( $q, $a );
 			if ( ! current_user_can( 'edit_posts' ) && 'public' === acr_assistant_opts()['mode'] ) { unset( $a['manque'] ); }
 			return $a;
@@ -248,7 +249,7 @@ function acr_a( $label, $url, $blank = false ) {
 
 function acr_contact_for( $sujet ) {
 	$map = array( 'inscription' => 'contact_inscriptions', 'tarif' => 'contact_inscriptions', 'horaire' => 'contact_edr', 'edr' => 'contact_edr', 'equipe' => 'contact_sportif', 'match' => 'contact_sportif', 'partenaire' => 'partenaires_email', 'benevole' => 'contact_benevolat', 'evenement' => 'contact_benevolat' );
-	$mail = isset( $map[ $sujet ] ) ? ( 'partenaires_email' === $map[ $sujet ] ? acr_url( 'partenaires_email' ) : acr_opt( $map[ $sujet ] ) ) : '';
+	$mail = isset( $map[ $sujet ] ) ? acr_url( $map[ $sujet ] ) : '';
 	return $mail ?: acr_url( 'contact_email' );
 }
 
@@ -287,9 +288,90 @@ function acr_team_label( $key ) {
 	return $t[ $key ]['label'] ?? $key;
 }
 
+/** Intention FFR nette (match, résultat, classement), sinon chaîne vide. */
+function acr_assistant_ffr_intent( $nq ) {
+	if ( preg_match( '/photo|video|billet|abonnement|buvette|repas|benevole|partenaire/', $nq ) ) { return ''; }
+	if ( preg_match( '/\b(classement|classes?|rang|position|leader|en tete|combien de points|premier de la poule)\b/', $nq ) ) { return 'classement'; }
+	if ( preg_match( '/\b(resultats?|scores?|gagne|perdu|victoire|defaite|dernier match|derniers matchs|match d hier)\b/', $nq ) ) { return 'resultat'; }
+	if ( preg_match( '/prochains? match|prochaine rencontre|\bquand (joue|jouent|est le match|a lieu le match)|\bcalendrier\b|\badversaire|\bjouen?t? (quand|ou|contre|ce|dimanche|samedi|le|a domicile)|\bmatchs? (de|du|des|ce|cette|dimanche|samedi|a domicile)|a quelle heure (joue|commence|le match)|coup d envoi|on joue contre|joue t on|ce week end/', $nq ) ) { return 'match'; }
+	return '';
+}
+
+/** Âge ou année de naissance → catégorie, horaires et cotisation. */
+function acr_answer_age( $nq ) {
+	if ( ! preg_match( '/enfant|fils|fille|ne en|nee en|nes en|categorie|ans\b|petit|gamin|garcon/', $nq ) ) { return null; }
+	$year = 0;
+	if ( preg_match( '/\b(20[012]\d)\b/', $nq, $m ) ) { $year = (int) $m[1]; }
+	elseif ( preg_match( '/\b([2-9]|1[0-9]) ans\b/', $nq, $m ) ) { $year = 2026 - (int) $m[1]; } // saison 2026/2027
+	if ( ! $year || $year < 2005 || $year > 2024 ) { return null; }
+	$map = array( 2024 => array( '', 'trop jeune' ), 2023 => array( 'baby', 'Baby rugby' ), 2022 => array( 'baby', 'Baby rugby (né de juillet à décembre 2022) ou U6 (né de janvier à juin 2022)' ), 2021 => array( 'u6', 'U6' ), 2020 => array( 'u8', 'U8' ), 2019 => array( 'u8', 'U8' ), 2018 => array( 'u10', 'U10' ), 2017 => array( 'u10', 'U10' ), 2016 => array( 'u12', 'U12' ), 2015 => array( 'u12', 'U12' ), 2014 => array( 'u14', 'U14' ), 2013 => array( 'u14', 'U14' ) );
+	$who = preg_match( '/\bfille\b/', $nq ) ? 'votre fille' : ( preg_match( '/\bfils\b/', $nq ) ? 'votre fils' : 'votre enfant' );
+	if ( $year >= 2024 ) { return array( 'ok' => true, 'sujet' => 'edr', 'texte' => 'L\'école de rugby accueille les enfants à partir du baby rugby (nés en 2023 et de juillet à décembre 2022). ' . ucfirst( $who ) . ' pourra commencer la saison prochaine.', 'liens' => array( acr_a( 'École de rugby', home_url( '/ecole-de-rugby/' ) ) ) ); }
+	if ( $year <= 2012 ) {
+		$lab = $year >= 2011 ? 'cadets (U16)' : 'juniors (U18 / U19)';
+		$pg  = get_page_by_path( 'academie' );
+		return array( 'ok' => true, 'sujet' => 'equipe', 'texte' => 'Né en ' . $year . ', ' . $who . ' joue avec les ' . $lab . ' de l\'Académie (entente Castanet / Saint-Orens). Pour un essai ou une inscription : ' . acr_contact_for( 'inscription' ) . ' ou ' . acr_url( 'contact_tel' ) . '.', 'liens' => array_filter( array( $pg ? acr_a( 'L\'Académie', get_permalink( $pg ) ) : null, acr_a( 'S\'inscrire', home_url( '/nous-rejoindre/inscriptions/' ) ) ) ) );
+	}
+	list( $cat, $label ) = $map[ $year ];
+	$txt = 'Né en ' . $year . ', ' . $who . ' joue en ' . $label . ' cette saison (2026/2027).';
+	$k   = $cat && 'baby' !== $cat ? acr_page_knowledge( 'ecole-de-rugby/' . $cat ) : acr_page_knowledge( 'ecole-de-rugby/planning' );
+	$hor = array();
+	$eur = '';
+	foreach ( $k ? $k['lines'] : array() as $l ) {
+		if ( 'baby' === $cat && false === stripos( $l, 'baby' ) ) { continue; }
+		if ( preg_match( '/\d+ ?h/', $l ) && count( $hor ) < 3 ) { $hor[] = rtrim( $l, '.' ); }
+		if ( ! $eur && preg_match( '/€/u', $l ) ) { $eur = rtrim( $l, '.' ); }
+	}
+	if ( 'baby' === $cat ) { $eur = 'Cotisation : 80 € pour la saison'; }
+	if ( $hor ) { $txt .= ' Entraînements : ' . implode( ' ; ', $hor ) . '.'; }
+	if ( $eur ) { $txt .= ' ' . ( false === stripos( $eur, 'cotisation' ) ? 'Cotisation : ' . lcfirst( $eur ) : $eur ) . '.'; }
+	$txt .= ' Les filles comme les garçons sont les bienvenus, et on peut venir essayer à tout moment de la saison.';
+	$pg   = $cat && 'baby' !== $cat ? get_page_by_path( 'ecole-de-rugby/' . $cat ) : get_page_by_path( 'ecole-de-rugby' );
+	return array( 'ok' => true, 'sujet' => 'edr', 'texte' => $txt, 'liens' => array_filter( array( $pg ? acr_a( acr_t( $pg ), get_permalink( $pg ) ) : null, acr_a( 'Inscriptions', home_url( '/nous-rejoindre/inscriptions/' ) ) ) ) );
+}
+
 function acr_assistant_answer( $q ) {
+	$a = acr_assistant_route( $q );
+	if ( empty( $a['ok'] ) ) {
+		$kb = acr_kb_answer( $q );
+		if ( $kb ) { $kb['manque'] = $a['manque'] ?? ''; return $kb; }
+	}
+	return $a;
+}
+
+function acr_assistant_route( $q ) {
 	$nq    = acr_norm( $q );
+	if ( preg_match( '/^(bonjour|bonsoir|salut|hello|coucou|merci( beaucoup)?|ok|super|top|au revoir)( a vous| a toi)?$/', $nq ) ) {
+		return array( 'ok' => true, 'sujet' => 'politesse', 'texte' => 0 === strpos( $nq, 'merci' ) || in_array( $nq, array( 'ok', 'super', 'top' ), true ) ? 'Avec plaisir ! N\'hésitez pas si vous avez une autre question sur le club.' : ( 'au revoir' === $nq ? 'Au revoir et à bientôt au Lautard !' : 'Bonjour ! Posez-moi votre question sur le club : matchs, résultats, inscriptions, horaires, tarifs, partenaires, événements…' ), 'liens' => array() );
+	}
+	$kb    = acr_kb_answer( $q );
+	$ffr   = acr_assistant_ffr_intent( $nq );
+	$age   = acr_answer_age( $nq );
+	if ( $age && ! ( $kb && $kb['_entity'] ) ) { return $age; }
+	if ( $ffr && ! ( $kb && $kb['_entity'] && 'partenaire' !== ( $kb['_src'] ?? '' ) ) ) {
+		return acr_answer_ffr( $ffr, acr_assistant_team( $nq ) ?: acr_opt( 'ffr_main', 'federale-2' ), (bool) acr_assistant_team( $nq ) );
+	}
+	if ( $kb && $kb['_entity'] ) { return $kb; } // la question cite un partenaire, une personne, un événement précis
 	$sujet = acr_assistant_topic( $nq );
+	if ( in_array( $sujet, array( 'match', 'resultat', 'classement' ), true ) ) { $sujet = ''; } // pas d'intention FFR nette
+	if ( 'horaire' === $sujet && preg_match( '/\bqui\b/', $nq ) ) { $sujet = 'equipe'; }
+	if ( preg_match( '/\bqui (s occupe|gere|est (le|la) responsable|dirige|preside)|\bresponsable (de|du|des)\b/', $nq ) ) {
+		$org = acr_answer_org( $nq );
+		if ( ! empty( $org['_hits'] ) ) { return $org; }
+	}
+	if ( preg_match( '/newsletter|en but\b/', $nq ) && ! preg_match( '/benevole du mois|portrait|qui est/', $nq ) ) {
+		$pg = get_page_by_path( 'newsletter' );
+		if ( $pg && preg_match( '/inscri|recevoir|abonner|s abonner/', $nq ) ) { return array( 'ok' => true, 'sujet' => 'newsletter', 'texte' => 'Pour recevoir la newsletter du club, inscrivez-vous avec votre prénom et votre e-mail sur la page Newsletter. Les anciens numéros de « L\'En-But » sont à lire juste en dessous.', 'liens' => array( acr_a( 'Page Newsletter', get_permalink( $pg ) ) ) ); }
+	}
+	if ( preg_match( '/\b(contact|contacter|joindre|e ?mail|mail|adresse mail|telephone|numero|appeler|ecrire)\b/', $nq ) && ! ( $kb && $kb['_entity'] ) ) { return acr_answer_contact( $nq ); }
+	$cat0  = acr_assistant_edr_cat( $nq );
+	$first = in_array( $sujet, array( 'acces', 'boutique', 'don', 'organigramme' ), true )
+		|| ( 'contact' === $sujet && ! preg_match( '/communication|partenari|ecole|edr|benevol|presse/', $nq ) )
+		|| ( 'equipe' === $sujet && acr_assistant_team( $nq ) . ( preg_match( '/staff|entraine|coach|joueurs?|effectif/', $nq ) ? 'x' : '' ) !== '' && ! preg_match( '/\bcel\b|academie|combien d equipes/', $nq ) )
+		|| ( in_array( $sujet, array( 'horaire', 'tarif' ), true ) && $cat0 )
+		|| ( 'partenaire' === $sujet && preg_match( '/devenir|sponsor|partenariat|formule|entreprise|majeur|officiel|institutionnel|premium|quels sont|liste|combien de partenaires/', $nq ) );
+	if ( ! $first && $kb ) { return $kb; }
+	if ( '' === $sujet ) { return $kb ?: acr_answer_search( $q ); }
 	$team  = acr_assistant_team( $nq );
 	// « À quelle heure joue la 2B ? » : c'est un match, pas un entraînement.
 	if ( 'horaire' === $sujet && preg_match( '/\bjou(e|ent|ons)\b|\bmatch/', $nq ) ) { $sujet = 'match'; }
@@ -369,7 +451,7 @@ function acr_assistant_answer( $q ) {
 		case 'contact':
 			return acr_answer_contact( $nq );
 	}
-	return acr_answer_search( $q );
+	return acr_kb_answer( $q ) ?: acr_answer_search( $q );
 }
 
 /* ---------- Réponses spécialisées ---------- */
@@ -421,6 +503,7 @@ function acr_answer_ffr( $sujet, $key, $explicit ) {
 
 function acr_answer_teams( $nq, $team, $cat ) {
 	if ( $cat ) {
+		if ( preg_match( '/\bqui\b|entraine|educat|responsable|coach|staff/', $nq ) ) { $nq = 'responsable educatrices educateurs'; }
 		return acr_from_pages( 'edr', array( 'ecole-de-rugby/' . $cat, 'ecole-de-rugby' ), $nq . ' presentation entrainements', 'La présentation de la catégorie ' . strtoupper( $cat ) . ' n\'est pas encore publiée sur le site.' );
 	}
 	$slug = $team;
@@ -469,6 +552,13 @@ function acr_answer_partners( $nq ) {
 		$r['liens'][] = acr_a( 'Écrire à ' . $mail, 'mailto:' . $mail );
 		return $r;
 	}
+	foreach ( acr_niveaux_partenaires() as $nk => $nl ) {
+		$kw = array( 'officiel' => 'officiel', 'institutionnel' => 'institution', 'majeur' => 'major|majeur', 'premium' => 'premium' );
+		if ( isset( $kw[ $nk ] ) && preg_match( '/' . $kw[ $nk ] . '/', $nq ) ) {
+			$ps = get_posts( array( 'post_type' => 'acr_partenaire', 'numberposts' => -1, 'meta_key' => 'acr_niveau', 'meta_value' => $nk, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+			if ( $ps ) { return array( 'ok' => true, 'sujet' => 'partenaire', 'texte' => $nl . ' (' . count( $ps ) . ') : ' . implode( ', ', wp_list_pluck( $ps, 'post_title' ) ) . '.', 'liens' => array( acr_a( 'Nos partenaires', $page ) ) ); }
+		}
+	}
 	if ( preg_match( '/offre|avantage|reduction|carte/', $nq ) ) {
 		return acr_from_pages( 'partenaire', array( 'partenaires/offres-partenaires' ), $nq, 'La liste des offres partenaires n\'est pas encore publiée.' );
 	}
@@ -490,13 +580,18 @@ function acr_answer_org( $nq ) {
 		}
 	}
 	$hits = array_unique( $hits );
+	$found = (bool) $hits;
 	$txt  = $hits ? implode( ' ; ', array_slice( $hits, 0, 4 ) ) . '.' : 'Le club est présidé par ' . ( isset( $m[0] ) ? html_entity_decode( $m[0][2] ) : 'son bureau' ) . '. Retrouvez tout le bureau et le conseil d\'administration dans l\'organigramme.';
-	return array( 'ok' => true, 'sujet' => 'organigramme', 'texte' => $txt . ' Pour les joindre : ' . acr_url( 'contact_email' ) . '.', 'liens' => array( acr_a( 'Organigramme', get_permalink( $p ) ) ) );
+	return array( 'ok' => true, 'sujet' => 'organigramme', 'texte' => $txt . ' Pour les joindre : ' . acr_url( 'contact_email' ) . '.', 'liens' => array( acr_a( 'Organigramme', get_permalink( $p ) ) ), '_hits' => $found );
 }
 
 function acr_answer_contact( $nq ) {
 	$sujet = acr_assistant_topic( str_replace( array( 'contact', 'mail', 'telephone', 'joindre', 'ecrire', 'appeler' ), '', $nq ) );
-	$mail  = acr_contact_for( $sujet === 'contact' ? '' : $sujet );
+	if ( preg_match( '/ecole de rugby|\bedr\b|baby|\bu(6|8|10|12|14)\b/', $nq ) ) { $sujet = 'edr'; }
+	elseif ( preg_match( '/partenari|sponsor|mecen/', $nq ) ) { $sujet = 'partenaire'; }
+	elseif ( preg_match( '/benevol/', $nq ) ) { $sujet = 'benevole'; }
+	elseif ( preg_match( '/inscri|licence/', $nq ) ) { $sujet = 'inscription'; }
+	$mail  = preg_match( '/communication|presse|journaliste|photo/', $nq ) ? acr_url( 'communication_email' ) : acr_contact_for( $sujet === 'contact' ? '' : $sujet );
 	$txt   = 'Vous pouvez joindre le club par e-mail à ' . $mail . ' ou par téléphone au ' . acr_url( 'contact_tel' ) . '.';
 	if ( $mail !== acr_url( 'contact_email' ) ) { $txt .= ' Contact général : ' . acr_url( 'contact_email' ) . '.'; }
 	$txt .= ' Adresse : ' . acr_url( 'adresse' ) . '.';
@@ -554,6 +649,9 @@ function acr_assistant_checks() {
 		'Contacts'       => 'Comment contacter le club ?',
 		'Bureau'         => 'Qui est le président ?',
 		'Accès'          => 'Où se trouve le stade ?',
+		'Newsletter'     => 'Qui est le bénévole du mois dans la newsletter ?',
+		'Archives'       => 'C\'est quoi le tournoi de l\'Autan ?',
+		'Partenaire précis' => 'Que fait Damien Jardin ?',
 	);
 }
 
@@ -562,7 +660,7 @@ function acr_assistant_admin() {
 	$mode = $o['mode'];
 	echo '<div class="wrap"><h1>Assistant du site</h1>';
 	if ( isset( $_GET['saved'] ) ) { echo '<div class="notice notice-success is-dismissible"><p>Réglages enregistrés.</p></div>'; } // phpcs:ignore
-	echo '<p style="max-width:860px">L\'assistant répond aux visiteurs à partir des pages du site, des actualités, des partenaires, des contacts (Réglages ACR) et des données FFR. Il n\'utilise aucun service extérieur. Quand une information manque, il oriente vers le contact prévu pour le sujet.</p>';
+	echo '<p style="max-width:860px">L\'assistant répond aux visiteurs à partir des pages du site, des actualités, des partenaires, des newsletters, des archives de l\'ancien site, des contacts (Réglages ACR) et des données FFR. Il se met à jour tout seul dès qu\'un contenu change. Quand une information manque, il oriente vers le contact prévu pour le sujet.</p>';
 
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'acr_assistant_save' );
@@ -575,6 +673,7 @@ function acr_assistant_admin() {
 	submit_button( 'Enregistrer' );
 	echo '</form>';
 
+	acr_ia_admin_box();
 	echo '<h2>Tester une question</h2><div id="acr-test" style="max-width:860px"><form onsubmit="return false" style="display:flex;gap:8px"><input class="large-text" id="acr-test-q" placeholder="Ex. : à quelle heure joue l\'équipe une dimanche ?"><button class="button button-primary" id="acr-test-go">Demander</button></form><div id="acr-test-out" style="margin-top:12px"></div></div>';
 	?>
 	<script>
@@ -588,7 +687,7 @@ function acr_assistant_admin() {
 	out.innerHTML='';out.appendChild(d)})})})();
 	</script>
 	<?php
-	echo '<h2>Ce que l\'assistant sait déjà</h2><p>Une question de contrôle par sujet prévu. En rouge : ce qu\'il faut ajouter sur le site pour qu\'il réponde.</p>';
+	echo '<h2>Ce que l\'assistant sait déjà</h2><p>Une question de contrôle par sujet, avec le moteur local (sans IA). En rouge : ce qu\'il faut ajouter sur le site pour qu\'il réponde.</p>';
 	echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th style="width:130px">Sujet</th><th style="width:220px">Question</th><th>Réponse actuelle</th><th style="width:240px">À compléter</th></tr></thead><tbody>';
 	foreach ( acr_assistant_checks() as $label => $q ) {
 		$a = acr_assistant_answer( $q );
@@ -601,7 +700,7 @@ function acr_assistant_admin() {
 	if ( ! $log ) { echo '<p>Aucune question pour le moment.</p>'; } else {
 		echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th style="width:140px">Date</th><th>Question</th><th style="width:120px">Sujet</th><th style="width:110px">Réponse</th></tr></thead><tbody>';
 		foreach ( array_slice( $log, 0, 50 ) as $l ) {
-			echo '<tr><td>' . esc_html( wp_date( 'j/m H:i', $l['t'] ) ) . '</td><td>' . esc_html( $l['q'] ) . '</td><td>' . esc_html( $l['sujet'] ?: '—' ) . '</td><td>' . ( $l['ok'] ? 'Oui' : '<span style="color:#b32d2e">Contact proposé</span>' ) . '</td></tr>';
+			echo '<tr><td>' . esc_html( wp_date( 'j/m H:i', $l['t'] ) ) . '</td><td>' . esc_html( $l['q'] ) . '</td><td>' . esc_html( $l['sujet'] ?: '—' ) . '</td><td>' . ( $l['ok'] ? ( 'ia' === $l['sujet'] ? 'Oui (IA)' : 'Oui' ) : '<span style="color:#b32d2e">Contact proposé</span>' ) . '</td></tr>';
 		}
 		echo '</tbody></table><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'acr_assistant_save' );

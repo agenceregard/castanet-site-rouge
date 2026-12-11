@@ -4,12 +4,21 @@
 	if (!C || !root) return;
 	var btn = root.querySelector('.acr-bot-btn'), panel = root.querySelector('.acr-bot-panel'),
 		log = root.querySelector('.acr-bot-log'), form = root.querySelector('.acr-bot-form'),
-		input = form.querySelector('input'), chips = root.querySelector('.acr-bot-chips'), started = false;
+		input = form.querySelector('input'), chips = root.querySelector('.acr-bot-chips'), started = false, hist = [];
 
 	function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 	/* Mise en forme aérée : une phrase par paragraphe, les énumérations en liste à puces. */
 	function list(items) { var u = el('ul'); items.forEach(function (t) { u.appendChild(el('li', '', t.replace(/[.;]\s*$/, ''))); }); return u; }
 	function format(txt) {
+		if (/\n\s*[-•] /.test(String(txt))) {                        // réponse de l'IA avec une liste à puces
+			var b = el('div', 'acr-txt'), ul = null;
+			String(txt).split(/\n+/).forEach(function (l) {
+				l = l.trim(); if (!l) return;
+				if (/^[-•] /.test(l)) { if (!ul) { ul = el('ul'); b.appendChild(ul); } ul.appendChild(el('li', '', l.replace(/^[-•]\s+/, ''))); }
+				else { ul = null; b.appendChild(el('p', '', l)); }
+			});
+			return b;
+		}
 		var box = el('div', 'acr-txt');
 		var parts = String(txt).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«(])/);
 		parts.forEach(function (ph) {
@@ -62,9 +71,9 @@
 		q = (q || '').trim(); if (!q) return;
 		log.appendChild(el('div', 'acr-msg me', q)); input.value = '';
 		var w = el('div', 'acr-msg bot wait', '…'); log.appendChild(w); scroll();
-		fetch(C.url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ q: q }) })
+		fetch(C.url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ q: q, h: hist.slice(-6) }) })
 			.then(function (r) { return r.json(); })
-			.then(function (a) { w.remove(); botMsg(a); })
+			.then(function (a) { w.remove(); botMsg(a); if (a && a.texte) { hist.push({ q: q, a: String(a.texte).slice(0, 1500) }); } })
 			.catch(function () { w.remove(); botMsg({ texte: 'Je n\'arrive pas à répondre pour le moment. Vous pouvez écrire au club depuis la rubrique Contact en bas de page.' }); });
 	}
 	btn.addEventListener('click', function () { open(true); });

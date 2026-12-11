@@ -19,6 +19,8 @@ require ACR_DIR . '/inc/ffr.php';
 require ACR_DIR . '/inc/ffr-render.php';
 require ACR_DIR . '/inc/seed.php';
 require ACR_DIR . '/inc/assistant.php';
+require ACR_DIR . '/inc/assistant-kb.php';
+require ACR_DIR . '/inc/assistant-ia.php';
 require ACR_DIR . '/inc/contact.php';
 require ACR_DIR . '/inc/newsletter.php';
 require ACR_DIR . '/inc/newsletters.php';

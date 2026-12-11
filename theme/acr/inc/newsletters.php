@@ -46,6 +46,7 @@ function acr_nl_box( $post ) {
 	echo '<button type="button" class="button button-primary" id="acr_nl_pick">Choisir le PDF</button> ';
 	echo '<span id="acr_nl_name">' . ( $url ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( basename( $url ) ) . '</a>' : 'Aucun fichier choisi' ) . '</span></p>';
 	echo '<p><label><strong>Sous-titre affiché</strong> (ex. « Octobre 2026 ») <br><input type="text" class="widefat" name="acr_nl_mois" value="' . esc_attr( get_post_meta( $post->ID, 'acr_nl_mois', true ) ) . '" placeholder="Laisser vide pour le mois de la date de publication"></label></p>';
+	echo '<p><label><strong>Texte de la newsletter</strong> (lu par l\'assistant du site)<br><textarea class="widefat" rows="6" name="acr_nl_texte">' . esc_textarea( get_post_meta( $post->ID, 'acr_nl_texte', true ) ) . '</textarea></label><br><span class="description">Rempli automatiquement à partir du PDF quand l\'IA de l\'assistant est activée. Sinon, coller ici le texte de la newsletter.</span></p>';
 	echo '<p class="description">Titre conseillé : « L\'En-But #2 ». La date de publication (bloc « Publier ») fixe l\'ordre : le plus récent s\'affiche en premier. La couverture est créée automatiquement à partir de la première page du PDF ; une image mise en avant la remplace si besoin.</p>';
 	?>
 	<script>
@@ -65,6 +66,7 @@ add_action( 'save_post_acr_newsletter', function ( $post_id ) {
 	if ( ! isset( $_POST['acr_nl_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['acr_nl_nonce'] ) ), 'acr_nl_save' ) ) { return; }
 	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) { return; }
 	update_post_meta( $post_id, 'acr_nl_pdf', isset( $_POST['acr_nl_pdf'] ) ? absint( $_POST['acr_nl_pdf'] ) : 0 );
+	if ( isset( $_POST['acr_nl_texte'] ) ) { update_post_meta( $post_id, 'acr_nl_texte', sanitize_textarea_field( wp_unslash( $_POST['acr_nl_texte'] ) ) ); }
 	update_post_meta( $post_id, 'acr_nl_mois', isset( $_POST['acr_nl_mois'] ) ? sanitize_text_field( wp_unslash( $_POST['acr_nl_mois'] ) ) : '' );
 } );
 
@@ -91,6 +93,9 @@ function acr_newsletters_list() {
 /** Numéro 1 (octobre 2026) installé une fois depuis les fichiers du thème. */
 function acr_newsletters_seed() {
 	$have = get_posts( array( 'post_type' => 'acr_newsletter', 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids', 'meta_key' => '_acr_seed', 'meta_value' => 'en-but-01' ) );
+	if ( $have && (int) get_option( 'acr_newsletters_seed' ) < 3 ) { // texte du n° 1 nettoyé (11/12/2026)
+		update_post_meta( $have[0], 'acr_nl_texte', (string) @file_get_contents( ACR_DIR . '/assets/newsletters/en-but-01-octobre-2026.txt' ) ); // phpcs:ignore
+	}
 	if ( ! $have ) {
 		$id = wp_insert_post( array( 'post_type' => 'acr_newsletter', 'post_status' => 'publish', 'post_title' => "L'En-But #1", 'post_date' => '2026-10-23 12:00:00' ) );
 		if ( $id && ! is_wp_error( $id ) ) {
@@ -98,12 +103,13 @@ function acr_newsletters_seed() {
 			update_post_meta( $id, 'acr_nl_mois', 'Octobre 2026' );
 			$pdf = acr_seed_media( ACR_DIR . '/assets/newsletters/en-but-01-octobre-2026.pdf', "L'En-But #1 – Octobre 2026" );
 			if ( $pdf ) { update_post_meta( $id, 'acr_nl_pdf', $pdf ); }
+			update_post_meta( $id, 'acr_nl_texte', (string) @file_get_contents( ACR_DIR . '/assets/newsletters/en-but-01-octobre-2026.txt' ) ); // phpcs:ignore
 			$img = acr_seed_media( ACR_DIR . '/assets/newsletters/en-but-01-octobre-2026.jpg', "Couverture L'En-But #1" );
 			if ( $img ) { set_post_thumbnail( $id, $img ); }
 		}
 	}
-	update_option( 'acr_newsletters_seed', 1 );
+	update_option( 'acr_newsletters_seed', 3 );
 }
 add_action( 'init', function () {
-	if ( ! get_option( 'acr_newsletters_seed' ) && get_page_by_path( 'newsletter' ) ) { acr_newsletters_seed(); }
+	if ( (int) get_option( 'acr_newsletters_seed' ) < 3 && get_page_by_path( 'newsletter' ) ) { acr_newsletters_seed(); }
 }, 32 );
