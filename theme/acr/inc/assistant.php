@@ -496,6 +496,7 @@ function acr_answer_ffr( $sujet, $key, $explicit ) {
 	if ( ! $me ) { return acr_no_info( 'match', 'Le classement de l\'équipe ' . $label . ' n\'est pas disponible pour le moment.', 'classement FFR absent pour ' . $label, array( acr_a( 'Calendrier', $cal ) ) ); }
 	$txt = $label . ' : ' . ( 1 === (int) $me['position'] ? '1re' : $me['position'] . 'e' ) . ' sur ' . max( count( $cl ), (int) end( $cl )['position'] ) . ' en ' . $team['competition'] . ' avec ' . $me['pts'] . ' points';
 	if ( null !== $me['j'] ) { $txt .= ' (' . $me['j'] . ' matchs : ' . $me['g'] . ' victoire' . ( $me['g'] > 1 ? 's' : '' ) . ', ' . $me['n'] . ' nul' . ( $me['n'] > 1 ? 's' : '' ) . ', ' . $me['p'] . ' défaite' . ( $me['p'] > 1 ? 's' : '' ) . ')'; }
+	if ( ! empty( $team['classement_final'] ) ) { $txt .= ', au classement final de la ' . lcfirst( $team['classement_phase'] ?: 'phase de poule' ) . ( 'Phases finales' === ( $team['phase'] ?? '' ) ? ' (l\'équipe est maintenant en phases finales)' : '' ); }
 	$txt .= '.';
 	if ( 1 !== (int) $me['position'] && $cl ) { $txt .= ' En tête : ' . $cl[0]['nom'] . ' (' . $cl[0]['pts'] . ' pts).'; }
 	return array( 'ok' => true, 'sujet' => $sujet, 'texte' => $txt . $maj . $hint, 'liens' => array( acr_a( 'Classement complet', acr_ranking_url() ?: $cal ) ) );

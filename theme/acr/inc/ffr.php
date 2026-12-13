@@ -14,12 +14,12 @@ const ACR_FFR_BASE = 'https://monclubhouse.ffr.fr';
 /** Équipes suivies : clé => libellé affiché + nom exact de la compétition sur Mon Club House. */
 function acr_ffr_teams() {
 	return apply_filters( 'acr_ffr_teams', array(
-		'federale-2'        => array( 'label' => 'Séniors Fédérale 2', 'competition' => 'Fédérale 2' ),
-		'federale-2b'       => array( 'label' => 'Séniors Fédérale 2B', 'competition' => 'Fédérale B - Championnat de France' ),
-		'juniors-nationaux' => array( 'label' => 'Juniors nationaux', 'competition' => 'National U18' ),
-		'juniors-regionaux' => array( 'label' => 'Juniors U19 Ligue', 'competition' => 'Régional 2 U19' ),
-		'cadets-nationaux'  => array( 'label' => 'Cadets nationaux', 'competition' => 'National U16' ),
-		'cadets-regionaux'  => array( 'label' => 'Cadets U16 Ligue', 'competition' => 'Régional 3 U16' ),
+		'federale-2'        => array( 'label' => 'Séniors Fédérale 2', 'competition' => 'Fédérale 2', 'famille' => '/^(F[ée]d[ée]rale [1-3]|Nationale( 2)?)$/iu' ),
+		'federale-2b'       => array( 'label' => 'Séniors Fédérale 2B', 'competition' => 'Fédérale B - Championnat de France', 'famille' => '/F[ée]d[ée]rale B|R[ée]serve|Espoirs/iu' ),
+		'juniors-nationaux' => array( 'label' => 'Juniors nationaux', 'competition' => 'National U18', 'famille' => '/^(Elite |Excellence |)National.*U1[89]|Crabos|Gaudermen|Alamercery|Balandrade/iu' ),
+		'juniors-regionaux' => array( 'label' => 'Juniors U19 Ligue', 'competition' => 'Régional 2 U19', 'famille' => '/(R[ée]gional|Territorial|Ligue|Occitanie|Teulière).*U19|U19.*(R[ée]gional|Ligue)/iu' ),
+		'cadets-nationaux'  => array( 'label' => 'Cadets nationaux', 'competition' => 'National U16', 'famille' => '/^(Elite |Excellence |)National.*U1[67]|Gaudermen|Alamercery/iu' ),
+		'cadets-regionaux'  => array( 'label' => 'Cadets U16 Ligue', 'competition' => 'Régional 3 U16', 'famille' => '/(R[ée]gional|Territorial|Ligue|Occitanie|Teulière).*U1[67]|U1[67].*(R[ée]gional|Ligue)/iu' ),
 	) );
 }
 
@@ -224,22 +224,63 @@ function acr_ffr_refresh( $fetch = null ) {
 		if ( ! $by ) { throw new Exception( 'aucun match trouvé dans la page calendrier (la structure de Mon Club House a peut-être changé)' ); }
 		$old     = get_option( 'acr_ffr_data' );
 		$equipes = array();
+		$claimed = array_flip( wp_list_pluck( acr_ffr_teams(), 'competition' ) );
+		$perdues = array();
 		foreach ( acr_ffr_teams() as $key => $t ) {
-			if ( empty( $by[ $t['competition'] ] ) ) { continue; }
-			$matchs = $by[ $t['competition'] ];
+			// Compétitions de l'équipe : le nom prévu, plus toute compétition de la même catégorie
+			// où joue l'ACR (après un brassage, une montée ou une descente, la FFR change le nom).
+			$comps = array();
+			foreach ( $by as $name => $list ) {
+				if ( $name === $t['competition'] || ( ! isset( $claimed[ $name ] ) && ! empty( $t['famille'] ) && preg_match( $t['famille'], $name ) ) ) { $comps[] = $name; }
+			}
+			if ( ! $comps ) {
+				// Équipe introuvable : on garde ses dernières données et on prévient.
+				if ( ! empty( $old['equipes'][ $key ] ) ) {
+					$equipes[ $key ] = $old['equipes'][ $key ];
+					// On ne prévient que si l'équipe avait encore des matchs à jouer (pas en fin de saison).
+					if ( in_array( false, wp_list_pluck( $old['equipes'][ $key ]['matchs'] ?? array(), 'termine' ), true ) ) { $perdues[] = $t['label']; }
+				}
+				continue;
+			}
+			$matchs = array();
+			foreach ( $comps as $name ) { $matchs = array_merge( $matchs, $by[ $name ] ); }
+			usort( $matchs, function ( $a, $b ) { return strcmp( $a['date'], $b['date'] ); } );
 			// Phase en cours : celle du prochain match, sinon du dernier joué.
 			$ref = null;
 			foreach ( $matchs as $m ) { if ( ! $m['termine'] ) { $ref = $m; break; } }
 			$ref = $ref ?: end( $matchs );
-			$curl = ACR_FFR_BASE . '/clubs/' . rawurlencode( $club ) . '/competitions/' . $ref['comp_id'] . '/' . $ref['phase_id'] . '/classements';
-			$cl   = array();
-			try {
-				$cl = acr_ffr_parse_ranking( call_user_func( $fetch, $curl ) );
-			} catch ( Exception $e ) {
-				$cl = $old['equipes'][ $key ]['classement'] ?? array(); // On garde l'ancien classement.
+			// Classement : celui de la phase en cours. Une phase finale (élimination directe) n'en a pas :
+			// on garde alors le classement final de la dernière phase de poule.
+			$phases = array( $ref['comp_id'] . '/' . $ref['phase_id'] => $ref );
+			foreach ( array_reverse( $matchs ) as $m ) {
+				if ( $m['termine'] && $m['phase_id'] ) { $phases += array( $m['comp_id'] . '/' . $m['phase_id'] => $m ); }
 			}
-			$equipes[ $key ] = array( 'label' => $t['label'], 'competition' => $t['competition'], 'matchs' => $matchs, 'classement' => $cl, 'classement_url' => $curl );
+			$cl     = array();
+			$curl   = '';
+			$cl_ref = $ref;
+			foreach ( array_slice( $phases, 0, 4, true ) as $path => $m ) {
+				$u = ACR_FFR_BASE . '/clubs/' . rawurlencode( $club ) . '/competitions/' . $path . '/classements';
+				try { $cl = acr_ffr_parse_ranking( call_user_func( $fetch, $u ) ); } catch ( Exception $e ) { $cl = array(); }
+				if ( $cl ) { $curl = $u; $cl_ref = $m; break; }
+			}
+			if ( ! $cl ) { // FFR indisponible : on garde l'ancien classement.
+				$cl     = $old['equipes'][ $key ]['classement'] ?? array();
+				$curl   = $old['equipes'][ $key ]['classement_url'] ?? '';
+				$cl_ref = null;
+			}
+			$fige = $cl_ref && ( $cl_ref['phase_id'] !== $ref['phase_id'] || $cl_ref['comp_id'] !== $ref['comp_id'] );
+			$equipes[ $key ] = array(
+				'label'             => $t['label'],
+				'competition'       => $ref['competition'] ?: $t['competition'],
+				'phase'             => acr_ffr_phase_label( $ref ),
+				'matchs'            => $matchs,
+				'classement'        => $cl,
+				'classement_url'    => $curl,
+				'classement_phase'  => $cl_ref ? acr_ffr_phase_label( $cl_ref ) : ( $old['equipes'][ $key ]['classement_phase'] ?? '' ),
+				'classement_final'  => $fige ? true : ( null === $cl_ref ? ( $old['equipes'][ $key ]['classement_final'] ?? false ) : false ),
+			);
 		}
+		acr_ffr_alert_perdues( $perdues );
 		if ( ! $equipes ) { throw new Exception( 'aucune des équipes suivies n\'a été trouvée (vérifier les noms de compétitions)' ); }
 		update_option( 'acr_ffr_data', array( 'maj' => time(), 'source' => 'monclubhouse', 'equipes' => $equipes ), false );
 		update_option( 'acr_ffr_last_ok', time(), false );
@@ -327,6 +368,30 @@ function acr_ffr_alert() {
 	wp_mail( $to, '[Site ACR] Les résultats FFR ne se mettent plus à jour',
 		"Bonjour,\n\nLe site n'arrive plus à lire les résultats sur Mon Club House.\nDernière mise à jour réussie : " . ( $ok ? wp_date( 'j F Y à H:i', $ok ) : 'jamais' ) .
 		"\nErreur : " . get_option( 'acr_ffr_last_error' ) . "\n\nLe site affiche les dernières données valides. Détails : " . admin_url( 'admin.php?page=acr-reglages' ) . "\n" );
+}
+
+/** Nom lisible d'une phase FFR (« qualification-50114 » → « Phase de qualification », « phase-finale-… » → « Phases finales »). */
+function acr_ffr_phase_label( $m ) {
+	$p = strtolower( preg_replace( '/-?\d+$/', '', (string) ( $m['phase_id'] ?? '' ) ) );
+	if ( preg_match( '/final|barrage|elimin|play/', $p . ' ' . acr_norm( $m['journee'] ?? '' ) ) ) { return 'Phases finales'; }
+	if ( '' === $p ) { return ''; }
+	return 'Phase de ' . str_replace( '-', ' ', $p );
+}
+
+/** Prévient par e-mail (une fois par semaine et par équipe) si une équipe suivie n'est plus trouvée sur Mon Club House. */
+function acr_ffr_alert_perdues( $labels ) {
+	$to = acr_opt( 'ffr_alert_email' ) ?: get_option( 'admin_email' );
+	$todo = array();
+	foreach ( $labels as $l ) {
+		if ( get_transient( 'acr_ffr_perdue_' . md5( $l ) ) ) { continue; }
+		set_transient( 'acr_ffr_perdue_' . md5( $l ), 1, WEEK_IN_SECONDS );
+		$todo[] = $l;
+	}
+	if ( ! $todo || ! $to ) { return; }
+	wp_mail( $to, '[Site ACR] Équipe introuvable sur Mon Club House',
+		"Bonjour,\n\nLe site ne trouve plus de matchs pour : " . implode( ', ', $todo ) . ".\n" .
+		"C'est normal en fin de saison ou si l'équipe a été retirée. Le site garde ses dernières données affichées.\n" .
+		"Si l'équipe joue toujours, la FFR a peut-être changé le nom de sa compétition : il suffit de répondre à ce message pour qu'on ajuste.\n\n" . home_url( '/' ) . "\n" );
 }
 
 /* ---------- Planification ---------- */

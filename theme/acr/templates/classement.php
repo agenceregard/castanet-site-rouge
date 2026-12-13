@@ -15,6 +15,7 @@ while ( have_posts() ) :
 		<?php acr_render_team_tabs( $key, get_permalink() ); ?>
 		<?php if ( $team ) : ?>
 			<h2 class="s-title"><?php echo esc_html( $team['label'] . ' · ' . $team['competition'] ); ?></h2>
+			<?php if ( ! empty( $team['classement_final'] ) ) : ?><p class="upd"><?php echo esc_html( 'Classement final de la ' . lcfirst( $team['classement_phase'] ?: 'phase de poule' ) . ( 'Phases finales' === ( $team['phase'] ?? '' ) ? '. L\'équipe dispute maintenant les phases finales : les matchs sont dans le calendrier.' : '.' ) ); ?></p><?php endif; ?>
 			<?php acr_render_rank( $team['classement'] ); ?>
 			<p class="upd"><?php echo esc_html( acr_ffr_updated_text() ); ?><?php if ( ! empty( $team['classement_url'] ) ) : ?> · Source : <a href="<?php echo esc_url( $team['classement_url'] ); ?>" target="_blank" rel="noopener">Mon Club House (FFR)</a><?php endif; ?></p>
 		<?php else : ?>
