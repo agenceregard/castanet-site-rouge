@@ -3,12 +3,13 @@
 1. outils/preparer-wordpress.sh        (dans un autre terminal, laisse WordPress tourner sur le port 8088)
 2. python3 outils/exporter-site.py
 """
-import html, json, os, re, shutil, sys, urllib.error, urllib.parse, urllib.request
+import html, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(DEPOT, 'site')
 BASE = 'http://localhost:8088'
+WP = os.path.join(sys.argv[1] if len(sys.argv) > 1 else '/tmp/acr-wordpress', 'www')
 ouvreur = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 def lire(chemin):
@@ -35,6 +36,10 @@ def fichier(url):
 CONSENTEMENT = ("J'accepte que le club utilise ces informations pour me répondre. Elles ne sont ni enregistrées sur le site ni transmises à des tiers.",
                 "J'accepte que le club enregistre ces informations pour me répondre. Elles ne sont pas transmises à des tiers.")
 
+def reglages_assistant(j):
+    d = json.loads(j)
+    return json.dumps(dict(url='/api/assistant', accueil=d['accueil'], suggestions=d['suggestions']), ensure_ascii=False).replace('</', '<\\/')
+
 def nettoyer(h):
     # En-tête : liens propres à WordPress et polices Google (hébergées sur le site)
     h = re.sub(r'<link[^>]+rel=.(?:alternate|EditURI|https://api\.w\.org/|shortlink|canonical|preconnect|dns-prefetch|wlwmanifest)[^>]*>\n?', '', h)
@@ -49,6 +54,9 @@ def nettoyer(h):
     h = re.sub(r'<input type="hidden" id="acr_nonce"[^>]*>(?:<input type="hidden" name="_wp_http_referer"[^>]*>)?', '', h)
     h = re.sub(r'action="[^"]*admin-post\.php"(>\s*)<input type="hidden" name="action" value="acr_(\w+)">', r'action="/api/\2"\1', h)
     h = h.replace(html.escape(CONSENTEMENT[0], quote=False), CONSENTEMENT[1]).replace(CONSENTEMENT[0], CONSENTEMENT[1])
+    # Assistant : questions envoyées au Worker
+    h, n = re.subn(r'var ACR_ASSISTANT = (\{.*?\});\n', lambda m: 'var ACR_ASSISTANT = ' + reglages_assistant(m.group(1)) + ';\n', h)
+    assert n == 1, 'assistant'
     # Adresses
     h = re.sub(r'http:\\/\\/localhost:8088(\\/wp-content[^&"]+)', lambda m: fichier(m.group(1).replace('\\/', '/')).replace('/', '\\/'), h)
     h = re.sub(r'http://localhost:8088(/wp-(?:content|includes)/[^"\'\s)?&]+)(\?ver=[\w.]+)?', lambda m: fichier(m.group(1)) + (m.group(2) or ''), h)
@@ -89,6 +97,7 @@ if __name__ == '__main__':
                 q = urllib.parse.urljoin(p, u.decode())
                 c, b = lire(q); assert c == 200, q
                 ecrire(fichier(q), b)
+    subprocess.run(['php', os.path.join(DEPOT, 'outils/assistant-base.php'), WP, os.path.join(DEPOT, 'donnees/assistant.json')], check=True)
     logos = os.path.join(SITE, 'medias/acr-ffr')
     shutil.copytree(os.path.join(DEPOT, 'donnees/logos-ffr'), logos, dirs_exist_ok=True)
     shutil.copytree(os.path.join(DEPOT, 'outils/statique'), SITE, dirs_exist_ok=True)

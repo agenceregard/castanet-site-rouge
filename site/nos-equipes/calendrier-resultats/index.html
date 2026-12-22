@@ -21,6 +21,7 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <link rel="stylesheet" href="/assets/fonts/polices.css">
 <link rel='stylesheet' id='acr-maquette-css' href='/assets/css/maquette.css?ver=1.2.0' media='all' />
 <link rel='stylesheet' id='acr-wp-css' href='/assets/css/wp.css?ver=1.2.0' media='all' />
+<link rel='stylesheet' id='acr-assistant-css' href='/assets/css/assistant.css?ver=1.2.0' media='all' />
 </head>
 <body class="page-template page-template-templates page-template-calendrier page-template-templatescalendrier-php page-id-22 page-child parent-pageid-6 wp-embed-responsive">
 <style id="acr-intro-css">
@@ -194,6 +195,30 @@ setTimeout(done,4200);})();</script>
 	<div class="f-name">Avenir Castanéen Rugby</div>
 </footer>
 <dialog id="acr-fiche" class="fiche-dlg" aria-labelledby="acr-fiche-t"><div class="fiche-in"><button type="button" class="fiche-x" aria-label="Fermer">&times;</button><div class="fiche-logo"></div><p class="fiche-niv"></p><h2 id="acr-fiche-t"></h2><p class="fiche-act"></p><div class="fiche-txt"></div><ul class="fiche-infos"></ul><p class="fiche-av"></p><p class="fiche-go"><a class="btn" target="_blank" rel="noopener">Voir le site internet</a></p></div></dialog><script src="/assets/js/site.js?ver=1.2.0" id="acr-js" defer data-wp-strategy="defer"></script>
-<script src="/assets/js/formulaires.js" defer></script>
+<script id="acr-assistant-js-extra">
+var ACR_ASSISTANT = {"url": "/api/assistant", "accueil": "Bonjour ! Je réponds aux questions sur le club : inscriptions, horaires, équipes, matchs, résultats, partenaires, contacts…", "suggestions": ["Prochain match ?", "Dernier résultat", "Classement", "Inscrire mon enfant", "Horaires d'entraînement", "Devenir partenaire", "Contacter le club"]};
+</script>
+<script src="/assets/js/assistant.js?ver=1.2.0" id="acr-assistant-js" defer data-wp-strategy="defer"></script>
+	<div class="acr-bot" data-acr-bot>
+		<button type="button" class="acr-bot-btn" aria-expanded="false" aria-controls="acr-bot-panel">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+			<span class="acr-bot-label">Une question ?</span>
+		</button>
+		<section class="acr-bot-panel" id="acr-bot-panel" role="dialog" aria-modal="false" aria-labelledby="acr-bot-title" hidden>
+			<header>
+				<img src="/assets/img/logo-blanc.png" alt="" width="36" height="36">
+				<div><h2 id="acr-bot-title">Assistant du club</h2><small>Réponses rédigées par une IA à partir du site et de la FFR. Vérifiez les infos importantes.</small></div>
+				<button type="button" class="acr-bot-close" aria-label="Fermer l'assistant">×</button>
+			</header>
+			<div class="acr-bot-log" aria-live="polite"></div>
+			<div class="acr-bot-chips"></div>
+			<form class="acr-bot-form">
+				<label for="acr-bot-q" class="screen-reader-text">Votre question</label>
+				<input id="acr-bot-q" name="q" type="text" maxlength="300" autocomplete="off" placeholder="Posez votre question…" required>
+				<button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
+			</form>
+		</section>
+	</div>
+	<script src="/assets/js/formulaires.js" defer></script>
 </body>
 </html>

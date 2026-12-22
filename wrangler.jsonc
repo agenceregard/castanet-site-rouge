@@ -26,6 +26,8 @@
 	"d1_databases": [
 		{ "binding": "DB", "database_name": "avenir-castaneen", "database_id": "d40e236e-8692-45b3-9274-8929f2bb76d2", "migrations_dir": "worker/migrations" }
 	],
+	// Assistant IA : modèles hébergés par Cloudflare, sans clé
+	"ai": { "binding": "AI" },
 	"triggers": { "crons": ["*/5 * * * *"] },
 	"observability": { "enabled": true },
 
@@ -35,6 +37,7 @@
 		"d1_databases": [
 			{ "binding": "DB", "database_name": "avenir-castaneen-apercu", "database_id": "2636898f-5a2d-4500-ba46-417ea98082c0" }
 		],
+		"ai": { "binding": "AI" },
 		"observability": { "enabled": true }
 	}
 }

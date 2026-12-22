@@ -234,3 +234,29 @@ export function injecter(html, donnees, url, libelles, now = Date.now()) {
 		return tout;
 	});
 }
+
+/* ---------- Assistant ---------- */
+
+/** Matchs, résultats et classements en texte. `bref` : dernier résultat, prochain match et rang seulement. */
+export function texteFfr(donnees, cles, now, bref = false) {
+	const jour = (m) => { const { mur } = dateMatch(m); return `${jourMois(mur)} ${mur.getUTCFullYear()}`; };
+	const res = [];
+	for (const k of cles) {
+		const e = donnees.equipes[k];
+		if (!e) continue;
+		const j = joues(e, now), v = aVenir(e, now), acr = e.classement.find((r) => r.acr);
+		const resul = (m) => `${jour(m)}${m.journee ? ` (${m.journee})` : ''} : ${m.locale.nom} ${m.score_l} – ${m.score_v} ${m.visiteuse.nom}, ${resultat(m).toLowerCase()} de l'ACR ${m.domicile ? 'à domicile' : 'à l\'extérieur'}`;
+		const futur = (m) => `${jour(m)} à ${heure(dateMatch(m).mur)}${m.journee ? ` (${m.journee})` : ''} : ${m.locale.nom} – ${m.visiteuse.nom}, ${m.domicile ? 'à domicile (stade du Lautard)' : 'à l\'extérieur'}`;
+		if (bref) {
+			res.push([`Équipe ${e.label}.`, j[0] && `Dernier résultat : ${resul(j[0])}.`, v[0] ? `Prochain match : ${futur(v[0])}.` : 'Aucun match programmé pour le moment.', acr && `Classement : ${acr.position}e avec ${acr.pts} points.`].filter(Boolean).join(' '));
+			continue;
+		}
+		res.push([
+			`### Équipe ${e.label} · ${e.competition}`,
+			'Derniers résultats, du plus récent au plus ancien :', ...j.slice(0, 6).map((m) => '- ' + resul(m)),
+			'Prochains matchs :', ...(v.length ? v.slice(0, 5).map((m) => '- ' + futur(m)) : ['- aucun match programmé']),
+			'Classement :', ...e.classement.map((r) => `${r.position}. ${r.nom} · ${r.pts} pts`),
+		].join('\n'));
+	}
+	return res.length ? res.join('\n\n') + (bref ? '' : `\n\n${texteMaj(donnees)}.`) : 'Les données FFR de cette équipe ne sont pas encore disponibles.';
+}

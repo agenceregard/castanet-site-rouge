@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "wrangler dev",
-		"test": "node --test worker/tests/ffr.test.js",
+		"test": "node --test \"worker/tests/*.test.js\"",
 		"deploy": "wrangler deploy"
 	},
 	"devDependencies": {

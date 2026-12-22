@@ -373,3 +373,10 @@ nav.tabs button:active svg{transform:scale(.88)}
 /* message bref : invisible tant qu'il n'est pas affiché ; page ordinateur : le haut reste accessible sur un petit écran */
 .push:not(.on){visibility:hidden}
 @media (min-width:521px){html,body{height:auto}}
+
+/* Assistant : bulle au-dessus des onglets, panneau dans le cadre du téléphone */
+.acr-bot,.acr-bot.open{position:absolute;left:auto;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70}
+.acr-bot-btn{width:52px;height:52px;min-height:0;padding:0;justify-content:center}
+.acr-bot-label,.acr-bot-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.acr-bot.open{left:0;right:0;top:0;bottom:0}
+.acr-bot-panel{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(86%,680px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}

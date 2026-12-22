@@ -6,17 +6,20 @@ const SUJETS = {
 };
 const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
 
-/** 5 envois par heure et par adresse IP (l'adresse n'est gardée que sous forme d'empreinte, une heure). */
-async function tropDEnvois(request, env, quoi) {
-	const ip = request.headers.get('cf-connecting-ip') || '';
+/**
+ * Compte un usage et dit si la limite est dépassée. Avec `request`, la limite est par adresse IP
+ * (gardée seulement sous forme d'empreinte, le temps du compteur) ; sans, elle vaut pour tout le site.
+ */
+export async function compter(env, request, quoi, max, heures = 1) {
+	const ip = request ? request.headers.get('cf-connecting-ip') || '' : '';
 	const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${quoi}|${ip}`));
 	const cle = [...new Uint8Array(h)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
 	const now = Date.now();
 	const l = await env.DB.prepare(
-		`INSERT INTO debit (cle, nb, expire) VALUES (?1, 1, ?2 + 3600000)
-		 ON CONFLICT(cle) DO UPDATE SET nb = CASE WHEN expire < ?2 THEN 1 ELSE nb + 1 END, expire = CASE WHEN expire < ?2 THEN ?2 + 3600000 ELSE expire END
-		 RETURNING nb`).bind(cle, now).first();
-	return l.nb > 5;
+		`INSERT INTO debit (cle, nb, expire) VALUES (?1, 1, ?2 + ?3)
+		 ON CONFLICT(cle) DO UPDATE SET nb = CASE WHEN expire < ?2 THEN 1 ELSE nb + 1 END, expire = CASE WHEN expire < ?2 THEN ?2 + ?3 ELSE expire END
+		 RETURNING nb`).bind(cle, now, heures * 3600e3).first();
+	return l.nb > max;
 }
 
 async function traiter(request, url, env, { quoi, param, ancre, secours }, enregistrer) {
@@ -30,7 +33,7 @@ async function traiter(request, url, env, { quoi, param, ancre, secours }, enreg
 		const r = v('retour');
 		if (/^\/[a-z0-9/-]*$/.test(r) && !r.startsWith('//')) retour = r;
 		if (v('site_web')) return vers('ok'); // robot : on fait comme si
-		if (!EMAIL.test(v('email')) || !v('rgpd') || (await tropDEnvois(request, env, quoi))) return vers('erreur');
+		if (!EMAIL.test(v('email')) || !v('rgpd') || (await compter(env, request, quoi, 5))) return vers('erreur');
 		return vers((await enregistrer(v)) ? 'ok' : 'erreur');
 	} catch (e) {
 		console.error(quoi, e.message);

@@ -71,7 +71,7 @@
 		q = (q || '').trim(); if (!q) return;
 		log.appendChild(el('div', 'acr-msg me', q)); input.value = '';
 		var w = el('div', 'acr-msg bot wait', '…'); log.appendChild(w); scroll();
-		fetch(C.url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ q: q, h: hist.slice(-6) }) })
+		fetch(C.url, { method: 'POST', credentials: 'same-origin', headers: C.nonce ? { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce } : { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, h: hist.slice(-6) }) })
 			.then(function (r) { return r.json(); })
 			.then(function (a) { w.remove(); botMsg(a); if (a && a.texte) { hist.push({ q: q, a: String(a.texte).slice(0, 1500) }); } })
 			.catch(function () { w.remove(); botMsg({ texte: 'Je n\'arrive pas à répondre pour le moment. Vous pouvez écrire au club depuis la rubrique Contact en bas de page.' }); });

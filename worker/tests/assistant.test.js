@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+
+registerHooks({
+	load(url, ctx, suite) {
+		return url.endsWith('.json') ? { format: 'module', shortCircuit: true, source: `export default ${readFileSync(new URL(url), 'utf8')}` } : suite(url, ctx);
+	},
+});
+const { assistant, categorie, equipesCitees, mettreEnForme } = await import('../assistant.js');
+const { chercher } = await import('../assistant-recherche.js');
+const depart = JSON.parse(readFileSync(new URL('../../donnees/ffr-depart.json', import.meta.url), 'utf8'));
+
+const url = new URL('https://x/api/assistant');
+const demande = (corps, origin = 'https://x') => new Request(url, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(corps) });
+const env = (run, nb = 1) => ({ DB: { prepare: () => ({ bind: () => ({ first: async () => ({ nb }) }) }) }, AI: { run } });
+const dit = (texte) => async () => ({ choices: [{ message: { content: texte }, finish_reason: 'stop' }] });
+
+test('catégorie d\'âge de la saison 2026/2027', () => {
+	const c = (q) => categorie(q, new Date('2026-12-22T10:00:00Z'))?.nom;
+	assert.equal(c('Mon fils est né en 2017'), 'U10');
+	assert.equal(c('ma fille est née le 3 mai 2014, quelle équipe ?'), 'U14');
+	assert.equal(c('Mon enfant a 9 ans'), 'U10');
+	assert.equal(c('inscrire mon garçon de 15 ans'), 'U16 (cadets)');
+	assert.equal(c('Le club a fêté ses 10 ans ?'), undefined);
+	assert.equal(c('Qui a gagné en 2017 ?'), undefined);
+});
+
+test('équipes citées', () => {
+	assert.deepEqual(equipesCitees('prochain match ?'), ['federale-2']);
+	assert.deepEqual(equipesCitees('résultat de la 2B'), ['federale-2b']);
+	assert.deepEqual(equipesCitees('classement des juniors nationaux'), ['juniors-nationaux']);
+	assert.deepEqual(equipesCitees('match des cadets'), ['cadets-nationaux', 'cadets-regionaux']);
+});
+
+test('la recherche trouve la bonne page', () => {
+	const pages = (q) => chercher(q, 5).map((p) => p.u + ' ' + p.t).join('\n');
+	assert.match(pages('Où se trouve le stade ?'), /infrastructures/);
+	assert.match(pages('Horaires d\'entraînement des U12'), /planning|u12/);
+	assert.match(pages('Comment devenir partenaire ?'), /devenir-partenaire/);
+	assert.match(pages('Que fait Damien Jardin ?'), /Damien Jardin/);
+});
+
+test('réponse de l\'IA : liens connus en boutons, liens et coordonnées inventés écartés', async () => {
+	const donnees = 'contact@avenir-castaneen.fr 05 62 71 25 15';
+	const r = mettreEnForme('**Bonjour** !\n[Planning](/ecole-de-rugby/planning/) [Piège](https://exemple.com/x)', donnees);
+	assert.deepEqual(r.liens, [{ label: 'Planning', url: '/ecole-de-rugby/planning/', blank: false }]);
+	assert.doesNotMatch(r.texte, /exemple|\*/);
+	assert.equal(mettreEnForme('Appelez le 06 11 22 33 44.', donnees), null);
+	assert.equal(mettreEnForme('Écrivez à president@club.fr.', donnees), null);
+	assert.ok(mettreEnForme('Appelez le 05.62.71.25.15 ou écrivez à contact@avenir-castaneen.fr.', donnees));
+});
+
+test('IA en panne ou limite du jour atteinte : réponse du site', async () => {
+	const panne = async () => { throw new Error('panne'); };
+	for (const e of [env(panne), env(dit('jamais appelé'), 30)]) {
+		if (e.AI.run !== panne) e.DB.prepare = () => ({ bind: () => ({ first: async () => ({ nb: (e.n = (e.n || 0) + 1) === 1 ? 1 : 9999 }) }) });
+		const r = await (await assistant(demande({ q: 'Prochain match ?' }), url, e, depart)).json();
+		assert.match(r.texte, /Prochain match : Dim\. 10 janv\. 2027 à 15h15/);
+		assert.equal(r.ia, undefined);
+	}
+});
+
+test('demandes refusées : autre site, question vide, trop de questions', async () => {
+	assert.equal((await assistant(demande({ q: 'x' }, 'https://autre'), url, env(dit('')), depart)).status, 403);
+	assert.equal((await assistant(demande({ q: ' ' }), url, env(dit('')), depart)).status, 400);
+	assert.equal((await assistant(demande({ q: 'match' }), url, env(dit(''), 41), depart)).status, 429);
+});

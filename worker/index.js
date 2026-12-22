@@ -2,11 +2,13 @@
  * Worker du site de l'Avenir Castanéen Rugby.
  * Les pages sont des fichiers statiques (site/). Le Worker n'intervient que pour :
  *  - les données FFR (accueil, calendriers, classements, appli) ;
- *  - les formulaires « Nous écrire » et « Newsletter ».
+ *  - les formulaires « Nous écrire » et « Newsletter » ;
+ *  - l'assistant IA (/api/assistant).
  */
 import DEPART from '../donnees/ffr-depart.json';
 import { ASSETS_FFR, LIBELLES, etape } from './ffr-lecture.js';
 import { injecter, urlLogo } from './ffr-affichage.js';
+import { assistant } from './assistant.js';
 import { contact, newsletter, purger } from './formulaires.js';
 
 const HEURE = 3600e3;
@@ -117,6 +119,7 @@ export default {
 		if (request.method === 'POST') {
 			if (p === '/api/contact') return contact(request, url, env);
 			if (p === '/api/newsletter') return newsletter(request, url, env);
+			if (p === '/api/assistant') return assistant(request, url, env, (await lireEtat(env)).donnees);
 			return new Response('Méthode non autorisée', { status: 405 });
 		}
 		if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Méthode non autorisée', { status: 405 });

@@ -77,7 +77,7 @@ add_action( 'wp_footer', function () {
 		<section class="acr-bot-panel" id="acr-bot-panel" role="dialog" aria-modal="false" aria-labelledby="acr-bot-title" hidden>
 			<header>
 				<img src="<?php echo acr_img( 'logo-blanc.png' ); // phpcs:ignore ?>" alt="" width="36" height="36">
-				<div><h2 id="acr-bot-title">Assistant du club</h2><small>Réponses tirées du site et des données FFR</small></div>
+				<div><h2 id="acr-bot-title">Assistant du club</h2><small>Réponses rédigées par une IA à partir du site et de la FFR. Vérifiez les infos importantes.</small></div>
 				<button type="button" class="acr-bot-close" aria-label="Fermer l'assistant">×</button>
 			</header>
 			<div class="acr-bot-log" aria-live="polite"></div>

@@ -12,6 +12,7 @@ if ( 'theme' === $argv[2] ) {
 	exit;
 }
 $n = acr_seed();
+update_option( 'acr_assistant', array( 'mode' => 'public' ), false ); // bulle de l'assistant visible par tous
 // Données FFR de départ et logos déjà copiés : le Worker les remplace par les données à jour.
 $depot = dirname( __DIR__ ) . '/donnees';
 $dir   = wp_upload_dir()['basedir'] . '/acr-ffr';

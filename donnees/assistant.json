@@ -1,0 +1,1268 @@
+{
+    "docs": [
+        {
+            "s": "club",
+            "t": "Coordonnées du club",
+            "u": "/",
+            "x": "Nom : Avenir Castanéen Rugby (ACR), club de rugby de Castanet-Tolosan (Haute-Garonne), fondé le 7 juillet 1969.\nAdresse du stade : Complexe sportif du Lautard, 31320 Castanet-Tolosan\nE-mail : contact@avenir-castaneen.fr · Téléphone : 05 62 71 25 15\nPartenariats : partenaires@avenir-castaneen.fr · Communication : communication@avenir-castaneen.fr\nBoutique en ligne : https://www.helloasso.com/associations/avenir-castaneen-rugby\nFaire un don : https://www.helloasso.com/associations/avenir-castaneen-rugby\nInstagram : https://www.instagram.com/avenir_castaneen_rugby/\nFacebook : https://www.facebook.com/profile.php?id=100063654876365\nYouTube : https://www.youtube.com/@avenircastaneen1828"
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité",
+            "u": "/politique-de-confidentialite/",
+            "x": "## Responsable du traitement\nAvenir Castanéen Rugby, complexe sportif du Lautard, 31320 Castanet-Tolosan. E-mail : contact@avenir-castaneen.fr.\n## Données collectées\n- Formulaire « Nous écrire » : prénom, nom, adresse e-mail, téléphone (facultatif), sujet et message. Ces informations sont enregistrées dans la base de données du site.\n- Newsletter : adresse e-mail et prénom (facultatif).\n- Protection contre les envois abusifs : une empreinte chiffrée de l'adresse IP est gardée au plus 48 heures lors de l'envoi d'un formulaire ou d'une question à l'assistant."
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité (suite)",
+            "u": "/politique-de-confidentialite/",
+            "x": "- Assistant IA : votre question et les derniers échanges de la conversation sont traités par une intelligence artificielle hébergée par Cloudflare, le temps de rédiger la réponse. Ils ne sont pas enregistrés par le site et ne servent pas à entraîner l'IA. Évitez d'y écrire des informations personnelles, et vérifiez les informations importantes : les réponses peuvent contenir des erreurs.\n- Appli : le bottin présente les coordonnées professionnelles des partenaires du club. Un partenaire peut demander à tout moment leur modification ou leur retrait.\n- Le site n'utilise pas d'outil de mesure d'audience ni de cookie publicitaire."
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité (suite)",
+            "u": "/politique-de-confidentialite/",
+            "x": "## Finalités et base légale\nLes données servent uniquement à répondre à vos demandes et, si vous vous y inscrivez, à vous envoyer la newsletter. Ces traitements reposent sur votre consentement, donné en cochant la case du formulaire. L'assistant, la protection contre les envois abusifs et la présentation des partenaires reposent sur l'intérêt légitime du club."
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité (suite)",
+            "u": "/politique-de-confidentialite/",
+            "x": "## Durée de conservation\nLes messages envoyés par le formulaire sont effacés automatiquement de la base du site 1 an après leur réception. Les adresses inscrites à la newsletter sont conservées jusqu'à la désinscription.\n## Destinataires\nVos données ne sont ni vendues ni partagées avec des tiers sans votre consentement, sauf obligation légale. Elles sont traitées par les membres du club concernés par votre demande et par notre hébergeur, Cloudflare, dans la limite de ses attributions.\nLa base de données du site est située en Europe de l'Ouest. Cloudflare est une société américaine : des données techniques (comme l'adresse IP) peuvent être traitées hors de l'Union européenne. Cloudflare adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework)."
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité (suite)",
+            "u": "/politique-de-confidentialite/",
+            "x": "## Vos droits\nConformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer : contact@avenir-castaneen.fr. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).\n## Cookies\nLe site et l'appli ne déposent aucun cookie de suivi. La page « Infrastructures » affiche une carte Google Maps : en l'ouvrant, votre navigateur se connecte à Google, qui reçoit votre adresse IP et peut déposer ses propres cookies."
+        },
+        {
+            "s": "page",
+            "t": "Politique de confidentialité (suite)",
+            "u": "/politique-de-confidentialite/",
+            "x": "## Modifications\nLe club peut modifier la présente politique à tout moment. Toute modification prend effet dès sa publication sur le site."
+        },
+        {
+            "s": "page",
+            "t": "Mentions légales",
+            "u": "/mentions-legales/",
+            "x": "## Éditeur du site\nAvenir Castanéen Rugby, association loi 1901, n° 433 362 571.\nComplexe sportif du Lautard, 31320 Castanet-Tolosan.\nE-mail : contact@avenir-castaneen.fr · Téléphone : 05 62 71 25 15.\nDirecteur de la publication : le président de l'association Avenir Castanéen Rugby.\n## Hébergement\nCloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.\nTéléphone : +1 888 993 5273 · Site : www.cloudflare.com."
+        },
+        {
+            "s": "page",
+            "t": "Mentions légales (suite)",
+            "u": "/mentions-legales/",
+            "x": "## Conception\nSite conçu et réalisé par l'agence Regard.\n## Propriété intellectuelle\nL'ensemble des contenus présents sur le site (textes, images, graphismes, logos, vidéos, etc.) sont la propriété exclusive de l'Avenir Castanéen Rugby, sauf mention contraire explicite, et sont protégés par le droit d'auteur et les lois relatives à la propriété intellectuelle. Toute reproduction, distribution, modification, adaptation, retransmission ou publication, même partielle, de ces contenus est interdite sans l'accord écrit préalable de l'Avenir Castanéen Rugby. Les logos des partenaires restent la propriété de leurs titulaires."
+        },
+        {
+            "s": "page",
+            "t": "Mentions légales (suite)",
+            "u": "/mentions-legales/",
+            "x": "## Responsabilité\nL'Avenir Castanéen Rugby s'efforce de fournir des informations aussi précises que possible, mais ne saurait être tenu responsable des omissions, inexactitudes ou carences dans la mise à jour, qu'elles soient de son fait ou du fait des tiers partenaires. Les résultats et classements sont issus des données publiques de la Fédération Française de Rugby. Le site peut contenir des liens vers d'autres sites : l'Avenir Castanéen Rugby ne saurait être tenu responsable de leur contenu."
+        },
+        {
+            "s": "page",
+            "t": "Mentions légales (suite)",
+            "u": "/mentions-legales/",
+            "x": "## Données personnelles et cookies\nVoir notre politique de confidentialité.\n## Loi applicable\nLes présentes mentions légales sont soumises au droit français. En cas de litige, les tribunaux français seront seuls compétents."
+        },
+        {
+            "s": "page",
+            "t": "S’inscrire au club",
+            "u": "/nous-rejoindre/inscriptions/",
+            "x": "Vous voulez jouer à l'Avenir Castanéen Rugby ? Voici comment faire, quelle que soit votre catégorie. Vous pouvez prendre contact avec nous à tout moment de la saison.\n## Les étapes\n- Prendre contactÉcrivez-nous depuis le formulaire du site ou par e-mail, en précisant l'âge et l'expérience du joueur ou de la joueuse.\n- Venir essayerLe club vous propose une ou plusieurs séances d'essai au complexe sportif du Lautard, avec l'équipe de votre catégorie.\n- Compléter la licenceLe club vous envoie le lien pour remplir votre licence FFR en ligne et la liste des pièces à fournir.\n- Régler la cotisationLa licence est validée dès réception du dossier complet et de la cotisation."
+        },
+        {
+            "s": "page",
+            "t": "S’inscrire au club (suite)",
+            "u": "/nous-rejoindre/inscriptions/",
+            "x": "## Nos catégories\nCatégorie · Âge ou années de naissance · Équipes\nÉcole de rugby · nés de 2013 à 2023 · Baby rugby, U6, U8, U10, U12, U14 (entente avec Saint-Orens)\nCadets · moins de 16 ans · Cadets nationaux et régionaux (Académie)\nJuniors · moins de 18 et 19 ans · Juniors nationaux (U18) et régionaux (U19) (Académie)\nCEL · 16 à 23 ans · Centre d'Entraînement Labellisé : 25 jeunes joueurs à fort potentiel\nSéniors · 18 ans et plus · Fédérale 2 et Fédérale 2B"
+        },
+        {
+            "s": "page",
+            "t": "S’inscrire au club (suite)",
+            "u": "/nous-rejoindre/inscriptions/",
+            "x": "## Tarifs\nÉcole de rugby, saison 2026/2027 : baby rugby 80 €, U6 150 €, U8 à U14 180 €, avec 30 € de réduction à partir du 2e enfant inscrit (hors baby rugby). Années de naissance et horaires détaillés sur la page École de rugby."
+        },
+        {
+            "s": "page",
+            "t": "Nous rejoindre",
+            "u": "/nous-rejoindre/",
+            "x": "Joueur ou joueuse, parent d'un futur rugbyman, bénévole ou chef d'entreprise : rejoignez la famille castanéenne au complexe sportif du Lautard.\n## Pourquoi nous rejoindre ?\n- Pour jouer au rugby à tout âge, de l'école de rugby aux séniors.\n- Pour participer à l'histoire et à la vie d'un club fondé en 1969.\n- Pour vivre une aventure humaine collective.\n- Pour partager la passion du rugby et la bonne humeur."
+        },
+        {
+            "s": "page",
+            "t": "ACR Business Club",
+            "u": "/partenaires/acr-business-club/",
+            "x": "L'ACR Business Club réunit les chefs d'entreprise, artisans et commerçants partenaires de l'Avenir Castanéen Rugby.\n## Pourquoi le rejoindre ?\n- Développer votre réseau professionnel local autour des valeurs du rugby.\n- Rencontrer les autres partenaires du club lors des rencontres et réceptions au Lautard.\n- Faire connaître votre entreprise auprès des 500 adhérents du club et de leurs familles.\nIntéressé par l'ACR Business Club ?"
+        },
+        {
+            "s": "page",
+            "t": "Photos et vidéos",
+            "u": "/nos-equipes/photos-videos/",
+            "x": "Les photos et vidéos des séniors arriveront bientôt."
+        },
+        {
+            "s": "page",
+            "t": "Mécénat",
+            "u": "/partenaires/mecenat/",
+            "x": "## Devenez mécène de l'ACR\nParticuliers ou entreprises, vous pouvez tous aider l'ACR à grandir.\nEn devenant mécène de l'association, vous confirmez votre engagement aux côtés de notre club et en particulier votre adhésion aux valeurs positives que véhicule l'apprentissage du rugby pour les plus jeunes. Ce soutien essentiel permettra aux éducateurs de transmettre les notions de respect, de discipline et d'engagement animant les actions qu'ils mènent chaque semaine sur et en dehors du terrain.\nPar ce financement, vous aiderez nos équipes jeunes à participer, durant toute la saison, à de nombreux tournois aux quatre coins de la France.\nVous vous engagerez à développer nos nombreuses actions à destination du territoire auprès des écoles, des centres sociaux, de la pratique féminine et du sport santé."
+        },
+        {
+            "s": "page",
+            "t": "Mécénat (suite)",
+            "u": "/partenaires/mecenat/",
+            "x": "60 % : Le mécénat permet également d'associer l'image et le nom de votre entreprise à l'Avenir Castanéen Rugby tout en bénéficiant d'avantages fiscaux : réduction d'impôt de 60 % du montant du don, dans la limite de 0,5 % du chiffre d'affaires annuel.\nSoutenir le club"
+        },
+        {
+            "s": "page",
+            "t": "Devenir partenaire",
+            "u": "/partenaires/devenir-partenaire/",
+            "x": "Associez votre entreprise à l'Avenir Castanéen Rugby et rejoignez plus de 70 partenaires.\n## Être partenaire de l'ACR en 2026, c'est\n- S'associer à un club régional emblématique de plus de 60 ans d'histoire : 500 adhérents, 12 équipes de l'école de rugby (du baby rugby aux U14), 2 équipes cadets, 2 équipes juniors et 2 équipes séniors.\n- Investir dans un club au cœur d'un territoire dynamique de 100 000 habitants et plus de 10 000 entreprises.\n- Rejoindre un réseau de plus de 70 partenaires et développer des relations professionnelles durables.\n- Offrir à votre entreprise la visibilité qu'elle mérite, grâce à de nombreuses contreparties de communication et de relations publiques."
+        },
+        {
+            "s": "page",
+            "t": "Devenir partenaire (suite)",
+            "u": "/partenaires/devenir-partenaire/",
+            "x": "## Les avantages proposés\n- Un panneau publicitaire en bord de terrain aux couleurs de votre entreprise.\n- Des cartes d'abonnement pour assister aux matchs.\n- L'accès à l'Avenir Castanéen Business Club pour développer votre réseau.\n- Une mise en avant de votre société sur le site internet et les réseaux sociaux du club (Facebook, Instagram, LinkedIn).\n- Des animations et opérations de visibilité au stade : distribution de flyers, parrainage de match, expositions, banderoles, affichage chez les commerçants.\n- La présence de votre entreprise sur les équipements des équipes séniors : maillot (3 positions sur le torse, 1 dans le dos), short (2 sur la jambe gauche, 1 sur la jambe droite) et épaules (4 emplacements).\n- Le logo de votre entreprise sur les ballons de compétition (2 équipes séniors, 2 équipes juniors, 2 équipes cadets) et sur les sacs des joueurs."
+        },
+        {
+            "s": "page",
+            "t": "Devenir partenaire (suite)",
+            "u": "/partenaires/devenir-partenaire/",
+            "x": "Et bien d'autres occasions de valoriser votre image aux côtés d'un club ambitieux et fédérateur.\nParlons de votre projet avec Didier Desfour, vice-président en charge du partenariat\nVous préférez soutenir le club par un don ? Découvrez le mécénat."
+        },
+        {
+            "s": "page",
+            "t": "Offres partenaires",
+            "u": "/partenaires/offres-partenaires/",
+            "x": "Parce que faire partie de l'Avenir Castanéen, c'est bien plus que porter des couleurs, nous sommes fiers de vous faire bénéficier d'avantages exclusifs grâce à nos partenaires.\nCommerçants, artisans et entreprises locales s'engagent à nos côtés et proposent tout au long de l'année des offres privilégiées réservées à nos licenciés et adhérents. Profitez de réductions, de bons plans et de services de qualité, tout en soutenant celles et ceux qui font vivre le club au quotidien.\nLicenciés : la carte « Club des partenaires » vous donne accès à ces offres.\nConsommer chez nos partenaires, c'est aussi faire grandir l'Avenir Castanéen."
+        },
+        {
+            "s": "page",
+            "t": "U14",
+            "u": "/ecole-de-rugby/u14/",
+            "x": "Les U14 réunissent les enfants nés en 2013 et 2014. Les U14 jouent en entente avec Saint-Orens et découvrent le jeu à XV.\n## Staff\n- Responsable : Richard RODRIGUEZ\n- Éducatrices et éducateurs : Alan BOIREAU, Jean CARRICABURU, Benoit CHARVET, Thomas DRONSART, Didier ESPERCE, Gregory FOUQUET (Saint-Orens), Pauline GORNITZKA, Mélanie SITHIVORAVONG, Jennifer MALONNI, Stéphanie MICHEL (Saint-Orens), Isabelle POMIES"
+        },
+        {
+            "s": "page",
+            "t": "U14 (suite)",
+            "u": "/ecole-de-rugby/u14/",
+            "x": "## Entraînements\n- Mercredi de 16h30 à 17h30, séance spécifique selon calendrier et convocation\n- Mercredi de 17h30 à 19h15, au Lautard\n- Vendredi de 18h00 à 20h00, à Saint-Orens (stade Armelle Auclair)\n## Cotisation\n180 € pour la saison 2026/2027 (30 € de réduction à partir du 2e enfant inscrit).\n## Contact"
+        },
+        {
+            "s": "page",
+            "t": "U12",
+            "u": "/ecole-de-rugby/u12/",
+            "x": "Les U12 réunissent les enfants nés en 2015 et 2016. La formation à l'arbitrage commence dans cette catégorie.\n## Staff\n- Responsable : Fabien COUSTARD\n- Éducatrices et éducateurs : Régis ANGLADE, Frédéric BEDEL, Amaury BOYER, Hassan EL BELKAOUI, Cyril RODRIGUEZ, Victor RONDEAU, Émilie ARNOUD, Léa TOURNERIE\n## Entraînements\n- Mercredi de 17h30 à 19h15, au Lautard (Plaine 2)\n- Vendredi de 18h30 à 19h30, aux Fontanelles ou au Lautard"
+        },
+        {
+            "s": "page",
+            "t": "U12 (suite)",
+            "u": "/ecole-de-rugby/u12/",
+            "x": "## Cotisation\n180 € pour la saison 2026/2027 (30 € de réduction à partir du 2e enfant inscrit).\n## Contact"
+        },
+        {
+            "s": "page",
+            "t": "U10",
+            "u": "/ecole-de-rugby/u10/",
+            "x": "Les U10 réunissent les enfants nés en 2017 et 2018.\n## Staff\n- Responsable : Marc BLANVILLAIN\n- Éducatrices et éducateurs : Bertrand BILOTTE, Jean-Renaud CAUSSADE, Franck COURTEL, Yohan PERRON, Benjamin SCIE, Fabien SOUSSIRAC, Cédric VERNIER, Yan COLOMBIE\n## Entraînements\n- Mercredi de 17h30 à 19h00, au Lautard annexe\n- Vendredi de 18h00 à 19h00, au Lautard, selon calendrier"
+        },
+        {
+            "s": "page",
+            "t": "U10 (suite)",
+            "u": "/ecole-de-rugby/u10/",
+            "x": "## Cotisation\n180 € pour la saison 2026/2027 (30 € de réduction à partir du 2e enfant inscrit).\n## Contact"
+        },
+        {
+            "s": "page",
+            "t": "U8",
+            "u": "/ecole-de-rugby/u8/",
+            "x": "Les U8 réunissent les enfants nés en 2019 et 2020.\n## Staff\n- Responsable : Pierre DESCONS\n- Éducatrices et éducateurs : Morgan FLEURY, Ludovic MATHIEU, Nicolas ROLLIN\n## Entraînements\n- Mercredi de 17h30 à 19h00, au Lautard annexe\n## Cotisation\n180 € pour la saison 2026/2027 (30 € de réduction à partir du 2e enfant inscrit).\n## Contact"
+        },
+        {
+            "s": "page",
+            "t": "U6",
+            "u": "/ecole-de-rugby/u6/",
+            "x": "Les U6 réunissent les enfants nés en 2021, et janvier à juin 2022.\n## Staff\n- Responsable : Thierry CALVET\n- Éducatrices et éducateurs : Jean-Pierre ABESCAT, Christophe ALVERNHE, Romain DOUCE, Philippe RESPAUD, Mathilde NATHAN, Laurie MAS\n## Entraînements\n- Mercredi de 16h00 à 17h30, au Lautard\n## Cotisation\n150 € pour la saison 2026/2027 (30 € de réduction à partir du 2e enfant inscrit)."
+        },
+        {
+            "s": "page",
+            "t": "U6 (suite)",
+            "u": "/ecole-de-rugby/u6/",
+            "x": "## Contact"
+        },
+        {
+            "s": "page",
+            "t": "Planning",
+            "u": "/ecole-de-rugby/planning/",
+            "x": "Lieux et horaires de début d'entraînement, saison 2026/2027. Il est fortement conseillé d'arriver 15 minutes avant le début de l'entraînement.\nCatégorie · Jour · Horaires · Lieu\nBaby rugby · Mercredi · 16h15 – 17h00 · Lautard\nU6 · Mercredi · 16h00 – 17h30 · Lautard\nU8 · Mercredi · 17h30 – 19h00 · Lautard annexe\nU10 · Mercredi · 17h30 – 19h00 · Lautard annexe\nU10 · Vendredi (selon calendrier) · 18h00 – 19h00 · Lautard\nU12 · Mercredi · 17h30 – 19h15 · Lautard, Plaine 2\nU12 · Vendredi · 18h30 – 19h30 · Fontanelles ou Lautard\nU14 · Mercredi (séance spécifique, selon calendrier et convocation) · 16h30 – 17h30 · Lautard\nU14 · Mercredi · 17h30 – 19h15 · Lautard\nU14 · Vendredi · 18h00 – 20h00 · Saint-Orens, stade Armelle Auclair"
+        },
+        {
+            "s": "page",
+            "t": "Organigramme de l’école de rugby",
+            "u": "/ecole-de-rugby/organigramme/",
+            "x": "Une équipe de bénévoles, de responsables et d'éducateurs au service des jeunes joueuses et joueurs.\n## Bureau de l'école de rugby\nVice-président de l'ACR en charge de l'EDR : Richard RODRIGUEZ\nPrésident d'honneur : Joël MENTION\nSecrétaire : Myriam BOIREAU\nTrésorière : Carinne AMORIN\nAdministration : Marie-Laure BEDEL\nAdministration : Roselyne HOUIS\nCommunication : Fabien COUSTARD\nCommunication : Thomas DRONSART"
+        },
+        {
+            "s": "page",
+            "t": "Organigramme de l’école de rugby (suite)",
+            "u": "/ecole-de-rugby/organigramme/",
+            "x": "## Éducateurs par catégorie\nCatégorie · Responsable · Éducatrices et éducateurs\nBaby rugby · Jennifer MALONNI · Jean-Louis BUSSON, Cyril MARTINS, Adrien BALLONAS\nU6 · Thierry CALVET · Jean-Pierre ABESCAT, Christophe ALVERNHE, Romain DOUCE, Philippe RESPAUD, Mathilde NATHAN, Laurie MAS\nU8 · Pierre DESCONS · Morgan FLEURY, Ludovic MATHIEU, Nicolas ROLLIN\nU10 · Marc BLANVILLAIN · Bertrand BILOTTE, Jean-Renaud CAUSSADE, Franck COURTEL, Yohan PERRON, Benjamin SCIE, Fabien SOUSSIRAC, Cédric VERNIER, Yan COLOMBIE\nU12 · Fabien COUSTARD · Régis ANGLADE, Frédéric BEDEL, Amaury BOYER, Hassan EL BELKAOUI, Cyril RODRIGUEZ, Victor RONDEAU, Émilie ARNOUD, Léa TOURNERIE"
+        },
+        {
+            "s": "page",
+            "t": "Organigramme de l’école de rugby (suite)",
+            "u": "/ecole-de-rugby/organigramme/",
+            "x": "U14 · Richard RODRIGUEZ · Alan BOIREAU, Jean CARRICABURU, Benoit CHARVET, Thomas DRONSART, Didier ESPERCE, Gregory FOUQUET (Saint-Orens), Pauline GORNITZKA, Mélanie SITHIVORAVONG, Jennifer MALONNI, Stéphanie MICHEL (Saint-Orens), Isabelle POMIES"
+        },
+        {
+            "s": "page",
+            "t": "Staff CEL",
+            "u": "/cel/staff/",
+            "x": "Staff :\n- Yannick RICARDO : Responsable du CEL\n- Hugo PERES : Entraîneur des trois-quarts, co-responsable du CEL\n- Eros CALLI : Coordinateur du CEL, responsable de la préparation physique\n- Fred AVEROUS : Entraîneur des avants\n- Richard NIGRIS : Coordinateur cadets et juniors\n- Jérôme PRADEL : Responsable lycée d'Auzeville\n- Sami MOUNAFEK : Préparateur physique\n- J-Paul PONS : Référent pédagogique"
+        },
+        {
+            "s": "page",
+            "t": "Staff Fédérale 2B",
+            "u": "/nos-equipes/staff-federale-2b/",
+            "x": "Staff :\n- Adrien BALONAS : Entraîneur des avants\n- Michael PURET : Entraîneur des trois-quarts\n- Mathis LEVILLY : Encadrement\n- Emma DI LULLO : Encadrement\n- Eros CALLI : Préparateur physique"
+        },
+        {
+            "s": "page",
+            "t": "Effectif Fédérale 2B",
+            "u": "/nos-equipes/effectif-federale-2b/",
+            "x": "Joueurs :\n- Nathan ALLARD : Pilier\n- Clément LIGNEAU : Talonneur\n- Gaetan MEAUDRE : Pilier\n- Noha SANCHEZ : Deuxième ligne\n- Thibaut ALLA : Deuxième ligne\n- Baptiste ELISSALDE : Troisième ligne\n- Clément BOUDET : Troisième ligne\n- Yanis MANYA : Troisième ligne\n- Jeremy GIRARD : Demi de mêlée\n- Raphael BASTIE : Demi d'ouverture\n- Quentin HELLEBOIS : Ailier\n- Clément LAPORTE : Centre\n- Noah TESSAROTTO : Centre\n- Ilian LECLERC : Ailier\n- John TOWO : Arrière\n- Vidian LEPOINT : Joueur\n- Mathéo GONZALVEZ : Joueur\n- Noam LALA : Joueur\n- Raphael SUSINI : Joueur\n- Thomas CARCEL : Joueur\n- Esteban SOLOMAS : Joueur\n- Guillaume MARTY : Joueur"
+        },
+        {
+            "s": "page",
+            "t": "Staff Fédérale 2",
+            "u": "/nos-equipes/staff-federale-2/",
+            "x": "Staff :\n- Yannick RICARDO : Manager général\n- Louis DAVO : Entraîneur des trois-quarts\n- Mathieu TIGNERES : Encadrement\n- Mathis CASSAN : Préparateur physique\n- Paulin ROLLAND : Encadrement\n- Maxime VIVIN : Encadrement\n- Eros CALLI : Préparateur physique"
+        },
+        {
+            "s": "page",
+            "t": "Effectif Fédérale 2",
+            "u": "/nos-equipes/effectif-federale-2/",
+            "x": "Joueurs :\n- Célian BEAUVAIS : Pilier\n- Maxime AVEROUS : Talonneur\n- Jules DESMAISON : Pilier\n- Paul SIDOBRE : Deuxième ligne\n- Matteo CASTEL : Deuxième ligne\n- Yoan LAURENS : Troisième ligne\n- Tom ROUSSEL : Troisième ligne\n- Lukas LEITE : Troisième ligne\n- Hugo CALVET : Demi de mêlée\n- Luca TIGNERES : Demi d'ouverture\n- Arnaud BOUYGUES : Ailier\n- Matthias BARDON : Centre\n- Antoine PRUNET : Centre\n- Remi CALMET : Ailier\n- Simon HAMEL : Arrière\n- Enzo BELLOC : Joueur\n- Sami MOUNAFEK : Joueur\n- Maxime ANGLES : Joueur\n- Tim MARTIN : Joueur\n- Clément BRAUD : Joueur\n- Juan GATTI : Joueur\n- Baptiste BRUN : Joueur"
+        },
+        {
+            "s": "page",
+            "t": "Devenir volontaire / bénévole",
+            "u": "/le-club/devenir-benevole/",
+            "x": "## Pourquoi nous rejoindre ?\n- Pour participer à l'histoire et à la vie du club.\n- Pour vivre une aventure humaine collective.\n- Pour donner de son temps.\n- Pour partager la bonne humeur.\nLes bénévoles sont la clé de voûte du rugby français. Grâce à leur engagement, c'est tout le rugby français qui vit, depuis l'accueil des licenciés jusqu'à l'organisation des rencontres en passant par l'animation de la vie des clubs. Venez vous investir, sur la durée ou ponctuellement, pour aider notre club, l'Avenir Castanéen Rugby, à grandir."
+        },
+        {
+            "s": "page",
+            "t": "Devenir volontaire / bénévole (suite)",
+            "u": "/le-club/devenir-benevole/",
+            "x": "## Sans les bénévoles, pas de rugby !\nPlus de 14 millions de bénévoles œuvrent aujourd'hui dans le paysage associatif français. Se sentir utile et agir pour autrui est le moteur de ces bénévoles qui s'impliquent dans des domaines d'activité aussi divers que l'éducation, la culture, les loisirs, l'humanitaire, la santé ou l'action sociale, la défense des droits ou encore le sport. On peut définir les bénévoles comme des personnes qui consacrent une partie de leur temps, sans être rémunérées, aux activités de l'association. Le bénévolat se différencie donc d'autres situations juridiques telles que le salariat ou le volontariat associatif."
+        },
+        {
+            "s": "page",
+            "t": "Devenir volontaire / bénévole (suite)",
+            "u": "/le-club/devenir-benevole/",
+            "x": "## Venez faire partie de l'équipe\nRejoignez notre équipe et prenez part à la vie d'un club sportif amateur : partager l'engagement d'une équipe bénévole, donner de son temps, adhérer à la philosophie d'un staff et d'une équipe sportive, en vous conformant à des objectifs, en respectant une organisation, son fonctionnement et son règlement intérieur.\nC'est une aventure humaine, où les bénévoles du club travaillent main dans la main, dans la bonne humeur, pour préparer les matchs, accueillir nos enfants, nos adversaires, nos partenaires et organiser des événements.\nC'est aussi la possibilité de réaliser des actions au sein du club dans des domaines riches et variés :\n- L'encadrement et l'accompagnement de nos joueurs\n- La logistique et l'organisation de la vie du club\n- L'animation (organisation d'événements)\n- La tenue de la buvette\nMais c'est aussi et surtout vivre la passion du rugby !"
+        },
+        {
+            "s": "page",
+            "t": "Devenir volontaire / bénévole (suite)",
+            "u": "/le-club/devenir-benevole/",
+            "x": "Envie de donner un coup de main ?"
+        },
+        {
+            "s": "page",
+            "t": "Infrastructures",
+            "u": "/le-club/infrastructures/",
+            "x": "Les équipes de l'ACR s'entraînent et jouent au complexe sportif du Lautard, à Castanet-Tolosan.\n## Le complexe sportif du Lautard\n- Le stade principal et sa tribune, où jouent les équipes séniors.\n- Le terrain annexe, utilisé notamment par les U8 et les U10.\n- La Plaine 2, où s'entraînent les U12.\n- Un parking, lieu de rendez-vous des événements du club."
+        },
+        {
+            "s": "page",
+            "t": "Infrastructures (suite)",
+            "u": "/le-club/infrastructures/",
+            "x": "## Autres terrains\n- Stade des Fontanelles, à Castanet-Tolosan : entraînements U12 du vendredi.\n- Stade Armelle Auclair, à Saint-Orens : entraînements U14 du vendredi (entente avec Saint-Orens).\n## Adresse\nComplexe sportif du Lautard, 31320 Castanet-Tolosan.\nCarte d'accès"
+        },
+        {
+            "s": "page",
+            "t": "Organigramme",
+            "u": "/le-club/organigramme/",
+            "x": "## Bureau exécutif\nPrésident : Ramon ÉGUZKIZAEn charge de l'administratif\nCo-président : Jean-Claude FRÉDIENEn charge du sportif\nVice-président : Richard RODRIGUEZEn charge de l'école de rugby\nVice-président : Didier DESFOUREn charge du partenariat\nSecrétaire générale : Claire LESPAGNOL\nTrésorier : Jean-Pierre BOITARD\nAdjoint au sportif : Richard SAINT ARROMAN\nResponsable communication : Jean-Marc CHÉRON\nResponsable animation : Jean-Luc FÉRRE"
+        },
+        {
+            "s": "page",
+            "t": "Organigramme (suite)",
+            "u": "/le-club/organigramme/",
+            "x": "## Salariée administrative\nAdministration : Marie ALTABAS\n## Conseil d'administration\n- Jean-Pierre ABESCAT\n- Béatrice AGUILA\n- Christophe ALVERHNE\n- Alain ARNOUD\n- Philippe BAPT\n- Thierry CALVET\n- Fabien COUSTARD\n- Ambre ESPERCE\n- Didier ESPERCE\n- Annick GAUDEZ\n- Pascale JEAN\n- Sandra LAMBERT\n- Alain MANEVILLE\n- Danielle PISONI\n- Camille PIJOL\n- Philippe RESPAUD\n- Cyril RTODRIGUEZ\n- Jean-Jacques SORDELLO\n- Myriam SOUILHAC"
+        },
+        {
+            "s": "page",
+            "t": "Palmarès",
+            "u": "/le-club/palmares/",
+            "x": "Depuis 1969, l'Avenir Castanéen Rugby a remporté 5 titres de champion et disputé 2 autres finales, avec son équipe première et son équipe réserve.\n## Équipe première\n- 2009-2010 : Champion de France Fédérale 2\n- 1994 : Vice-champion de France Honneur\n- 1994 : Champion des Pyrénées Honneur\n- 1980 : Champion des Pyrénées 1re Série\n## Équipe réserve\n- 2013-2014 : Vice-champion de France Nationale B\n- 2008-2009 : Champion de France Fédérale B / 2B\n- 1993 : Champion des Pyrénées Réserve"
+        },
+        {
+            "s": "page",
+            "t": "Notre histoire",
+            "u": "/le-club/histoire/",
+            "x": "L'Avenir Castanéen Rugby a été créé le 7 juillet 1969, à la fin de sa première saison (1968/1969), et déclaré auprès de la préfecture de la Haute-Garonne. Plus de 50 ans de rugby à Castanet-Tolosan.\nAu début, les joueurs, une bande de copains, s'entraînaient sur un terrain situé derrière l'actuelle mairie. Certains disent encore que le terrain en pente était un avantage sur une mi-temps !\nPetit à petit, les copains ont appelé d'autres copains et le club a vu son nombre de joueurs augmenter, puis des petits sont arrivés. Le club a su avancer avec les années et se structurer pour accueillir tous les publics désireux de pratiquer le rugby."
+        },
+        {
+            "s": "page",
+            "t": "Notre histoire (suite)",
+            "u": "/le-club/histoire/",
+            "x": "La reconnaissance de la Fédération Française de Rugby est précieuse, notamment pour les jeunes, avec les labellisations officielles de son école de rugby et de son centre d'entraînement. Ce sont des gages de sérieux et de compétence, mais aussi de respect, de convivialité et de solidarité.\nL'Avenir Castanéen Rugby a toujours eu un rôle éducatif et social pour tous ses jeunes, et a su apporter compétences et performances à ses plus grands. Sans une équipe 1 performante, solidaire et compétitive, difficile de maintenir l'attractivité auprès des jeunes : le rêve d'aller de l'avant et de se dépasser est toujours présent."
+        },
+        {
+            "s": "page",
+            "t": "Notre histoire (suite)",
+            "u": "/le-club/histoire/",
+            "x": "Au fil des ans, tous les présidents et bénévoles qui se sont succédé ont tenu à maintenir ce double aspect de convivialité et de performance, d'éducation et de dépassement, de respect et de solidarité, pour apporter une réponse à tous ceux qui désirent pratiquer notre sport en respectant ses valeurs.\n## Nos valeurs\n- Plaisir\n- Passion\n- Partage\n- Convivialité\n- Esprit d'équipe\n- Respect\n- Solidarité\nBref ! C'est un club où il fait bon vivre."
+        },
+        {
+            "s": "page",
+            "t": "Newsletter",
+            "u": "/newsletter/",
+            "x": "Recevez les nouvelles du club par e-mail : résultats du week-end, événements au Lautard, inscriptions, vie de l'école de rugby et des partenaires.\nUne lettre de temps en temps, jamais de publicité. Désinscription en un clic depuis chaque envoi.\nOn s'inscrit à la newsletter avec le formulaire de cette page (prénom et e-mail). Les anciens numéros de la newsletter « L'En-But » sont à lire sur la même page."
+        },
+        {
+            "s": "page",
+            "t": "Nos partenaires",
+            "u": "/partenaires/",
+            "x": "Merci à nos partenaires, sans qui le club ne serait pas là où il est. Licenciés : la carte « Club des partenaires » vous donne accès à leurs offres."
+        },
+        {
+            "s": "page",
+            "t": "École de rugby",
+            "u": "/ecole-de-rugby/",
+            "x": "C'est un jeu qui peut être pratiqué par tous, où l'on s'amuse ensemble et où le plaisir passe avant les résultats et la compétition !\nLe rugby à l'école de rugby, c'est un jeu adapté à l'âge de l'enfant, avec des règles aménagées : de la découverte chez les plus petits au jeu à XV chez les U14. Les dimensions du terrain, le nombre de joueurs, la taille du ballon, les mêlées, le plaquage… tout dépend de l'âge. C'est un sport d'équipe avec des valeurs d'engagement et de solidarité, un sport de combat pratiqué en sécurité, et des valeurs de respect de l'adversaire, de l'arbitre, du partenaire et de l'éducateur. Et le rugby, c'est aussi un sport pour les filles !"
+        },
+        {
+            "s": "page",
+            "t": "École de rugby (suite)",
+            "u": "/ecole-de-rugby/",
+            "x": "## L'école de rugby de Castanet, c'est\n- Un encadrement de qualité assuré par des éducatrices et des éducateurs formés et diplômés.\n- Des responsables et une équipe administrative motivés, avec des parents volontaires.\n- 100 % de bénévolat.\n- Une politique sportive et un projet de jeu communs à tous, pour former des joueurs et plus largement des sportifs.\n- Une formation à l'arbitrage dès la catégorie U12.\n- Les installations du complexe sportif du Lautard.\n- Des goûters après les entraînements ou les matchs, des grillades de temps en temps : de la convivialité et de l'amitié pour les enfants et les parents !"
+        },
+        {
+            "s": "page",
+            "t": "École de rugby (suite)",
+            "u": "/ecole-de-rugby/",
+            "x": "## Saison 2026/2027\nCatégorie · Années de naissance · Cotisation\nBaby rugby · 2023, et juillet à décembre 2022 · 80 €\nU6 · 2021, et janvier à juin 2022 · 150 €\nU8 · 2019 et 2020 · 180 €\nU10 · 2017 et 2018 · 180 €\nU12 · 2015 et 2016 · 180 €\nU14 (entente avec Saint-Orens) · 2013 et 2014 · 180 €\n30 € de réduction à partir du 2e enfant inscrit (hors baby rugby). Horaires et lieux : voir le planning des entraînements.\nAlors viens nous rencontrer et essayer ! Tu peux prendre contact avec nous à tout moment de la saison."
+        },
+        {
+            "s": "page",
+            "t": "École de rugby (suite)",
+            "u": "/ecole-de-rugby/",
+            "x": "## Nos catégories\nU6Voir la catégorieU8Voir la catégorieU10Voir la catégorieU12Voir la catégorieU14Voir la catégorie"
+        },
+        {
+            "s": "page",
+            "t": "CEL",
+            "u": "/cel/",
+            "x": "Le CEL, c'est le Centre d'Entraînement Labellisé de l'Avenir Castanéen Rugby.\nNotre centre d'entraînement labellisé est une structure reconnue par la Fédération Française de Rugby pour former les jeunes joueurs à haut potentiel, en alliant entraînement intensif, suivi scolaire et accompagnement médical. Il vise à préparer les futurs joueurs de l'équipe première dans un cadre structuré et exigeant, alliant sport et études.\nCréé en 2017 et labellisé par la Fédération Française de Rugby en 2018, le CEL accueille 25 jeunes joueurs à fort potentiel, âgés de 16 à 23 ans.\nEffectifs CELVoir la pageStaff CELVoir la page"
+        },
+        {
+            "s": "page",
+            "t": "Académie",
+            "u": "/academie/",
+            "x": "L'Académie réunit les équipes jeunes de l'ACR, en entente avec Saint-Orens.\nElle prend en compte les équipes U16 et U19 à XV territoriales et les équipes U16 et U18 à XV fédérales. Suivez l'actualité de chaque équipe en choisissant sa catégorie ci-dessous.\nJuniors nationauxU18Juniors régionauxU19Cadets nationauxU16Cadets régionauxU16"
+        },
+        {
+            "s": "actualite",
+            "t": "Essaie le rugby ! Du 2 au 30 septembre au Lautard",
+            "u": "/essaie-le-rugby-du-2-au-30-septembre-au-lautard/",
+            "x": "Actualité publiée le 17 juin 2026 (École de rugby)\nDu 2 au 30 septembre, viens essayer le rugby et révéler ta force ! L'école de rugby de l'Avenir Castanéen accueille les enfants de 3 à 13 ans tous les mercredis au complexe sportif du Lautard.\nRenseignements : ecole@avenir-castaneen.fr. Retrouvez les horaires de chaque catégorie sur le planning de l'école de rugby."
+        },
+        {
+            "s": "actualite",
+            "t": "Recrutement 2026/2027 : rejoins l’Avenir Castanéen Rugby",
+            "u": "/recrutement-2026-2027-rejoins-lavenir-castaneen-rugby/",
+            "x": "Actualité publiée le 17 juin 2026 (Séniors)\nL'Avenir Castanéen Rugby prépare la saison 2026/2027 et recherche des joueurs sur tous les postes : des profils de Fédérale 2 confirmés, voire de Fédérale 1.\nUn staff dimensionné : 1 manager, 4 entraîneurs et 3 préparateurs physiques.\nUne structure : un complexe sportif avec 4 terrains, une salle de musculation, la cryothérapie et un centre d'entraînement labellisé.\nIntéressé ? Écris-nous depuis la page Nous rejoindre."
+        },
+        {
+            "s": "actualite",
+            "t": "Partenaires, à vous de jouer ! La campagne 2026/2027 est ouverte",
+            "u": "/partenaires-a-vous-de-jouer-la-campagne-2026-2027-est-ouverte/",
+            "x": "Actualité publiée le 17 juin 2026 (Partenaires)\nLa campagne partenaires de la saison 2026/2027 est ouverte. Devenir partenaire de l'Avenir Castanéen Rugby, c'est :\n- associer votre image à un club dynamique et passionné ;\n- gagner en visibilité localement ;\n- communiquer auprès d'une communauté engagée ;\n- soutenir la formation, la jeunesse et nos ambitions.\nEnsemble, construisons notre avenir ! Toutes les contreparties sont présentées sur la page Devenir partenaire. Contact : partenaires@avenir-castaneen.fr."
+        },
+        {
+            "s": "actualite",
+            "t": "Tournoi de l’Autan le samedi 13 juin 2026",
+            "u": "/tournoi-de-lautan-le-samedi-13-juin-2026/",
+            "x": "Actualité publiée le 19 mai 2026 (École de rugby)\nÉvénement incontournable de la saison, le Tournoi de l'Autan revient pour une nouvelle édition placée sous le signe du rugby et de la convivialité.\n- Samedi 13 juin 2026, de 9h à 18h, au stade du Lautard à Castanet-Tolosan.\n- Catégories U6, U8, U10 et U12, tout niveau.\n- Restauration sur place et parking à proximité."
+        },
+        {
+            "s": "actualite",
+            "t": "ACR – Balma : repas d’avant-match le dimanche 26 avril",
+            "u": "/acr-balma-repas-davant-match-le-dimanche-26-avril/",
+            "x": "Actualité publiée le 14 avril 2026 (Séniors)\nL'Avenir Castanéen Rugby vous convie à son repas d'avant-match à l'occasion de la réception de Balma, le dimanche 26 avril au complexe sportif du Lautard. Rendez-vous à 11h30.\nAu menu : apéritif offert, tomates mozzarella, rôti de porc et potatoes, fromage, dessert, un verre de vin et café.\nTarif : 20 €, entrée au stade comprise. Réservation avant le 23 avril : contact@avenir-castaneen.fr."
+        },
+        {
+            "s": "actualite",
+            "t": "Finale départementale du Bouclier Groupama Jeunes pour les cadets régionaux",
+            "u": "/finale-departementale-du-bouclier-groupama-jeunes-pour-les-cadets-regionaux/",
+            "x": "Actualité publiée le 14 avril 2026 (Académie)\nLes cadets régionaux (U16 R2) de l'Académie RAS Castanet – Saint-Orens disputent la finale départementale du Bouclier Groupama Jeunes face à l'US Villemur Fronton.\nRendez-vous le samedi 18 avril à 13h30 au stade municipal de Revel. Venez nombreux les encourager !"
+        },
+        {
+            "s": "actualite",
+            "t": "Derby du Lauragais : repas d’avant-match le dimanche 29 mars",
+            "u": "/derby-du-lauragais-repas-davant-match-le-dimanche-29-mars/",
+            "x": "Actualité publiée le 17 mars 2026 (Séniors)\nÀ l'occasion de la réception du FCV le dimanche 29 mars, pour le derby du Lauragais, l'Avenir Castanéen vous propose de partager un moment convivial avant le coup d'envoi.\nAu menu : apéritif offert, assiette gersoise, confit de canard et pommes de terre grenaille, fromage et dessert.\nTarifs : 30 € adhérents, 40 € extérieurs, 15 € enfants. Inscription obligatoire par e-mail : contact@avenir-castaneen.fr."
+        },
+        {
+            "s": "actualite",
+            "t": "Réception de Léguevin au Lautard le dimanche 18 janvier",
+            "u": "/reception-de-leguevin-au-lautard-le-dimanche-18-janvier/",
+            "x": "Actualité publiée le 8 janvier 2026 (Séniors)\nDimanche 18 janvier, l'ACR reçoit Léguevin au complexe sportif du Lautard pour la 13e journée du championnat.\n- Équipe B : 13h30\n- Équipe 1 : 15h15\nVenez nombreux soutenir les rouge et blanc !"
+        },
+        {
+            "s": "actualite",
+            "t": "Super loto de l’ACR le samedi 24 janvier",
+            "u": "/super-loto-de-lacr-le-samedi-24-janvier/",
+            "x": "Actualité publiée le 8 janvier 2026 (Club)\nSuper loto de l'Avenir Castanéen Rugby le samedi 24 janvier à 20h, à la salle du Lac de Castanet-Tolosan. Buvette sur place.\nPlus de 4 000 € de lots vous attendent : télévision 127 cm, tablette, bons d'achat, places de cinéma, petit électroménager…\nTarifs : 1 carton 3 €, plaque de 4 : 10 €, plaque de 6 : 12 €, plaque de 9 : 15 €, plaque de 16 : 20 €."
+        },
+        {
+            "s": "actualite",
+            "t": "Soirée de l’Avenir Castanéen Business Club le lundi 30 juin",
+            "u": "/soiree-de-lavenir-castaneen-business-club-le-lundi-30-juin/",
+            "x": "Actualité publiée le 2 juin 2025 (Partenaires)\nRejoignez-nous pour la soirée de l'Avenir Castanéen Business Club le lundi 30 juin, au complexe sportif du Lautard, à partir de 19h30.\nL'ACBC est le club des partenaires de l'Avenir Castanéen : un moment convivial pour développer votre réseau, partager des connaissances et trouver de nouvelles opportunités d'affaires. Renseignements : partenaires@avenir-castaneen.fr."
+        },
+        {
+            "s": "actualite",
+            "t": "Avenir Castanéen Business Club au Mas des Canelles",
+            "u": "/avenir-castaneen-business-club-au-mas-des-canelles/",
+            "x": "Actualité publiée le 5 mai 2025 (Partenaires)\nRendez-vous au Mas des Canelles, à Castanet-Tolosan, à partir de 19h00 pour la soirée de l'Avenir Castanéen Business Club.\nSpeed dating business et interventions de professionnels de l'entreprise et du sport sont au programme, le tout conclu par un buffet dînatoire avec CelaSweets et une dégustation de vin du domaine de La Livinière."
+        },
+        {
+            "s": "actualite",
+            "t": "ACR – BORC : venez soutenir l’ACR pour la qualification",
+            "u": "/acr-borc-venez-soutenir-lacr-pour-la-qualification/",
+            "x": "Actualité publiée le 9 avril 2025 (Séniors)\nDimanche 20 avril, l'Avenir Castanéen Rugby reçoit le BORC à Castanet-Tolosan avec la qualification en jeu. Venez nombreux soutenir l'ACR !"
+        },
+        {
+            "s": "actualite",
+            "t": "ACR – 4 Cantons BHAP : un match crucial pour les phases finales",
+            "u": "/acr-4-cantons-bhap-un-match-crucial-pour-les-phases-finales/",
+            "x": "Actualité publiée le 20 mars 2025 (Séniors)\nVenez vivre la 20e journée de Fédérale 2 au complexe sportif du Lautard, le dimanche 23 mars : vos rouge et blanc reçoivent les 4 Cantons BHAP dans un match crucial pour une place en phases finales !"
+        },
+        {
+            "s": "actualite",
+            "t": "Journée de détection M19 : CEL, nationaux et Régionale 2",
+            "u": "/journee-de-detection-m19-cel-nationaux-et-regionale-2/",
+            "x": "Actualité publiée le 19 mars 2025 (Académie)\nEnvie de nous rejoindre pour la saison 2025/2026 ? Si tu es né en 2007, 2008 ou 2009, tu es le bienvenu à notre journée de détection de la catégorie M19 (centre d'entraînement, Régionale 2 et nationaux), organisée par l'Académie Avenir Castanéen – Stade Saint-Orens XV.\nRendez-vous le samedi 12 avril, de 8h45 à 17h00, au complexe sportif du Lautard. Le repas est pris en charge. Inscription obligatoire."
+        },
+        {
+            "s": "actualite",
+            "t": "Plateau de l’école de rugby le samedi 22 mars",
+            "u": "/plateau-de-lecole-de-rugby-le-samedi-22-mars/",
+            "x": "Actualité publiée le 18 mars 2025 (École de rugby)\nNos petits de l'école de rugby seront eux aussi sur le pont ce week-end, avec un plateau le samedi 22 mars à Castanet-Tolosan. Venez les encourager !"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Intersport Labège",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Intersport Labège (Partenaires officiels)\nActivité : Magasin de sport multi-spécialiste\nContact : Hélène Feral (clubs, collectivités, entreprises)\nPrésentation : Le magasin Intersport Toulouse - Labège accueille le public du lundi au samedi. Vêtements, chaussures et matériel pour le running, le fitness, la randonnée, la natation et les sports collectifs.\nRayon cycle complet à l'étage, entretien et réparation de vélos, cordage de raquettes, flocage de maillots. E-réservation et retrait gratuit en magasin.\nAdresse : Parc commercial de l'Innopole (face à Carrefour), Labège\nTéléphone : 06 45 02 79 11\nE-mail : hferal@intersport-segef.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Kappa",
+            "u": "https://www.kappa.fr/",
+            "x": "Partenaire du club : Kappa (Partenaires officiels)\nActivité : Équipementier du club, avec Intersport Labège\nContact : Hélène Feral (Intersport Labège)\nTéléphone : 06 45 02 79 11\nE-mail : hferal@intersport-segef.com\nSite : https://www.kappa.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Mairie de Castanet-Tolosan",
+            "u": "https://www.castanet-tolosan.fr/accueil-3.html",
+            "x": "Partenaire du club : Mairie de Castanet-Tolosan (Institutionnels)\nSite : https://www.castanet-tolosan.fr/accueil-3.html"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Fédération Française de Rugby",
+            "u": "https://www.ffr.fr/",
+            "x": "Partenaire du club : Fédération Française de Rugby (Institutionnels)\nSite : https://www.ffr.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Ligue Occitanie de Rugby",
+            "u": "https://ligueoccitanie.ffr.fr/",
+            "x": "Partenaire du club : Ligue Occitanie de Rugby (Institutionnels)\nSite : https://ligueoccitanie.ffr.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Comité de Haute-Garonne de Rugby",
+            "u": "https://comitehautegaronnerugby.ffr.fr/",
+            "x": "Partenaire du club : Comité de Haute-Garonne de Rugby (Institutionnels)\nSite : https://comitehautegaronnerugby.ffr.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Région Occitanie",
+            "u": "https://www.laregion.fr/",
+            "x": "Partenaire du club : Région Occitanie (Institutionnels)\nSite : https://www.laregion.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Département de la Haute-Garonne",
+            "u": "https://www.haute-garonne.fr/",
+            "x": "Partenaire du club : Département de la Haute-Garonne (Institutionnels)\nSite : https://www.haute-garonne.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Sicoval",
+            "u": "https://www.sicoval.fr/",
+            "x": "Partenaire du club : Sicoval (Institutionnels)\nSite : https://www.sicoval.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Agence nationale du Sport",
+            "u": "http://www.agencedusport.fr/",
+            "x": "Partenaire du club : Agence nationale du Sport (Institutionnels)\nSite : http://www.agencedusport.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : France Travail",
+            "u": "https://www.francetravail.fr/annuaire/votre-agence-francetravail/labege-31670",
+            "x": "Partenaire du club : France Travail (Institutionnels)\nSite : https://www.francetravail.fr/annuaire/votre-agence-francetravail/labege-31670"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Groupe Alliaserv",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Groupe Alliaserv (Majors)\nActivité : BTP\nContact : Pascal Girault\nAdresse : 3 rue Isabelle Eberhardt, 31200 Toulouse\nTéléphone : 05 61 71 51 14\nE-mail : contact@alliaserv.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Intermarché Castanet-Tolosan",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Intermarché Castanet-Tolosan (Majors)\nActivité : Supermarché\nContact : Mathieu Lebreton\nAdresse : Centre commercial, route de Labège, 31320 Castanet-Tolosan\nTéléphone : 05 34 66 79 79\nE-mail : pdv11301@mousquetaires.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Green Energy",
+            "u": "https://www.greenenergypv.com/realisations/castanet-2022-05-15-17-56-23.html",
+            "x": "Partenaire du club : Green Energy (Majors)\nActivité : Énergie photovoltaïque\nContact : Abraham Remache\nAdresse : 505 rue Morhange, 31450 Deyme\nTéléphone : 05 62 72 19 73\nE-mail : ar@greenenergypv.com\nSite : https://www.greenenergypv.com/realisations/castanet-2022-05-15-17-56-23.html"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Citroën Toulouse Montaudran",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Citroën Toulouse Montaudran (Majors)\nActivité : Automobile\nContact : Laurent Cousin\nAdresse : 24 avenue Didier Daurat, 31400 Toulouse\nTéléphone : 05 62 16 65 85\nE-mail : lcousin@citroen-montaudran.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Jean Lefebvre",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Jean Lefebvre (Majors)\nActivité : Travaux publics\nContact : Marc Langlade\nAdresse : 1 rue de la Production, ZI Vic, 31320 Castanet-Tolosan\nTéléphone : 05 62 71 78 78\nE-mail : marc.langlade@ejl.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Alter Ego",
+            "u": "https://alterego-rh.fr/",
+            "x": "Partenaire du club : Alter Ego (Premium)\nActivité : Travail temporaire et recrutement\nContact : Charline Lebreton\nAdresse : 3 rue Ariane, 31520 Ramonville-Saint-Agne\nTéléphone : 05 82 95 04 05\nE-mail : clebreton@ae-rh.fr\nSite : https://alterego-rh.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Noguera et Fils",
+            "u": "https://nogueraetfils.com/",
+            "x": "Partenaire du club : Noguera et Fils (Premium)\nActivité : BTP\nContact : Thibaud Noguéra\nAdresse : 6 rue du Développement, 31320 Castanet-Tolosan\nTéléphone : 06 03 03 78 94\nE-mail : thibaud-noguera@nogueraetfils.com\nSite : https://nogueraetfils.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Boucherie Terres d'Oc",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Boucherie Terres d'Oc (Premium)\nActivité : Boucherie, charcuterie, traiteur\nAdresse : 4 avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 07 82 89 46 52\nE-mail : terredoccastanet31@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : La Compagnie des Déboucheurs",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : La Compagnie des Déboucheurs (Premium)\nActivité : Débouchage et assainissement\nContact : Julien Canezin\nTéléphone : 06 70 89 22 35\nE-mail : j.canezin@compagnie-deboucheurs.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : NetApp",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : NetApp (Premium)"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Mast",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Mast (Premium)\nActivité : Fournitures pour collectivités et pros\nContact : Mélanie Garcia\nAdresse : 65 rue du Bolé, 31670 Labège\nTéléphone : 06 79 75 60 17\nE-mail : m.garcia@mast-collectivites.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : AXA – Richard Saint Arroman",
+            "u": "https://agence.axa.fr/distributeur/0004096204",
+            "x": "Partenaire du club : AXA – Richard Saint Arroman (Premium)\nActivité : Assurance · prévoyance et patrimoine\nContact : Richard Saint Arroman (06 43 45 76 93), Enzo Saint Arroman (06 32 50 71 52)\nPrésentation : Protéger vos projets, préparer votre avenir : un accompagnement familial, expert et de proximité.\nPlus de 10 ans d'expérience. Prévoyance (arrêt de travail, invalidité, décès), santé, épargne, retraite, assurance emprunteur, banque.\nRichard Saint Arroman, agent général AXA, et Enzo Saint Arroman, collaborateur.\nE-mail : agence2p.richard.saintarroman@axa.fr\nSite : https://agence.axa.fr/distributeur/0004096204"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Damien Jardin",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Damien Jardin (Premium)\nActivité : Entretien de jardins, tonte, élagage, débroussaillage\nContact : Damien Aznar\nPrésentation : Fidèle soutien de l'ACR, Damien Jardin accompagne le club et son école de rugby.\nBasé à Saint-Orens-de-Gameville, il intervient sur tout le secteur toulousain, du lundi au samedi, auprès des particuliers et des copropriétés : entretien, tonte, élagage et débroussaillage, avec du matériel professionnel. Il assure aussi le broyage et l'évacuation des déchets verts.\nAdresse : Saint-Orens-de-Gameville\nTéléphone : 06 69 00 08 83\nE-mail : damienaznarcfa@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Dephys",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Dephys (Premium)\nActivité : La propreté à votre service\nContact : Raphaël de Oliveira (06 27 79 41 59), Théo Faures (07 68 96 96 04)\nE-mail : raphael.deoliveira@dephys-services.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Stordata",
+            "u": "https://www.stordata.fr/",
+            "x": "Partenaire du club : Stordata (Premium)\nActivité : Technologies de l'information\nContact : Pascal Fontaine\nTéléphone : 06 33 36 71 65\nE-mail : pascal.fontaine@stordata.fr\nSite : https://www.stordata.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Starbat",
+            "u": "https://www.starbatiment.fr/",
+            "x": "Partenaire du club : Starbat (Partenaires)\nActivité : Construction et rénovation\nContact : Thomas Arcangeli\nAdresse : 1 ter rue de l'Industrie, 31320 Castanet-Tolosan\nTéléphone : 05 61 81 52 50\nE-mail : contact@starbatiment.fr\nSite : https://www.starbatiment.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Socex",
+            "u": "http://www.socex.fr/socex.php",
+            "x": "Partenaire du club : Socex (Partenaires)\nActivité : Service\nContact : Franck Barbet\nAdresse : 2 route d'Escalquens, 31320 Castanet-Tolosan\nTéléphone : 05 61 27 78 00\nE-mail : franc.barbet@socexpor.fr\nSite : http://www.socex.fr/socex.php"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Idéelle",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Idéelle (Partenaires)\nActivité : Agencement\nContact : Élodie Pemerle\nTéléphone : 06 50 08 01 54\nE-mail : elodie@ideelle-agencement.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Regard",
+            "u": "https://agenceregard.pro",
+            "x": "Partenaire du club : Regard (Partenaires)\nActivité : Agence digitale 360°\nContact : Charles de Beauregard\nPrésentation : Communication : réseaux sociaux et community management, création de contenus (visuels, Reels, motion design, photo, vidéo), identité visuelle et sites internet.\nMarketing : stratégie et marketing digital, référencement naturel (SEO), campagnes et publicité en ligne, communication d'événements.\nIntelligence artificielle : conseil aux dirigeants, référencement dans ChatGPT et Gemini, ateliers en entreprise, automatisation des tâches.\nTéléphone : 06 09 07 87 73\nE-mail : contact@agenceregard.pro\nSite : https://agenceregard.pro"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : A+ Glass",
+            "u": "https://www.aplusglass.com/",
+            "x": "Partenaire du club : A+ Glass (Partenaires)\nActivité : Automobile · vitrage\nContact : Thierry Meyer\nAdresse : 265 route de Narbonne, 31400 Toulouse\nTéléphone : 05 62 17 91 20\nE-mail : thierry.meyer@a+glass.com\nSite : https://www.aplusglass.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Imprimerie Delort",
+            "u": "https://www.imprimeriedelort.com/",
+            "x": "Partenaire du club : Imprimerie Delort (Partenaires)\nActivité : Imprimerie\nContact : Denis Thouron\nAdresse : 2 rue de l'Industrie, 31320 Castanet-Tolosan\nTéléphone : 06 73 94 98 92\nE-mail : dthouron@ogham-delort.com\nSite : https://www.imprimeriedelort.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Illico Travaux",
+            "u": "https://www.illico-travaux.com/",
+            "x": "Partenaire du club : Illico Travaux (Partenaires)\nActivité : Courtier en travaux\nContact : Mathieu Marty\nAdresse : 3 ter avenue Salvador Allende, 31320 Castanet-Tolosan\nTéléphone : 06 85 03 57 49\nE-mail : mathieu.marty@illico-travaux.com\nSite : https://www.illico-travaux.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Service Technic Gaz",
+            "u": "https://www.stg-bilotte-chauffagiste31.fr/",
+            "x": "Partenaire du club : Service Technic Gaz (Partenaires)\nActivité : Chauffage, climatisation\nContact : Bertrand Bilotte\nAdresse : 77 route des Pyrénées, 31320 Pechbusque\nTéléphone : 06 30 07 23 07\nE-mail : bertrandbilotte@gmail.com\nSite : https://www.stg-bilotte-chauffagiste31.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Vitréal",
+            "u": "https://www.vitreal.fr/",
+            "x": "Partenaire du club : Vitréal (Partenaires)\nActivité : Menuiseries, pergolas, sur-mesure\nContact : Laurent Bressan\nAdresse : 1 impasse du Rouat, 31190 Auterive\nTéléphone : 06 25 35 26 86\nE-mail : laurent@vitreal.fr\nSite : https://www.vitreal.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Le Hangar Training Escalquens",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Le Hangar Training Escalquens (Partenaires)\nActivité : Salle de sport\nContact : Brice Fischer\nAdresse : 448 avenue de Toulouse, 31750 Escalquens\nTéléphone : 06 15 85 14 65\nE-mail : lehangar2026@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Infynergie",
+            "u": "https://www.infynergie.fr/",
+            "x": "Partenaire du club : Infynergie (Partenaires)\nActivité : BTP · énergie\nContact : Yoann Montassie\nAdresse : 6 rue du Développement, 31320 Castanet-Tolosan\nTéléphone : 06 60 68 72 54\nE-mail : infynergie@gmail.com\nSite : https://www.infynergie.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Au Boulot",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Au Boulot (Partenaires)\nActivité : Intérim, CDD, CDI (SCOP)\nContact : Sabine Roosli\nAdresse : 51 rue Ampère, 31670 Labège\nTéléphone : 05 67 16 28 20\nE-mail : sabine.Roosli@scop-au-boulot.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : SG Conseil",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : SG Conseil (Partenaires)\nActivité : Secrétariat, gestion, conseil RH\nContact : Séverine Gal\nE-mail : severine.sgconseil@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Métria",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Métria (Partenaires)\nActivité : Isolation thermique par l'extérieur, combles, planchers\nContact : Nicolas Bruty\nAdresse : 9 rue du Chapitre, 31100 Toulouse\nTéléphone : 06 32 99 29 65\nE-mail : n.bruty@betmetria.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Autobilan contrôle technique",
+            "u": "https://www.controle-technique-escalquens.fr/",
+            "x": "Partenaire du club : Autobilan contrôle technique (Partenaires)\nActivité : Contrôle technique automobile\nContact : Jonathan Fanara\nAdresse : 2B Les Monges, 31450 Deyme\nTéléphone : 05 61 45 87 47\nE-mail : controletechniquejonathan@gmail.com\nSite : https://www.controle-technique-escalquens.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Le Mas des Canelles",
+            "u": "https://lemasdescanelles.fr/",
+            "x": "Partenaire du club : Le Mas des Canelles (Partenaires)\nActivité : Événementiel\nContact : Anne-Catherine Satgé\nAdresse : Chemin des Canelles, 31320 Castanet-Tolosan\nTéléphone : 05 61 83 88 49\nE-mail : anne-catherine@miharu.fr\nSite : https://lemasdescanelles.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Audition Tolosane",
+            "u": "https://auditiontolosane.fr/",
+            "x": "Partenaire du club : Audition Tolosane (Partenaires)\nActivité : Audioprothésiste\nContact : Julien Bourdieu\nAdresse : 2 rue du Stade, 31320 Castanet-Tolosan\nTéléphone : 05 61 20 77 71\nE-mail : castanet@auditiontolosane.fr\nSite : https://auditiontolosane.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Cuisines Omega",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Cuisines Omega (Partenaires)\nActivité : Cuisines, dressing, salles de bains, agencement\nContact : M. Perez\nAdresse : 1 La Salle, 11400 Laurabuc\nTéléphone : 06 42 45 84 56\nE-mail : cuisinesomega7@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Excédent",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Excédent (Partenaires)\nActivité : Électroménager et literie\nContact : Thomas Maury\nAdresse : 1 route de Narbonne, 31320 Auzeville-Tolosane\nTéléphone : 06 34 21 30 11\nE-mail : thomas@excedent.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Crédit Mutuel",
+            "u": "https://www.creditmutuel.fr/fr/particuliers.html",
+            "x": "Partenaire du club : Crédit Mutuel (Partenaires)\nActivité : Banque\nContact : Lilian Cohen\nAdresse : 37 rue Jean Ingres, 31320 Castanet-Tolosan\nTéléphone : 05 34 66 62 43\nE-mail : lilian.cohen@creditmutuel.fr\nSite : https://www.creditmutuel.fr/fr/particuliers.html"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : JD Bâtiment",
+            "u": "https://www.jdbatiment.fr/",
+            "x": "Partenaire du club : JD Bâtiment (Partenaires)\nSite : https://www.jdbatiment.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Kesame Balma",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Kesame Balma (Partenaires)\nActivité : Courtage en crédits professionnels\nContact : Frédéric Boyer\nAdresse : 76 route de Lavaur, 31130 Balma\nTéléphone : 06 51 28 32 43\nE-mail : frederic.boyer@fbcf.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Empruntis",
+            "u": "https://www.empruntis.com/agences/courtier-immobilier-toulouse-labege-470.php",
+            "x": "Partenaire du club : Empruntis (Partenaires)\nActivité : Courtage en crédit\nContact : Fabien Sevoz\nAdresse : 209 rue Jean Bart, 31670 Labège\nTéléphone : 06 63 68 17 31\nE-mail : labege@empruntis.com\nSite : https://www.empruntis.com/agences/courtier-immobilier-toulouse-labege-470.php"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Garage Jarguel",
+            "u": "https://www.pagesjaunes.fr/pros/09341802",
+            "x": "Partenaire du club : Garage Jarguel (Partenaires)\nActivité : Garage automobile\nContact : Alex Jarguel\nAdresse : D113 ZA Les Monges, 31450 Deyme\nTéléphone : 05 34 66 58 04\nE-mail : garageajauto@orange.fr\nSite : https://www.pagesjaunes.fr/pros/09341802"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : A.T.R.O",
+            "u": "https://www.pagesjaunes.fr/pros/62345547",
+            "x": "Partenaire du club : A.T.R.O (Partenaires)\nActivité : Affrètement travaux routiers\nContact : Laurent Pech\nAdresse : 21 rue de Latécoère, 31600 Muret\nTéléphone : 07 82 03 05 03\nE-mail : lpech@atro31.com\nSite : https://www.pagesjaunes.fr/pros/62345547"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : O2 Castanet-Tolosan",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : O2 Castanet-Tolosan (Partenaires)\nActivité : Services à domicile\nContact : Mélanie Bottier\nAdresse : 15 avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 06 61 48 41 74\nE-mail : castanet.@o2.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Nacejan TP",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Nacejan TP (Partenaires)\nActivité : Travaux publics · aménagements extérieurs\nContact : Anthony Solle\nAdresse : 1071 route du Volvestre, 31310 Castagnac\nE-mail : nacejantp@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Mareti",
+            "u": "https://www.pagesjaunes.fr/siret/98218560500010",
+            "x": "Partenaire du club : Mareti (Partenaires)\nActivité : Boulangerie, pâtisserie artisanale\nContact : Vincent Trémoulet\nAdresse : 14 avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 05 61 27 76 92\nE-mail : vincent.tremoulet@wanadoo.fr\nSite : https://www.pagesjaunes.fr/siret/98218560500010"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Rydge",
+            "u": "https://www.rydge.fr",
+            "x": "Partenaire du club : Rydge (Partenaires)\nActivité : Expertise comptable, conseil\nContact : Thierry Augarde\nAdresse : 224 rue Carmin, 31670 Labège\nTéléphone : 06 63 16 59 51\nE-mail : taugarde@rydge.fr\nSite : https://www.rydge.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Cegetp",
+            "u": "https://www.groupe-etchart.fr/le-groupe/implantations/agence-toulouse/",
+            "x": "Partenaire du club : Cegetp (Partenaires)\nSite : https://www.groupe-etchart.fr/le-groupe/implantations/agence-toulouse/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : KB Immo 31",
+            "u": "https://www.kbimmo31.fr/",
+            "x": "Partenaire du club : KB Immo 31 (Partenaires)\nActivité : Immobilier\nContact : Aurélie Revel-Henrio\nAdresse : 4 place Richard, 31320 Castanet-Tolosan\nTéléphone : 05 61 20 41 52\nE-mail : aurelie.henrio@kbimmo31.fr\nSite : https://www.kbimmo31.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Groupama Castanet-Tolosan",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Groupama Castanet-Tolosan (Partenaires)\nActivité : Assurance\nContact : Mathilde Milan\nAdresse : Avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 06 31 00 41 14\nE-mail : mathilde.milan@groupama-oc.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : SG Courtois",
+            "u": "https://banque.sg.fr/fr/regions/courtois/",
+            "x": "Partenaire du club : SG Courtois (Partenaires)\nActivité : Banque\nContact : Alexandre Da Silva\nAdresse : 47 bis avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 05 16 57 77 10\nE-mail : alexandre.da-silva@socgen.com\nSite : https://banque.sg.fr/fr/regions/courtois/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Castanet Optique",
+            "u": "https://www.castanetoptique.fr/",
+            "x": "Partenaire du club : Castanet Optique (Partenaires)\nActivité : Opticien\nContact : Jean-François Pacouil\nAdresse : 17 avenue de Toulouse, 31320 Castanet-Tolosan\nTéléphone : 05 61 27 89 09\nE-mail : jf.pacouil@laposte.net\nSite : https://www.castanetoptique.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Copy Sud",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Copy Sud (Partenaires)\nActivité : Impression et reprographie\nContact : Florian Frau\nAdresse : 21 avenue Marcel Dassault, 31500 Toulouse\nTéléphone : 07 57 76 85 83\nE-mail : florian.frau@copysud.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Attila",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Attila (Partenaires)\nActivité : Réparation et entretien de toitures\nContact : Maxime de Bodinat\nAdresse : 1 ter rue de l'Industrie, 31320 Castanet-Tolosan\nTéléphone : 06 58 67 93 19\nE-mail : mdebodinat@attila.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Jean Latour",
+            "u": "https://www.jean-latour.com/",
+            "x": "Partenaire du club : Jean Latour (Partenaires)\nActivité : Peinture · depuis 1920\nContact : Mathias Martin\nAdresse : 4 avenue des Crêtes, 31520 Ramonville-Saint-Agne\nTéléphone : 09 67 11 75 68\nE-mail : m.martin@jean-latour.com\nSite : https://www.jean-latour.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Olives Castanet",
+            "u": "https://www.instagram.com/olives_castanet/",
+            "x": "Partenaire du club : Olives Castanet (Partenaires)\nActivité : Café, restaurant\nContact : Manon Lapasset\nAdresse : 20 avenue du Lauragais, 31320 Castanet-Tolosan\nTéléphone : 05 61 47 51 23\nE-mail : manon.lapasset@hotmail.fr\nSite : https://www.instagram.com/olives_castanet/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Carrefour City Castanet",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Carrefour City Castanet (Partenaires)\nActivité : Supérette de proximité\nPrésentation : Ouvert du lundi au samedi de 7 h à 21 h et le dimanche de 8 h à 20 h.\nServices : point relais colis (Pickup, Colissimo, Chronopost, DPD), Uber Eats, Too Good To Go.\nAdresse : 3 avenue du Lauragais, 31320 Castanet-Tolosan\nTéléphone : 05 62 71 08 74"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Couret Voyages",
+            "u": "http://www.couretvoyages.com/",
+            "x": "Partenaire du club : Couret Voyages (Partenaires)\nActivité : Transport de voyageurs\nContact : Jean-Marc Couret\nAdresse : 104 route d'Espagne, 31120 Portet-sur-Garonne\nTéléphone : 06 80 25 05 32\nE-mail : portet@couretvoyages.com\nSite : http://www.couretvoyages.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Liechti Plomberie",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Liechti Plomberie (Partenaires)\nActivité : Plomberie\nContact : Clément Liechti\nAdresse : 32 rue Matabiau, 31000 Toulouse\nTéléphone : 06 31 37 52 30\nE-mail : liechtiplomberie@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Majie",
+            "u": "https://majie.pro/",
+            "x": "Partenaire du club : Majie (Partenaires)\nActivité : Télécom · alarme, vidéosurveillance, interphonie\nPrésentation : À domicile aussi, jouez la défense ! Une entreprise locale pour protéger votre maison et ce qui compte vraiment, pour les pros et les particuliers.\nAdresse : Castanet-Tolosan\nTéléphone : 05 32 09 40 95\nSite : https://majie.pro/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Lauragais Motoculture",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Lauragais Motoculture (Partenaires)\nActivité : Motoculture\nContact : David Monnier\nAdresse : 2 chemin des Monges, 31450 Deyme\nTéléphone : 05 62 57 06 03\nE-mail : contact@lauragais-motoculture.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Les Bois du Midi",
+            "u": "https://www.lesboisdumidi.com/",
+            "x": "Partenaire du club : Les Bois du Midi (Partenaires)\nActivité : BTP · bois\nContact : Marc Rivière\nAdresse : 4252 route de Baziège, La Lauragaise, 31670 Labège\nTéléphone : 06 82 15 33 12\nSite : https://www.lesboisdumidi.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : France Signalétique",
+            "u": "https://francesignaletique.fr/",
+            "x": "Partenaire du club : France Signalétique (Partenaires)\nActivité : Signalétique\nContact : Maël Varennes\nAdresse : 737 rue de l'Hers, 31750 Escalquens\nTéléphone : 06 59 71 02 46\nE-mail : mael.varennes@francesignaletique.fr\nSite : https://francesignaletique.fr/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Marie Koller Lunetier",
+            "u": "https://www.mariekollerlunetier.com/",
+            "x": "Partenaire du club : Marie Koller Lunetier (Partenaires)\nActivité : Opticien lunetier\nContact : Christophe Lagarrigue\nAdresse : 4 avenue du Lauragais, 31320 Castanet-Tolosan\nTéléphone : 05 61 81 77 24\nE-mail : mariekollerlunetier@gmal.com\nSite : https://www.mariekollerlunetier.com/"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : ECS Saphir",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : ECS Saphir (Partenaires)\nActivité : Auto-école\nContact : Alexandre Bellur\nTéléphone : 06 75 99 41 13\nE-mail : alexandre.ecsaphir@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Terres Cuites du Saves",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Terres Cuites du Saves (Partenaires)\nActivité : Tuiles et briques en terre cuite\nContact : Denis Bazin\nAdresse : Le Couzin, 31470 Empeaux\nTéléphone : 06 16 90 64 44\nE-mail : denis.bazin@terrescuitesdusaves.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Bonici Pizza",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Bonici Pizza (Partenaires)\nActivité : Pizzeria\nContact : Luc Tonon\nAdresse : 112 avenue du Lauragais, 31320 Castanet-Tolosan\nTéléphone : 05 61 34 17 74\nE-mail : luctoto@gmail.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Ibis Styles Labège",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Ibis Styles Labège (Partenaires)\nActivité : Hôtellerie\nContact : Charles Noblet\nAdresse : 120 rue Garance, 31677 Labège\nTéléphone : 06 43 50 15 55\nE-mail : charles.noblet@accor.com"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Cryo Control",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Cryo Control (Partenaires)\nActivité : Santé sport · cryothérapie\nContact : Bertrand Avignon\nAdresse : Rue de l'Industrie, 31320 Castanet-Tolosan\nTéléphone : 08 11 38 60 50\nE-mail : bertrand@cryocontrol.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Les Climaticiens Toulousains",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Les Climaticiens Toulousains (Partenaires)"
+        },
+        {
+            "s": "partenaire",
+            "t": "Partenaire : Climatopac",
+            "u": "/partenaires/",
+            "x": "Partenaire du club : Climatopac (Partenaires)\nActivité : Climatisation et pompes à chaleur\nContact : Antony Bouteiller\nAdresse : 6 route d'Espagne, 31000 Toulouse\nTéléphone : 06 85 21 39 33\nE-mail : contact@climatopac.fr"
+        },
+        {
+            "s": "partenaire",
+            "t": "Liste des partenaires du club",
+            "u": "/partenaires/",
+            "x": "Partenaires officiels (2) : Intersport Labège, Kappa\nInstitutionnels (9) : Mairie de Castanet-Tolosan, Fédération Française de Rugby, Ligue Occitanie de Rugby, Comité de Haute-Garonne de Rugby, Région Occitanie, Département de la Haute-Garonne, Sicoval, Agence nationale du Sport, France Travail\nMajors (5) : Groupe Alliaserv, Intermarché Castanet-Tolosan, Green Energy, Citroën Toulouse Montaudran, Jean Lefebvre\nPremium (10) : Alter Ego, Noguera et Fils, Boucherie Terres d'Oc, La Compagnie des Déboucheurs, NetApp, Mast, AXA – Richard Saint Arroman, Damien Jardin, Dephys, Stordata"
+        },
+        {
+            "s": "partenaire",
+            "t": "Liste des partenaires du club (suite)",
+            "u": "/partenaires/",
+            "x": "Partenaires (53) : Starbat, Socex, Idéelle, Regard, A+ Glass, Imprimerie Delort, Illico Travaux, Service Technic Gaz, Vitréal, Le Hangar Training Escalquens, Infynergie, Au Boulot, SG Conseil, Métria, Autobilan contrôle technique, Le Mas des Canelles, Audition Tolosane, Cuisines Omega, Excédent, Crédit Mutuel, JD Bâtiment, Kesame Balma, Empruntis, Garage Jarguel, A.T.R.O, O2 Castanet-Tolosan, Nacejan TP, Mareti, Rydge, Cegetp, KB Immo 31, Groupama Castanet-Tolosan, SG Courtois, Castanet Optique, Copy Sud, Attila, Jean Latour, Olives Castanet, Carrefour City Castanet, Couret Voyages, Liechti Plomberie, Majie, Lauragais Motoculture, Les Bois du Midi, France Signalétique, Marie Koller Lunetier, ECS Saphir, Terres Cuites du Saves, Bonici Pizza, Ibis Styles Labège, Cryo Control, Les Climaticiens Toulousains, Climatopac"
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "L'En-But, la newsletter de l'Avenir Castanéen Rugby, numéro 1, octobre 2026.\n## Ensemble\n## Plus Forts !\nUne nouvelle saison, de nouveaux défis, et toujours la même fierté de porter les couleurs rouge & blanche.\n## Octobre Rose – Avenir Castanéen Rugby\nCe mois-ci, l'Avenir Castanéen se pare de rose. On veut commencer par un grand MERCI.\nMerci à toutes les femmes qui font vivre notre club : éducatrices de l'EDR, dirigeantes, bénévoles, mamans, joueuses, supportrices, ou celles qui tiennent la buvette, la billetterie, le lavage des maillots, les déplacements… Vous êtes le cœur du club, présentes à chaque entraînement, à chaque match, par tous les temps. Sans vous, rien ne serait possible."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Cette Année, On A Aussi Envie De Vous Dire : Prenez Soin De Vous.\nLe cancer du sein, ça nous concerne toutes et tous.\nC'est le cancer le plus fréquent chez la femme, mais dépisté tôt, il se guérit dans la grande majorité des cas.\nDès 50 ans et jusqu'à 74 ans, faites votre mammographie tous les 2 ans (prise en charge à 100 %).\nÀ tout âge, apprenez à vous autopalper régulièrement.\nUn doute, un changement (boule, écoulement, modification de la peau ou du sein). Consultez votre médecin sans attendre.\nUn rendez-vous à prendre depuis longtemps ? C'est le moment. Et parlez-en autour de vous : une maman, une sœur, une amie, une collègue…\nNous prenons soin du club toute l'année. Ce mois-ci, prenons aussi soin de nous.\nUn grand merci à toutes. Vous êtes notre force."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## L’Académie\n## L’École De Rugby\n## 4 équipes engagées cette saison\n## L’École De Rugby Recrute !\nLa saison est lancée à l’Avenir Castanéen Rugby et c’est avec une grande fierté que nous annonçons que l’Académie Castanet / Saint Orens compte cette année 4 équipes engagées dans les championnats:\nJuniors Nationaux, Juniors Régionaux, Cadets Nationaux et Cadets Régionaux!\nCe bel engagement est le fruit d’un travail de longue haleine. Il reflète l’investissement de nos éducateurs et entraîneurs, qui accompagnent chaque semaine nos jeunes joueurs, mais aussi la motivation des joueurs eux-mêmes, qui donnent le meilleur sur le terrain comme à l’entraînement. Il témoigne enfin du soutien précieux des familles, des bénévoles et des partenaires, sans qui rien ne serait possible."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "Au-delà des résultats, l’Académie est un lieu où l’on apprend à progresser, à se dépasser et à grandir ensemble. Que ce soit à l’échelon national ou régional, chaque équipe porte les valeurs qui font l’identité de notre club :\nsolidarité, respect, engagement et esprit d’équipe.\nNous comptons sur vous pour venir encourager nos jeunes sur le bord des terrains tout au long de la saison : votre présence et vos encouragements comptent énormément pour eux.\nTu as envie de courir, de jouer, de t’amuser et de te faire de nouveaux copains ? Tu veux découvrir le rugby dans une ambiance conviviale et bienveillante ? Alors rejoins-nous !\nÀ l’EDR, les enfants s’initient au rugby de façon ludique, apprennent les bases du jeu et surtout prennent plaisir à jouer ensemble, encadrés par des éducateurs passionnés et attentifs à chacun.\nNous recrutons aussi des filles !"
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "Le rugby n’est pas réservé qu’aux garçons :\nl’EDR accueille avec enthousiasme les filles qui souhaitent découvrir ce sport. Elles y trouveront leur place dans un groupe dynamique, où l’on apprend les valeurs du rugby : partage, respect, courage et solidarité.\nQue ton enfant soit débutant ou qu’il ait déjà un peu d’expérience, il est le bienvenu.\nN’hésitez pas à venir au stade pour découvrir l’ambiance et rencontrer nos éducateurs : le meilleur moyen de se décider, c’est d’essayer !\nRenseignements et inscriptions :\n05 62 71 25 15 contact@avenir-castaneen.fr Avenir Castanéen Rugby, le rugby pour tous !\nBonne saison à toutes et à tous !\nEt allez l’Académie !"
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Le portrait du mois : Éros Calli, préparateur physique et responsable du CEL\nDepuis six ans, Éros Calli accompagne les joueurs de l’Avenir Castanéen, des cadets aux seniors, en tant que responsable de la préparation physique. Depuis la saison dernière, il a également pris la responsabilité du Centre d’Entraînement Labellisé (CEL), dont le club a retrouvé le label après deux années d’interruption.\nAprès avoir découvert le rugby à 19 ans, Éros Calli s’est progressivement orienté vers la préparation physique, jusqu’à en faire son métier. Aujourd’hui, au sein du CEL, il met son expérience au service de jeunes joueurs à fort potentiel, avec une ambition claire : les accompagner dans leur progression sportive tout en veillant à leur réussite scolaire."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "Cette saison, le dispositif prend une nouvelle dimension grâce à une convention avec le lycée agricole d’AuzevilleTolosane: les 13 joueurs du centre bénéficient ainsi d’horaires aménagés et d’entraînements supplémentaires, leur permettant de mener de front leur formation scolaire et leur projet sportif.\nL’objectif est de proposer un accompagnement complet, en prenant en compte les dimensions technique, physique, mentale et scolaire de la formation. Une approche qui doit permettre aux jeunes joueurs de progresser sur et en dehors des terrains.\nUne dynamique qu’Eros souhaite poursuivre et amplifier, avec un objectif ambitieux pour la saison prochaine :\ndoubler l’effectif du CEL et continuer à faire de la formation un véritable pilier de l’Avenir Castanéen."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Le bénévole du mois : Thierry Calvet\nBoucher de père en fils (grand-père, père, frère, oncle et même son fils !), il travaille aujourd'hui en restauration scolaire, avant une retraite bien méritée. Mais s'il y a une maison où il ne prendra jamais sa retraite, c'est l'ACR : il y est depuis l'âge de 10 ans. Joueur, éducateur, puis bénévole, l'engagement s'est imposé comme une évidence.\nPour lui, « un club sans bénévoles n'est pas un club » : il aime apporter sa pierre à l'édifice pour que tout fonctionne. Ses valeurs ? Humilité, service aux autres, et savoir rester à sa place. Son petit défaut : vouloir tout faire seul, mais il essaye de laisser de la place aux autres."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "Ses souvenirs gravés : le titre de champion de France de deuxième division, et les 50 ans du club avec un veau entier rôti à la broche (le boucher était dans son élément !). Passionné de course à pied et de jardinage, fan de gratin dauphinois (et de couscous), il file tous les été depuis 14 ans à Vieux-Boucau avec Ramon, Danielle et Didier Esperce, et s'adonne à la pétanque avec les copains du club.\nSon vœu pour la saison : rester un grand groupe soudé. L'ACR, c'est pour lui « passion, amitié, solidarité » et des amis pour la vie. Son message aux supporters : « Venez plus nombreux ! » et merci à ceux qui sont déjà fidèles !"
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Merci Teteille !\n## Les Partenaires Du Bloc : Damien Jardin & Intersport\n## Damien Jardin\nFidèle soutien de l’ACR, Damien Jardin accompagne le club et son école de rugby par son engagement à nos côtés.\nDamien Jardin basé à Saint-Orens-de-Gameville intervient sur tout le secteur toulousain. Du lundi au samedi, il propose aux particuliers et aux copropriétés des services complets d'entretien, de tonte, d'élagage et de débroussaillage. Équipé de matériel professionnel performant, il assure également le broyage et l'évacuation des déchets verts."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Intersport\nLe magasin Intersport Toulouse - Labège, situé dans le Parc Commercial de l'Innopole face à Carrefour, accueille le public du lundi au samedi.\nCe point de vente multi-spécialiste propose une vaste sélection de vêtements, chaussures et matériels dédiés à de nombreuses disciplines (running, fitness, randonnée, natation, sports collectifs).\nLe site intègre un rayon cycle complet situé à l'étage et offre divers services techniques pratiques tels que l'entretien et la réparation de vélos, le cordage de raquettes ou encore le flocage de maillots. Les clients peuvent également profiter d'options de e-réservation et de retrait gratuit en magasin pour simplifier leurs achats."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "## Campagne D’Abonnement\nCampagne d'abonnement supporters pour assister aux matchs de la saison.\nAbonnement individuel : matchs à la maison 80 €, domicile et extérieur 120 €.\nAbonnement couple : matchs à la maison 150 €, domicile et extérieur 180 €.\nAbonnement étudiant : matchs à la maison 70 €, domicile et extérieur 100 €.\n## Retour Sur :\n## Le Tournoi Large :\nLe tournoi BARGE 2026 (qui correspond au trophée annuel de la LARGE – Ligue des Anciens Rugbywomen des Grandes Écoles) s'est déroulé les 11 et 12 septembre 2026 au Complexe sportif de Lautard à Castanet-Tolosan.\nOrganisée par les équipes de l'ENAC en partenariat avec le club de l'Avenir Castanéen Rugby, cette 24ᵉ édition a rassemblé environ 300 joueuses et joueurs issus de 12 grandes écoles."
+        },
+        {
+            "s": "newsletter",
+            "t": "Newsletter L'En-But #1 (Octobre 2026) (suite)",
+            "u": "/medias/2026/12/en-but-01-octobre-2026.pdf",
+            "x": "Trois compétitions distinctes étaient au programme sur les deux jours : un tournoi de rugby à XV masculin (9 équipes), un tournoi de rugby à X féminin (8 équipes) et un tournoi de rugby à toucher mixte.\nPour clore cet événement festif, les participants se sont retrouvés autour d'un grand repas de fin de tournoi et du traditionnel concours de déguisement."
+        },
+        {
+            "s": "archives",
+            "t": "Club des partenaires : carte de réduction pour les licenciés",
+            "u": "",
+            "x": "En étant licencié à l'ACR, vous pouvez avoir la carte « Club des partenaires ». Cette carte donne accès à un panel d'offres promotionnelles proposées par les partenaires du club."
+        },
+        {
+            "s": "archives",
+            "t": "Avenir Castanéen Business Club (ACBC)",
+            "u": "",
+            "x": "L'ACBC est le club des partenaires de l'Avenir Castanéen. Il permet aux partenaires de se retrouver autour d'un moment convivial pour développer leur réseau, partager des connaissances et trouver de nouvelles opportunités d'affaires. Chaque dirigeant dispose de 3 minutes pour présenter son entreprise. Un temps de speed dating professionnel permet de discuter avec le plus de monde possible. Les réunions se terminent par un banquet. Soirées passées : au Mas des Canelles le 19 mai 2025 (speed dating business, interventions de professionnels de l'entreprise et du sport, buffet dînatoire CelaSweets et dégustation de vin du domaine de La Livinière), au complexe sportif du Lautard le 30 juin 2025 à 19h30, et une soirée au Golf de Vieille-Toulouse."
+        },
+        {
+            "s": "archives",
+            "t": "Loto de l'ACR",
+            "u": "",
+            "x": "Le super loto de l'Avenir Castanéen Rugby a eu lieu le samedi 24 janvier 2026 à 20h, à la salle du Lac de Castanet (boulevard des Campanhols, Castanet-Tolosan), avec plus de 4 000 € de lots."
+        },
+        {
+            "s": "archives",
+            "t": "Tournoi de l'Autan",
+            "u": "",
+            "x": "Le Tournoi de l'Autan est l'événement incontournable de la saison, placé sous le signe du rugby et de la convivialité. Dernière édition : samedi 13 juin 2026, de 9h à 18h, au complexe sportif du Lautard (Castanet-Tolosan)."
+        },
+        {
+            "s": "archives",
+            "t": "Repas d'avant-match",
+            "u": "",
+            "x": "Le club organise des repas avant certains matchs à domicile au Lautard, par exemple le 29 mars 2026 (réception du FCV, de 12h à 13h30) et le 26 avril 2026 (ACR / Balma, à partir de 11h30). Les inscriptions se font auprès du club."
+        },
+        {
+            "s": "archives",
+            "t": "Journée de détection M19",
+            "u": "",
+            "x": "Le club organise des journées de détection pour les jeunes (CEL, nationaux et régionaux). Exemple : samedi 12 avril 2025, de 8h45 à 17h (repas inclus), au complexe sportif du Lautard, pour les joueurs nés entre 2007 et 2009."
+        },
+        {
+            "s": "archives",
+            "t": "Essaie le rugby",
+            "u": "",
+            "x": "Opération « Essaie le rugby ! » du 2 au 30 septembre : venir essayer gratuitement le rugby au club, au 112 chemin d'Augustin, 31320 Castanet-Tolosan."
+        },
+        {
+            "s": "archives",
+            "t": "Photos et vidéos des matchs",
+            "u": "",
+            "x": "Les photos des matchs de la saison sont publiées par les photographes du club ; des règles d'utilisation protègent leur travail, merci de les respecter. Les vidéos d'anciens matchs des équipes séniors et juniors sont sur la chaîne YouTube de l'Avenir Castanéen Rugby."
+        },
+        {
+            "s": "archives",
+            "t": "Matchs marquants des saisons passées",
+            "u": "",
+            "x": "Le 23 mars 2025, 20e journée de Fédérale 2 au Lautard contre les 4 Cantons BHAP, match crucial pour une place en phases finales. Le 20 avril 2025 : ACR / BORC, match de qualification au Lautard. Le 18 janvier 2026 : réception de Léguevin pour la 13e journée (équipe B à 13h30, équipe 1 à 15h15). Le 18 avril 2026 : finale départementale du bouclier Groupama jeunes U16 R2 au stade municipal de Revel."
+        },
+        {
+            "s": "archives",
+            "t": "Soutenir le club par un don",
+            "u": "",
+            "x": "En faisant un don à l'ACR, vous contribuez directement à la prospérité de l'association et profitez d'un abattement fiscal (association d'intérêt général)."
+        },
+        {
+            "s": "archives",
+            "t": "L'Académie",
+            "u": "",
+            "x": "L'Académie regroupe les équipes jeunes : les équipes moins de 16 ans et moins de 19 ans à XV territoriales, et les équipes moins de 16 ans et moins de 18 ans à XV fédérales (nationales)."
+        },
+        {
+            "s": "archives",
+            "t": "Le rugby à l'école de rugby",
+            "u": "",
+            "x": "À l'école de rugby, les règles sont aménagées selon l'âge : dimensions du terrain, nombre de joueurs, taille du ballon, mêlées, plaquage. En U14 (minimes), un « passeport de joueur de devant » est nécessaire et les joueurs y sont préparés. Le rugby chez les petits, ce sont des valeurs de respect, de loyauté, de partage, d'assiduité et de ponctualité. Pas de contrat pro, mais un projet de jeu commun à tous. Le rugby, c'est des copains pour la vie."
+        }
+    ],
+    "syn": {
+        "prix": "tarif cotisation",
+        "cout": "tarif cotisation",
+        "combien": "tarif cotisation",
+        "payer": "cotisation tarif",
+        "entrainement": "planning horaire seance",
+        "horaire": "planning entrainement",
+        "heure": "horaire planning",
+        "inscrire": "inscription licence",
+        "licence": "inscription",
+        "enfant": "ecole jeune",
+        "fils": "enfant ecole",
+        "fille": "enfant ecole filles",
+        "stade": "lautard complexe",
+        "terrain": "lautard stade",
+        "adresse": "lautard complexe",
+        "parking": "lautard",
+        "coach": "entraineur staff",
+        "entraineur": "staff",
+        "president": "bureau organigramme",
+        "tresorier": "bureau",
+        "secretaire": "bureau",
+        "sponsor": "partenaire",
+        "mecene": "mecenat partenaire",
+        "maillot": "boutique",
+        "acheter": "boutique",
+        "benevolat": "benevole",
+        "aider": "benevole",
+        "newsletter": "en but",
+        "journal": "newsletter",
+        "senior": "federale",
+        "equipe1": "federale",
+        "reserve": "federale 2b",
+        "junior": "u18 u19 academie",
+        "cadet": "u16 academie",
+        "babyrugby": "baby",
+        "debutant": "decouverte essai",
+        "essayer": "essai decouverte",
+        "filles": "feminine fille",
+        "fonde": "cree creation 1969 juillet",
+        "fondation": "cree creation",
+        "creation": "cree",
+        "naissance": "cree",
+        "age": "nes ans",
+        "abonnement": "abonnement supporter",
+        "supporter": "abonnement",
+        "billet": "abonnement entree",
+        "entree": "abonnement",
+        "palmares": "champion titre finale",
+        "titre": "champion palmares",
+        "champion": "palmares titre",
+        "valeur": "valeurs respect solidarite",
+        "certificat": "licence medical piece",
+        "medical": "certificat licence",
+        "photo": "photos galerie",
+        "video": "youtube videos",
+        "emploi": "offres emploi",
+        "job": "emploi",
+        "lycee": "lycee scolaire etudes",
+        "ecole": "ecole",
+        "buvette": "buvette",
+        "communication": "communication",
+        "licencie": "adherent licencies",
+        "adherent": "licencie",
+        "educateur": "educatrice encadrement",
+        "arbitre": "arbitrage",
+        "fete": "evenement soiree",
+        "soiree": "evenement",
+        "loto": "evenement",
+        "tournoi": "autan evenement"
+    },
+    "stop": [
+        "le",
+        "la",
+        "les",
+        "l",
+        "un",
+        "une",
+        "des",
+        "du",
+        "de",
+        "d",
+        "et",
+        "ou",
+        "a",
+        "au",
+        "aux",
+        "en",
+        "dans",
+        "sur",
+        "pour",
+        "par",
+        "avec",
+        "sans",
+        "ce",
+        "cet",
+        "cette",
+        "ces",
+        "se",
+        "sa",
+        "son",
+        "ses",
+        "leur",
+        "leurs",
+        "mon",
+        "ma",
+        "mes",
+        "ton",
+        "ta",
+        "tes",
+        "notre",
+        "nos",
+        "votre",
+        "vos",
+        "il",
+        "elle",
+        "ils",
+        "elles",
+        "on",
+        "nous",
+        "vous",
+        "je",
+        "tu",
+        "me",
+        "te",
+        "y",
+        "que",
+        "qui",
+        "quoi",
+        "quel",
+        "quelle",
+        "quels",
+        "quelles",
+        "est",
+        "sont",
+        "etre",
+        "ete",
+        "fait",
+        "faire",
+        "peut",
+        "peux",
+        "puis",
+        "pas",
+        "ne",
+        "plus",
+        "tres",
+        "bien",
+        "aussi",
+        "comme",
+        "si",
+        "mais",
+        "donc",
+        "car",
+        "c",
+        "s",
+        "qu",
+        "n",
+        "j",
+        "m",
+        "t",
+        "ca",
+        "cela",
+        "svp",
+        "merci",
+        "bonjour",
+        "salut",
+        "acr",
+        "club",
+        "castaneen",
+        "avenir",
+        "rugby"
+    ]
+}

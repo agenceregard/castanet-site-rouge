@@ -25,12 +25,12 @@
   "n": "Citroën Toulouse Montaudran",
   "cat": "Automobile",
   "act": "Concession automobile",
-  "maj": true,
   "contact": "Laurent Cousin",
   "addr": "24 av, Didier Daurat",
   "city": "31400 Toulouse",
   "tel": "05 62 16 65 85",
   "mail": "lcousin@citroen-montaudran.fr",
+  "maj": true,
   "logo": "img/partenaires/citroen-toulouse-montaudran.webp"
  },
  {
@@ -59,8 +59,11 @@
   "n": "Altévia Expertises",
   "cat": "Banque / Finance",
   "act": "Expertise comptable",
+  "contact": "Cédric Bouyssavie",
   "addr": "7 rue de Seville",
   "city": "31200 Toulouse",
+  "tel": "07 64 27 23 06",
+  "mail": "c.bouyssavie@altevia-expertises.fr",
   "logo": "img/partenaires/altevia-expertises.webp"
  },
  {
@@ -128,12 +131,12 @@
   "n": "Alliaserv",
   "cat": "BTP",
   "act": "Bâtiment, services",
-  "maj": true,
   "contact": "Pascal Girault",
   "addr": "3 rue Isabelle Eberhardt",
   "city": "31200 Toulouse",
   "tel": "05 61 71 51 14",
   "mail": "contact@alliaserv.fr",
+  "maj": true,
   "logo": "img/partenaires/alliaserv.webp"
  },
  {
@@ -181,6 +184,7 @@
   "n": "Cuisines Oméga",
   "cat": "BTP",
   "act": "Cuisines, dressings, salles de bain",
+  "contact": "Monsieur Perez",
   "addr": "1 La Salle",
   "city": "11400 Laurabuc",
   "tel": "06 42 45 84 56",
@@ -191,20 +195,23 @@
   "n": "Géo Sud Ouest",
   "cat": "BTP",
   "act": "Géomètres-experts",
+  "contact": "Jérémie Latgé",
   "addr": "1 Av, Salvador Allende Bat H2",
   "city": "31320 Castanet-Tolosan",
+  "tel": "06 26 59 87 87",
+  "mail": "Jérémie.latge@geo-sud-ouest.fr",
   "logo": "img/partenaires/geo-sud-ouest.webp"
  },
  {
   "n": "Green Energy",
   "cat": "BTP",
   "act": "Électricité, photovoltaïque",
-  "maj": true,
   "contact": "Abraham Remache",
   "addr": "505 Rue Morhange",
   "city": "31450 Deyme",
   "tel": "05 62 72 19 73",
   "mail": "ar@greenenergypv.com",
+  "maj": true,
   "logo": "img/partenaires/green-energy.webp"
  },
  {
@@ -233,12 +240,12 @@
   "n": "Jean Lefebvre",
   "cat": "BTP",
   "act": "Travaux publics",
-  "maj": true,
   "contact": "Marc Langlade",
   "addr": "1 rue De La Production ZI Vic",
   "city": "31320 Castanet-Tolosan",
   "tel": "05 62 71 78 78",
   "mail": "marc.langlade@ejl.fr",
+  "maj": true,
   "logo": "img/partenaires/jean-lefebvre.webp"
  },
  {
@@ -307,15 +314,20 @@
   "n": "Chauffage & Clim.net",
   "cat": "BTP",
   "act": "Chauffage, climatisation",
+  "contact": "Bruno Hartmann",
   "addr": "Domaine de Pouilhee",
   "city": "31450 Baziege",
+  "tel": "06 85 86 72 64",
+  "mail": "bruno.hartmann@hotmail.fr",
   "logo": "img/partenaires/chauffage-clim-net.webp"
  },
  {
   "n": "Le Rêve d'Intérieur",
   "cat": "BTP",
   "act": "Architecture d'intérieur",
+  "contact": "Élodie Authie",
   "addr": "@lereveintérieur",
+  "tel": "06 28 80 15 27",
   "web": "Instagram @lereveinterieur",
   "logo": "img/partenaires/le-reve-d-interieur.webp"
  },
@@ -376,11 +388,11 @@
   "n": "Intersport Kappa",
   "cat": "Commerce",
   "act": "Équipement sportif",
-  "maj": true,
   "contact": "Hélène Feral",
   "city": "Labège",
   "tel": "06 45 02 79 11",
   "mail": "hferal@intersport-segef.com",
+  "maj": true,
   "logo": "img/partenaires/intersport-kappa.webp"
  },
  {
@@ -420,8 +432,10 @@
   "n": "L'Apprêt Vert",
   "cat": "Commerce",
   "act": "Pressing Verte Prairie",
+  "contact": "Richard Pujol",
   "addr": "Avenue Mendes France",
   "city": "31320 Castanet-Tolosan",
+  "tel": "05 62 17 79 47",
   "logo": "img/partenaires/l-appret-vert.webp"
  },
  {
@@ -438,18 +452,20 @@
   "n": "Vins La Livinière",
   "cat": "Commerce",
   "act": "Vins",
+  "contact": "Joël Mathieu",
+  "tel": "06 11 25 09 97",
   "logo": "img/partenaires/vins-la-liviniere.webp"
  },
  {
   "n": "Intermarché",
   "cat": "Commerce",
   "act": "Supermarché",
-  "maj": true,
   "contact": "Mathieu Lebreton",
   "addr": "Centre commercial rte de Labège",
   "city": "31320 Castanet-Tolosan",
   "tel": "05 34 66 79 79",
   "mail": "pdv11301@mousquetaires.com",
+  "maj": true,
   "logo": "img/partenaires/intermarche.webp"
  },
  {
@@ -478,6 +494,8 @@
   "n": "Made in Com",
   "cat": "Communication",
   "act": "Photographe, community manager",
+  "contact": "Marie Altabas",
+  "mail": "marie.madeincom@gmail.com",
   "logo": "img/partenaires/made-in-com.webp"
  },
  {
@@ -495,6 +513,8 @@
   "n": "6D Productions",
   "cat": "Communication",
   "act": "Film d'entreprise, drone, podcast",
+  "contact": "Nicolas Gandia",
+  "tel": "07 86 16 09 10",
   "logo": "img/partenaires/6d-productions.webp"
  },
  {
@@ -523,16 +543,22 @@
   "n": "Domicia",
   "cat": "Immobilier",
   "act": "Immobilier",
+  "contact": "Pierre Gestas",
   "addr": "24, avenue Marcel Dassault",
   "city": "31500 Toulouse",
+  "tel": "06 43 75 44 84",
+  "mail": "pierre.gestas@domicia-immobilier.fr",
   "logo": "img/partenaires/domicia.webp"
  },
  {
   "n": "CDP",
   "cat": "Intérim",
   "act": "Coaching, conseil, formation",
+  "contact": "Nadège Bellot",
   "addr": "1812 Rte de Baziege",
   "city": "31670 Labège",
+  "tel": "06 03 36 71 41",
+  "mail": "bellotdesminieres@yahoo.fr",
   "logo": "img/partenaires/cdp.webp"
  },
  {
@@ -583,6 +609,7 @@
   "act": "Restauration rapide",
   "addr": "10 rue Jean Ingres",
   "city": "31320 Castanet-Tolosan",
+  "tel": "05 62 71 14 45",
   "logo": "img/partenaires/mcdonald-s-castanet.webp"
  },
  {
@@ -608,8 +635,10 @@
   "n": "C&AD Avocats",
   "cat": "RH / Droit",
   "act": "Avocats en droit du travail",
+  "contact": "Me Afaf Adoue-Dugast, avocate au barreau de Toulouse",
   "addr": "61 rue Pierre Cazeneuve",
   "city": "31200 Toulouse",
+  "tel": "05 61 62 69 89",
   "web": "www.cad-avocats.com",
   "logo": "img/partenaires/c-ad-avocats.webp"
  },
@@ -703,6 +732,9 @@
   "n": "Créa Consulting",
   "cat": "Services",
   "act": "Créations",
+  "contact": "Alia Orfali",
+  "tel": "07 81 21 47 33",
+  "mail": "aliaorfali@outlook.com",
   "logo": "img/partenaires/crea-consulting.webp"
  },
  {
@@ -773,7 +805,9 @@
   "n": "Dephys",
   "cat": "Services",
   "act": "Propreté",
+  "contact": "Raphaël de Oliveira, Théo Faures",
   "tel": "06 27 79 41 59",
+  "mail": "theo.faures@dephys-services.com",
   "logo": "img/partenaires/dephys.webp"
  },
  {
