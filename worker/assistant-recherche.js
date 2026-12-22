@@ -65,5 +65,3 @@ export function phrases(doc, question, max = 3) {
 }
 
 export const COORDONNEES = DOCS.find((d) => d.s === 'club');
-/** Adresses que l'assistant a le droit de proposer. */
-export const ADRESSES = new Set(DOCS.map((d) => d.u).filter(Boolean));

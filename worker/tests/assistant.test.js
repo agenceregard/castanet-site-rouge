@@ -42,14 +42,15 @@ test('la recherche trouve la bonne page', () => {
 	assert.match(pages('Que fait Damien Jardin ?'), /Damien Jardin/);
 });
 
-test('réponse de l\'IA : liens connus en boutons, liens et coordonnées inventés écartés', async () => {
+test('réponse de l\'IA : boutons tirés des sources citées, coordonnées inventées refusées', () => {
 	const donnees = 'contact@avenir-castaneen.fr 05 62 71 25 15';
-	const r = mettreEnForme('**Bonjour** !\n[Planning](/ecole-de-rugby/planning/) [Piège](https://exemple.com/x)', donnees);
-	assert.deepEqual(r.liens, [{ label: 'Planning', url: '/ecole-de-rugby/planning/', blank: false }]);
-	assert.doesNotMatch(r.texte, /exemple|\*/);
-	assert.equal(mettreEnForme('Appelez le 06 11 22 33 44.', donnees), null);
-	assert.equal(mettreEnForme('Écrivez à president@club.fr.', donnees), null);
-	assert.ok(mettreEnForme('Appelez le 05.62.71.25.15 ou écrivez à contact@avenir-castaneen.fr.', donnees));
+	const planning = { label: 'Planning', url: '/ecole-de-rugby/planning/', blank: false };
+	const r = mettreEnForme('**Bonjour** ! [Voir](https://exemple.com/x)\nSOURCES: 2, 1, 2, 9', donnees, ['', planning]);
+	assert.deepEqual(r.liens, [planning]);
+	assert.equal(r.texte, 'Bonjour ! Voir');
+	assert.equal(mettreEnForme('Appelez le 06 11 22 33 44.', donnees, []), null);
+	assert.equal(mettreEnForme('Écrivez à president@club.fr.', donnees, []), null);
+	assert.ok(mettreEnForme('Appelez le 05.62.71.25.15 ou écrivez à contact@avenir-castaneen.fr.', donnees, []));
 });
 
 test('IA en panne ou limite du jour atteinte : réponse du site', async () => {
