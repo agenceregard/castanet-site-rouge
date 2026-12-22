@@ -14,7 +14,8 @@ const depart = JSON.parse(readFileSync(new URL('../../donnees/ffr-depart.json', 
 
 const url = new URL('https://x/api/assistant');
 const demande = (corps, origin = 'https://x') => new Request(url, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(corps) });
-const env = (run, nb = 1) => ({ DB: { prepare: () => ({ bind: () => ({ first: async () => ({ nb }) }) }) }, AI: { run } });
+/** `nb` : questions du visiteur ; `depense` : neurones déjà utilisés aujourd'hui. */
+const env = (run, nb = 1, depense = 0) => ({ DB: { prepare: (sql) => ({ bind: () => ({ first: async () => ({ nb: sql.startsWith('SELECT') ? depense : nb }) }) }) }, AI: { run } });
 const dit = (texte) => async () => ({ choices: [{ message: { content: texte }, finish_reason: 'stop' }] });
 
 test('catégorie d\'âge de la saison 2026/2027', () => {
@@ -54,12 +55,21 @@ test('réponse de l\'IA : boutons tirés des sources citées, coordonnées inven
 });
 
 test('IA en panne ou limite du jour atteinte : réponse du site', async () => {
-	const panne = async () => { throw new Error('panne'); };
-	for (const e of [env(panne), env(dit('jamais appelé'), 30)]) {
-		if (e.AI.run !== panne) e.DB.prepare = () => ({ bind: () => ({ first: async () => ({ nb: (e.n = (e.n || 0) + 1) === 1 ? 1 : 9999 }) }) });
+	for (const e of [env(async () => { throw new Error('panne'); }), env(dit('jamais lu'), 1, 9500)]) {
 		const r = await (await assistant(demande({ q: 'Prochain match ?' }), url, e, depart)).json();
 		assert.match(r.texte, /Prochain match : Dim\. 10 janv\. 2027 à 15h15/);
 		assert.equal(r.ia, undefined);
+	}
+});
+
+test('toutes les données d\'abord, puis seulement les passages utiles', async () => {
+	for (const [depense, taille] of [[0, [80000, 160000]], [7000, [1000, 30000]]]) {
+		let envoi;
+		const r = await (await assistant(demande({ q: 'Que fait Damien Jardin ?' }), url, env(async (_, m) => { envoi = m; return dit('Il jardine.\nSOURCES: 0')(); }, 1, depense), depart)).json();
+		const n = envoi.messages[0].content.length;
+		assert.ok(n > taille[0] && n < taille[1], `${n} caractères`);
+		assert.match(envoi.messages[0].content, /Damien Jardin/);
+		assert.deepEqual([r.texte, r.liens], ['Il jardine.', []]);
 	}
 });
 

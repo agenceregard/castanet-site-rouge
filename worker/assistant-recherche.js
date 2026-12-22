@@ -5,7 +5,7 @@
 import BASE from '../donnees/assistant.json';
 import INDEX from '../donnees/assistant-index.json'; // mots comptés d'avance, le titre compte double
 
-const DOCS = BASE.docs;
+export const DOCS = BASE.docs;
 const VIDES = new Set(BASE.stop);
 const SUFFIXES = ['ements', 'ement', 'ations', 'ation', 'euses', 'euse', 'eurs', 'eur', 'ives', 'ive', 'ees', 'ee', 'es', 'er', 'ez', 'e', 's', 'x'];
 
@@ -44,7 +44,7 @@ export function chercher(question, max = 8) {
 		if (!note) return;
 		const titre = INDEX.titres[i];
 		if (titre.length && titre.length <= 3 && titre.every((m) => cites.has(m))) note += 4; // le titre est le sujet demandé
-		res.push({ ...d, note });
+		res.push({ ...d, i, note });
 	});
 	return res.sort((a, b) => b.note - a.note).slice(0, max);
 }

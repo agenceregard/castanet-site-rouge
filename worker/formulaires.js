@@ -6,21 +6,23 @@ const SUJETS = {
 };
 const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
 
-/**
- * Compte un usage et dit si la limite est dépassée. Avec `request`, la limite est par adresse IP
- * (gardée seulement sous forme d'empreinte, le temps du compteur) ; sans, elle vaut pour tout le site.
- */
-export async function compter(env, request, quoi, max, heures = 1) {
-	const ip = request ? request.headers.get('cf-connecting-ip') || '' : '';
-	const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${quoi}|${ip}`));
-	const cle = [...new Uint8Array(h)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
-	const now = Date.now();
-	const l = await env.DB.prepare(
-		`INSERT INTO debit (cle, nb, expire) VALUES (?1, 1, ?2 + ?3)
-		 ON CONFLICT(cle) DO UPDATE SET nb = CASE WHEN expire < ?2 THEN 1 ELSE nb + 1 END, expire = CASE WHEN expire < ?2 THEN ?2 + ?3 ELSE expire END
-		 RETURNING nb`).bind(cle, now, heures * 3600e3).first();
-	return l.nb > max;
+async function empreinte(texte) {
+	const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+	return [...new Uint8Array(h)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+/** Ajoute `n` à un compteur qui s'efface au bout de `heures`, et renvoie son total. */
+export async function ajouter(env, cle, n, heures) {
+	const l = await env.DB.prepare(
+		`INSERT INTO debit (cle, nb, expire) VALUES (?1, ?4, ?2 + ?3)
+		 ON CONFLICT(cle) DO UPDATE SET nb = CASE WHEN expire < ?2 THEN ?4 ELSE nb + ?4 END, expire = CASE WHEN expire < ?2 THEN ?2 + ?3 ELSE expire END
+		 RETURNING nb`).bind(cle, Date.now(), heures * 3600e3, n).first();
+	return l.nb;
+}
+export const lireCompteur = async (env, cle) => (await env.DB.prepare('SELECT nb FROM debit WHERE cle = ?').bind(cle).first())?.nb ?? 0;
+
+/** Dit si une adresse IP dépasse `max` envois par heure (l'adresse n'est gardée que sous forme d'empreinte). */
+export const compter = async (env, request, quoi, max) =>
+	(await ajouter(env, await empreinte(`${quoi}|${request.headers.get('cf-connecting-ip') || ''}`), 1, 1)) > max;
 
 async function traiter(request, url, env, { quoi, param, ancre, secours }, enregistrer) {
 	let retour = secours;

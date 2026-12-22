@@ -237,6 +237,25 @@ export function injecter(html, donnees, url, libelles, now = Date.now()) {
 
 /* ---------- Assistant ---------- */
 
+/** Bilan de la saison, calculé ici parce qu'une IA compte mal. */
+function bilan(j) {
+	if (!j.length) return [];
+	const pts = (m) => (m.domicile ? [+m.score_l, +m.score_v] : [+m.score_v, +m.score_l]);
+	const compte = (l) => ['Victoire', 'Nul', 'Défaite'].map((r, i) => { const n = l.filter((m) => resultat(m) === r).length; return `${n} ${['victoire', 'nul', 'défaite'][i]}${n > 1 ? 's' : ''}`; }).join(', ');
+	const total = j.reduce((t, m) => { const [a, b] = pts(m); return [t[0] + a, t[1] + b]; }, [0, 0]);
+	const serie = j.findIndex((m) => resultat(m) !== resultat(j[0]));
+	const ecart = (m) => { const [a, b] = pts(m); return a - b; };
+	const tri = [...j].sort((a, b) => ecart(b) - ecart(a));
+	const dit = (m) => { const [a, b] = pts(m); return `${a} – ${b} ${m.domicile ? 'contre' : 'chez'} ${(m.domicile ? m.visiteuse : m.locale).nom} (${jourMois(dateMatch(m).mur)})`; };
+	return [
+		`Bilan de la saison, ${j.length} matchs joués : ${compte(j)}. À domicile : ${compte(j.filter((m) => m.domicile))}. À l'extérieur : ${compte(j.filter((m) => !m.domicile))}.`,
+		`Points marqués par l'ACR : ${total[0]} (${(total[0] / j.length).toFixed(1).replace('.', ',')} par match), encaissés : ${total[1]}.`,
+		`Série en cours : ${serie < 0 ? j.length : serie} ${resultat(j[0]).toLowerCase()}(s) de suite.`,
+		...(ecart(tri[0]) > 0 ? [`Plus large victoire : ${dit(tri[0])}.`] : []),
+		...(ecart(tri.at(-1)) < 0 ? [`Plus large défaite : ${dit(tri.at(-1))}.`] : []),
+	];
+}
+
 /** Matchs, résultats et classements en texte. `bref` : dernier résultat, prochain match et rang seulement. */
 export function texteFfr(donnees, cles, now, bref = false) {
 	const jour = (m) => { const { mur } = dateMatch(m); return `${jourMois(mur)} ${mur.getUTCFullYear()}`; };
@@ -253,9 +272,10 @@ export function texteFfr(donnees, cles, now, bref = false) {
 		}
 		res.push([
 			`### Équipe ${e.label} · ${e.competition}`,
-			'Derniers résultats, du plus récent au plus ancien :', ...j.slice(0, 6).map((m) => '- ' + resul(m)),
-			'Prochains matchs :', ...(v.length ? v.slice(0, 5).map((m) => '- ' + futur(m)) : ['- aucun match programmé']),
-			'Classement :', ...e.classement.map((r) => `${r.position}. ${r.nom} · ${r.pts} pts`),
+			...bilan(j),
+			'Résultats, du plus récent au plus ancien :', ...j.map((m) => '- ' + resul(m)),
+			'Prochains matchs :', ...(v.length ? v.map((m) => '- ' + futur(m)) : ['- aucun match programmé']),
+			'Classement :', ...e.classement.map((r) => `${r.position}. ${r.nom}${r.acr ? ' (ACR)' : ''} · ${r.pts} pts${r.j == null ? '' : ` · ${r.j} joués, ${r.g} gagnés, ${r.n} nuls, ${r.p} perdus${r.diff == null ? '' : `, différence ${r.diff}`}`}`),
 		].join('\n'));
 	}
 	return res.length ? res.join('\n\n') + (bref ? '' : `\n\n${texteMaj(donnees)}.`) : 'Les données FFR de cette équipe ne sont pas encore disponibles.';
