@@ -62,13 +62,14 @@ test('IA en panne ou limite du jour atteinte : réponse du site', async () => {
 	}
 });
 
-test('toutes les données d\'abord, puis seulement les passages utiles', async () => {
-	for (const [depense, taille] of [[0, [80000, 160000]], [7000, [1000, 30000]]]) {
+test('toutes les pages d\'abord, puis seulement les passages utiles', async () => {
+	for (const [depense, taille] of [[0, [40000, 70000]], [7000, [1000, 30000]]]) {
 		let envoi;
 		const r = await (await assistant(demande({ q: 'Que fait Damien Jardin ?' }), url, env(async (_, m) => { envoi = m; return dit('Il jardine.\nSOURCES: 0')(); }, 1, depense), depart)).json();
 		const n = envoi.messages[0].content.length;
 		assert.ok(n > taille[0] && n < taille[1], `${n} caractères`);
 		assert.match(envoi.messages[0].content, /Damien Jardin/);
+		assert.equal(/Célian BEAUVAIS/.test(envoi.messages[0].content), depense === 0);
 		assert.deepEqual([r.texte, r.liens], ['Il jardine.', []]);
 	}
 });
