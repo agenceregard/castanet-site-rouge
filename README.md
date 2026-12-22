@@ -5,6 +5,8 @@ Le site et l'appli sont hébergés sur Cloudflare Workers, avec déploiement aut
 - `main` est la version en ligne ;
 - chaque autre branche a sa propre adresse d'aperçu.
 
+Projet Cloudflare : `avenir-castaneen` (Workers & Pages). Les réglages du raccordement sont dans Settings › Builds.
+
 | Dossier | Contenu |
 | --- | --- |
 | `site/` | **Ce qui est en ligne** : toutes les pages en fichiers statiques, l'appli dans `site/appli/`. Généré, ne pas modifier à la main. |
