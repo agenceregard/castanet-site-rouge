@@ -70,7 +70,7 @@ export function equipesCitees(question) {
 	if (/toutes les equipes|week end/.test(nq)) return EQUIPES;
 	return res.length ? res : ['federale-2'];
 }
-const PARLE_MATCH = /match|rencontre|calendrier|adversaire|resultat|score|gagn|perdu|victoire|defaite|classement|classe|rang|poule|points|joue|week end|coup d envoi|federale|senior|junior|cadet|\bu1[689]\b/;
+const PARLE_MATCH = /match|deplacement|domicile|exterieur|recoit|rencontre|calendrier|adversaire|resultat|score|gagn|perdu|victoire|defaite|classement|classe|rang|poule|points|joue|week end|coup d envoi|federale|senior|junior|cadet|\bu1[689]\b/;
 
 const lien = (p) => ({ label: p.t.replace(/ \(suite\)$/, ''), url: p.u, blank: !p.u.startsWith('/') });
 const CALENDRIER = { t: 'Calendrier et résultats', u: '/nos-equipes/calendrier-resultats/' };
@@ -162,7 +162,6 @@ export async function assistant(request, url, env, donneesFfr) {
 		const etendu = depense < LIMITE_ETENDU;
 		const sources = donneesUtiles(q, suite, passages, donneesFfr, now, etendu);
 		const donnees = sources.map((p, i) => `[${i + 1}] ${p.t}${p.s ? ` (${p.s})` : ''}\n${p.x}`).join('\n\n');
-		const t0 = Date.now(); // TEMP
 		const demander = async (modele) => {
 			// Compté avant l'appel (environ 3 caractères par « token ») : une réponse trop lente est facturée aussi
 			await ajouter(env, jour, Math.ceil((donnees.length / 3) * PRIX[modele][0] + 150 * PRIX[modele][1]), 48);
@@ -175,7 +174,6 @@ export async function assistant(request, url, env, donneesFfr) {
 				max_tokens: 700, temperature: 0.2, chat_template_kwargs: { enable_thinking: false },
 			});
 			const rep = mettreEnForme(String(r?.choices?.[0]?.message?.content ?? r?.response ?? ''), donnees, sources.map((p) => p.u && lien(p)));
-			if (rep && env.APERCU) rep.essai = [modele.slice(4, 14), etendu, r.usage?.prompt_tokens, Math.round(r.usage?.neurons), depense, Date.now() - t0]; // TEMP
 			if (!rep) throw new Error(`réponse inutilisable : ${JSON.stringify(r).slice(0, 300)}`);
 			return rep;
 		};
