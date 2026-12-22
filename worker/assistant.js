@@ -33,7 +33,8 @@ Règles :
 - « Équipe première », « équipe fanion » ou « F2 » : Fédérale 2. « Réserve », « équipe B » ou « F2B » : Fédérale 2B.
 - Croise les informations quand c'est utile : âge de l'enfant, puis catégorie, horaires, tarif et contact ; résultats, puis classement et prochain match.
 - Réponds à toutes les parties de la question. Si elle est ambiguë, donne la réponse la plus probable et précise ton choix.
-- Pour un match, utilise la date du jour. Pour un partenaire, donne son activité et ses coordonnées si elles sont dans les données.
+- Pour un match, utilise la date du jour et précise s'il est à domicile ou à l'extérieur. « Déplacement » = match à l'extérieur.
+- Le visiteur cherche un métier, un service ou un produit (artisan, garage, traiteur, photographe…) : c'est dans ton rôle. Propose les partenaires du club qui correspondent, avec leur activité et leurs coordonnées, et dis clairement si aucun ne correspond.
 - Réponse courte : 1 à 4 phrases, ou une liste à puces (lignes commençant par « - ») s'il y a plusieurs éléments. Pas de titre, pas de gras, pas d'emoji.
 - N'écris aucun lien ni adresse de page dans la réponse : les boutons sont ajoutés automatiquement.
 - Dernière ligne, toujours : « SOURCES: » suivi des numéros des passages réellement utilisés, du plus utile au moins utile (exemple : SOURCES: 3, 5), ou « SOURCES: 0 » si aucun.
@@ -77,7 +78,7 @@ const CLASSEMENT = { t: 'Classement', u: '/nos-equipes/classement/' };
 const FICHES = BOTTIN.map((p) => `- ${[p.n, `${p.cat}, ${p.act}`, p.contact, [p.addr, p.city].filter(Boolean).join(' '), p.tel, p.mail].filter(Boolean).join(' · ')}`).join('\n');
 const ANNUAIRE = BOTTIN.map((p) => `- ${p.n} : ${p.act}${p.city ? `, ${p.city.replace(/^\d+ /, '')}` : ''}`).join('\n');
 const BOUTIQUE = { t: 'Boutique du club', u: 'https://www.helloasso.com/associations/avenir-castaneen-rugby', x: 'Les maillots et produits du club sont en vente sur la boutique en ligne du club (HelloAsso). On peut aussi y faire un don au club.' };
-const PARLE_METIER = /partenaire|entreprise|artisan|cherche|besoin|professionnel|magasin|qui peut|qui fait/;
+const PARLE_METIER = /partenaire|entreprise|artisan|cherche|besoin|repar|travaux|professionnel|magasin|qui peut|qui fait/;
 
 /** Réponse sans IA : meilleures phrases trouvées sur le site, ou données FFR. */
 export function secours(question, passages, donnees, now) {

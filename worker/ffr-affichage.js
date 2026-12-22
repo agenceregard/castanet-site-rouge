@@ -265,7 +265,8 @@ export function texteFfr(donnees, cles, now, bref = false) {
 		if (!e) continue;
 		const j = joues(e, now), v = aVenir(e, now), acr = e.classement.find((r) => r.acr);
 		const resul = (m) => `${jour(m)}${m.journee ? ` (${m.journee})` : ''} : ${m.locale.nom} ${m.score_l} – ${m.score_v} ${m.visiteuse.nom}, ${resultat(m).toLowerCase()} de l'ACR ${m.domicile ? 'à domicile' : 'à l\'extérieur'}`;
-		const futur = (m) => `${jour(m)} à ${heure(dateMatch(m).mur)}${m.journee ? ` (${m.journee})` : ''} : ${m.locale.nom} – ${m.visiteuse.nom}, ${m.domicile ? 'à domicile (stade du Lautard)' : 'à l\'extérieur'}`;
+		const quand = (m) => `${jour(m)} à ${heure(dateMatch(m).mur)}${m.journee ? ` (${m.journee})` : ''}`;
+		const futur = (m) => `${quand(m)} : ${m.locale.nom} – ${m.visiteuse.nom}, ${m.domicile ? 'à domicile (stade du Lautard)' : 'à l\'extérieur'}`;
 		if (bref) {
 			res.push([`Équipe ${e.label}.`, j[0] && `Dernier résultat : ${resul(j[0])}.`, v[0] ? `Prochain match : ${futur(v[0])}.` : 'Aucun match programmé pour le moment.', acr && `Classement : ${acr.position}e avec ${acr.pts} points.`].filter(Boolean).join(' '));
 			continue;
@@ -274,7 +275,10 @@ export function texteFfr(donnees, cles, now, bref = false) {
 			`### Équipe ${e.label} · ${e.competition}`,
 			...bilan(j),
 			'Résultats, du plus récent au plus ancien :', ...j.map((m) => '- ' + resul(m)),
-			'Prochains matchs :', ...(v.length ? v.map((m) => '- ' + futur(m)) : ['- aucun match programmé']),
+			...(v.length ? [
+				'Prochains matchs à domicile (au stade du Lautard) :', ...v.filter((m) => m.domicile).map((m) => `- ${quand(m)} : l'ACR reçoit ${m.visiteuse.nom}`),
+				'Prochains déplacements :', ...v.filter((m) => !m.domicile).map((m) => `- ${quand(m)} : l'ACR se déplace chez ${m.locale.nom}`),
+			] : ['Aucun match programmé.']),
 			'Classement :', ...e.classement.map((r) => `${r.position}. ${r.nom}${r.acr ? ' (ACR)' : ''} · ${r.pts} pts${r.j == null ? '' : ` · ${r.j} joués, ${r.g} gagnés, ${r.n} nuls, ${r.p} perdus${r.diff == null ? '' : `, différence ${r.diff}`}`}`),
 		].join('\n'));
 	}
