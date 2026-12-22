@@ -1,0 +1,4 @@
+body{font-family:"Source Sans 3",system-ui,sans-serif;color:#3A3A40}
+h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;color:#1F1F23}
+.todo{border:2px dashed #F87171;background:#FEF2F2;border-radius:8px;padding:14px 18px}
+a{color:#DC2626}
