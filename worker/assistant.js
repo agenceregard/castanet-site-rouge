@@ -14,8 +14,10 @@ import { COORDONNEES, DOCS, chercher, norm, phrases } from './assistant-recherch
 import { texteFfr } from './ffr-affichage.js';
 import { ajouter, compter, lireCompteur } from './formulaires.js';
 
-const MODELE = '@cf/zai-org/glm-4.7-flash';
-const PRIX = { entree: 0.005455, sortie: 0.036364 }; // neurones par « token »
+const MODELE = '@cf/google/gemma-4-26b-a4b-it';
+const SECOND = '@cf/zai-org/glm-4.7-flash'; // appelé si le premier tarde ou échoue
+const PATIENCE = 9000; // ms
+const PRIX = { [MODELE]: [0.009091, 0.027273], [SECOND]: [0.005455, 0.036364] }; // neurones par « token » lu, écrit
 const LIMITE_ETENDU = 6500; // neurones par jour
 const LIMITE_CIBLE = 9000;
 const PAR_VISITEUR = 40; // par heure
@@ -159,23 +161,28 @@ export async function assistant(request, url, env, donneesFfr) {
 		const etendu = depense < LIMITE_ETENDU;
 		const sources = donneesUtiles(q, suite, passages, donneesFfr, now, etendu);
 		const donnees = sources.map((p, i) => `[${i + 1}] ${p.t}${p.s ? ` (${p.s})` : ''}\n${p.x}`).join('\n\n');
-		// Compté avant l'appel (environ 3 caractères par « token ») : une réponse trop lente est facturée aussi
-		await ajouter(env, jour, Math.ceil((donnees.length / 3) * PRIX.entree + 150 * PRIX.sortie), 48);
-		const essai = env.APERCU && corps.essai === 'gemma'; // TEMP
 		const t0 = Date.now(); // TEMP
-		const r = await attendre(env.AI.run(essai ? '@cf/google/gemma-4-26b-a4b-it' : MODELE, {
-			messages: [
-				{ role: 'system', content: `${CONSIGNES}\n\n=== DONNÉES DU CLUB ===\n${donnees}` },
-				...echanges.flatMap((e) => [{ role: 'user', content: e.q.slice(0, 300) }, { role: 'assistant', content: e.a.slice(0, 800) }]),
-				{ role: 'user', content: `Nous sommes le ${DATE.format(now)}.\n${cat ? cat.texte + '\n' : ''}Question du visiteur : ${q}` },
-			],
-			max_tokens: 700, temperature: 0.2, chat_template_kwargs: { enable_thinking: false },
-		}), 20000);
-		const rep = mettreEnForme(String(r?.choices?.[0]?.message?.content ?? r?.response ?? ''), donnees, sources.map((p) => p.u && lien(p)));
-		if (rep && env.APERCU) rep.essai = [etendu, r.usage?.prompt_tokens, Math.round(r.usage?.neurons), depense, Date.now() - t0]; // TEMP
-		return rep ? json(rep) : repli();
+		const demander = async (modele) => {
+			// Compté avant l'appel (environ 3 caractères par « token ») : une réponse trop lente est facturée aussi
+			await ajouter(env, jour, Math.ceil((donnees.length / 3) * PRIX[modele][0] + 150 * PRIX[modele][1]), 48);
+			const r = await env.AI.run(modele, {
+				messages: [
+					{ role: 'system', content: `${CONSIGNES}\n\n=== DONNÉES DU CLUB ===\n${donnees}` },
+					...echanges.flatMap((e) => [{ role: 'user', content: e.q.slice(0, 300) }, { role: 'assistant', content: e.a.slice(0, 800) }]),
+					{ role: 'user', content: `Nous sommes le ${DATE.format(now)}.\n${cat ? cat.texte + '\n' : ''}Question du visiteur : ${q}` },
+				],
+				max_tokens: 700, temperature: 0.2, chat_template_kwargs: { enable_thinking: false },
+			});
+			const rep = mettreEnForme(String(r?.choices?.[0]?.message?.content ?? r?.response ?? ''), donnees, sources.map((p) => p.u && lien(p)));
+			if (rep && env.APERCU) rep.essai = [modele.slice(4, 14), etendu, r.usage?.prompt_tokens, Math.round(r.usage?.neurons), depense, Date.now() - t0]; // TEMP
+			if (!rep) throw new Error(`réponse inutilisable : ${JSON.stringify(r).slice(0, 300)}`);
+			return rep;
+		};
+		const premier = demander(MODELE);
+		const second = attendre(premier, PATIENCE).catch(() => demander(SECOND));
+		return json(await attendre(Promise.any([premier, second]), 25000));
 	} catch (e) {
-		console.error('assistant', e.message);
+		console.error('assistant', e.message, ...(e.errors ?? []).map((x) => x.message));
 		return repli();
 	}
 }

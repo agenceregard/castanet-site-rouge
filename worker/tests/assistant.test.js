@@ -74,6 +74,11 @@ test('toutes les pages d\'abord, puis seulement les passages utiles', async () =
 	}
 });
 
+test('premier modèle en panne : le second répond', async () => {
+	const r = await (await assistant(demande({ q: 'Que fait Damien Jardin ?' }), url, env(async (m, x) => { if (m.includes('gemma')) throw new Error('panne'); return dit('Il jardine.\nSOURCES: 0')(m, x); }), depart)).json();
+	assert.equal(r.texte, 'Il jardine.');
+});
+
 test('demandes refusées : autre site, question vide, trop de questions', async () => {
 	assert.equal((await assistant(demande({ q: 'x' }, 'https://autre'), url, env(dit('')), depart)).status, 403);
 	assert.equal((await assistant(demande({ q: ' ' }), url, env(dit('')), depart)).status, 400);
