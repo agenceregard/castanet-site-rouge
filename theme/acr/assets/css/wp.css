@@ -327,3 +327,9 @@ img.pimg.big{height:auto;object-fit:cover;width:100%}
 .nl-read{margin-top:6px;font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
 a.nl-card:hover .nl-cover{transform:translateY(-3px)}
 a.nl-card:hover .nl-read{text-decoration:underline}
+
+/* Effectifs et staffs : cartes centrées, même quand la ligne n'est pas complète */
+.pgrid{--n:4;--esp:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--esp)}
+.pgrid .pcard{flex:0 0 calc((100% - (var(--n) - 1) * var(--esp)) / var(--n) - .1px)}
+@media (max-width:860px){.pgrid{--n:3}}
+@media (max-width:560px){.pgrid{--n:2;--esp:12px}}
