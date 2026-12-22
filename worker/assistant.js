@@ -62,6 +62,7 @@ const lien = (p) => ({ label: p.t.replace(/ \(suite\)$/, ''), url: p.u, blank: !
 const CALENDRIER = { t: 'Calendrier et résultats', u: '/nos-equipes/calendrier-resultats/' };
 const CLASSEMENT = { t: 'Classement', u: '/nos-equipes/classement/' };
 const ANNUAIRE = BOTTIN.map((p) => `- ${p.n} : ${p.act}${p.city ? `, ${p.city.replace(/^\d+ /, '')}` : ''}`).join('\n');
+const BOUTIQUE = { t: 'Boutique du club', u: 'https://www.helloasso.com/associations/avenir-castaneen-rugby', x: 'Les maillots et produits du club sont en vente sur la boutique en ligne du club (HelloAsso). On peut aussi y faire un don au club.' };
 const PARLE_METIER = /partenaire|entreprise|artisan|cherche|besoin|professionnel|magasin|qui peut|qui fait/;
 
 /** Réponse sans IA : meilleures phrases trouvées sur le site, ou données FFR. */
@@ -70,7 +71,9 @@ export function secours(question, passages, donnees, now) {
 	if (/match|calendrier|adversaire|resultat|score|gagn|perdu|classement|week end/.test(nq))
 		return { ok: true, texte: texteFfr(donnees, equipesCitees(question).slice(0, 1), now, true), liens: [lien(CALENDRIER), lien(CLASSEMENT)] };
 	const p = passages[0];
-	const l = p && p.note >= 1.8 ? phrases(p, question) : [];
+	const puces = p ? p.x.split('\n').filter((x) => x.startsWith('- ')) : [];
+	let l = p && p.note >= 1.8 ? phrases(p, question) : [];
+	if (l.length && puces.length > 2 && puces.some((x) => x.includes(l[0].slice(0, -1)))) l = ['\n' + puces.slice(0, 12).join('\n')]; // liste complète (staff, étapes…)
 	if (l.length) return { ok: true, texte: l.join(' '), liens: p.u ? [lien(p)] : [] };
 	return { ok: false, texte: 'Je n\'ai pas trouvé cette information. Le plus simple est de contacter le club : contact@avenir-castaneen.fr ou 05 62 71 25 15.', liens: [{ label: 'Nous écrire', url: '/nous-rejoindre/' }] };
 }
@@ -113,6 +116,7 @@ export async function assistant(request, url, env, donneesFfr) {
 			{ ...COORDONNEES, u: '' },
 			...(cat ? [{ t: 'Catégorie d\'âge', x: cat.texte }] : []),
 			...passages.filter((p) => p.s !== 'club'),
+			...(/boutique|maillot|achet|tenue|survetement|vetement|helloasso|\bdons?\b/.test(norm(suite)) ? [BOUTIQUE] : []),
 			...(PARLE_METIER.test(norm(suite)) || (passages[0]?.note ?? 0) < 4 ? [{ t: 'Nos partenaires', u: '/partenaires/', x: `Entreprises partenaires et leur activité :\n${ANNUAIRE}` }] : []),
 			...(PARLE_MATCH.test(norm(suite)) ? [{ ...(/classement|classe|rang|poule/.test(norm(q)) ? CLASSEMENT : CALENDRIER), x: texteFfr(donneesFfr, equipesCitees(suite), now) }] : []),
 		];
@@ -124,7 +128,7 @@ export async function assistant(request, url, env, donneesFfr) {
 				{ role: 'user', content: `Nous sommes le ${DATE.format(now)}.\nQuestion du visiteur : ${q}` },
 			],
 			max_tokens: 500, temperature: 0.2, chat_template_kwargs: { enable_thinking: false },
-		}), 20000);
+		}), 15000);
 		const choix = r?.choices?.[0];
 		const rep = choix?.finish_reason === 'length' ? null : mettreEnForme(String(choix?.message?.content ?? r?.response ?? ''), donnees, retenus.map((p) => p.u && lien(p)));
 		return rep ? json(rep) : repli();
