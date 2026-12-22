@@ -1,5 +1,5 @@
 /**
- * Assistant IA du site et de l'appli.
+ * Assistant IA du site (pas dans l'appli).
  * Un modèle Workers AI lit les données du club, puis rédige la réponse (aucune clé, rien ne sort de
  * Cloudflare, rien n'est enregistré).
  *

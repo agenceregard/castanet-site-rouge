@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png"><link rel="manifest" href="manifest.webmanifest">
 <title>Appli Avenir Castanéen Rugby</title>
-<link rel="stylesheet" href="/assets/fonts/polices.css"><link rel="stylesheet" href="/assets/css/assistant.css"><link rel="stylesheet" href="appli.css">
+<link rel="stylesheet" href="/assets/fonts/polices.css"><link rel="stylesheet" href="appli.css">
 </head>
 <body>
 <div class="intro">
@@ -85,29 +85,8 @@
   <div class="sheet" id="navs"><div class="in"><h3 id="navT">Venir au stade</h3><p style="color:var(--mut);margin-top:4px" id="navA"></p>
     <div class="navl"><a id="nWaze" target="_blank" rel="noopener"><span style="background:#33CCFF">W</span>Ouvrir dans Waze</a><a id="nPlans" target="_blank" rel="noopener"><span style="background:#34C759">P</span>Ouvrir dans Plans (iPhone)</a><a id="nGmaps" target="_blank" rel="noopener"><span style="background:#4285F4">G</span>Ouvrir dans Google Maps</a></div>
     <button class="btn ghost" id="navX">Annuler</button></div></div>
-  <div class="acr-bot" data-acr-bot>
-    <button type="button" class="acr-bot-btn" aria-expanded="false" aria-controls="acr-bot-panel">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
-      <span class="acr-bot-label">Une question ?</span>
-    </button>
-    <section class="acr-bot-panel" id="acr-bot-panel" role="dialog" aria-modal="false" aria-labelledby="acr-bot-title" hidden>
-      <header>
-        <img src="img/acr-blanc.webp" alt="" width="36" height="36">
-        <div><h2 id="acr-bot-title">Assistant du club</h2><small>Réponses rédigées par une IA à partir du site et de la FFR. Vérifiez les infos importantes.</small></div>
-        <button type="button" class="acr-bot-close" aria-label="Fermer l'assistant">×</button>
-      </header>
-      <div class="acr-bot-log" aria-live="polite"></div>
-      <div class="acr-bot-chips"></div>
-      <form class="acr-bot-form">
-        <label for="acr-bot-q" class="acr-bot-cache">Votre question</label>
-        <input id="acr-bot-q" name="q" type="text" maxlength="300" autocomplete="off" placeholder="Posez votre question…" required>
-        <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
-      </form>
-    </section>
-  </div>
 </div></div>
 <script src="donnees.js"></script>
 <script src="appli.js"></script>
-<script src="/assets/js/assistant.js"></script>
 </body>
 </html>

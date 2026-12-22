@@ -209,6 +209,3 @@ var luA=0;
 function majFfr(){if(Date.now()-luA<5*60e3)return;luA=Date.now();
  fetch('/api/ffr').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lireFfr(d);rendreFfr()}).catch(function(){luA=0})}
 majFfr();document.addEventListener('visibilitychange',function(){if(!document.hidden)majFfr()});
-
-/* Assistant IA : même bulle que sur le site (assistant.js) */
-window.ACR_ASSISTANT={url:'/api/assistant',accueil:"Bonjour ! Je réponds aux questions sur le club : matchs, résultats, inscriptions, horaires, partenaires, contacts…",suggestions:['Prochain match ?','Dernier résultat','Classement','Inscrire mon enfant',"Horaires d'entraînement",'Contacter le club']};
