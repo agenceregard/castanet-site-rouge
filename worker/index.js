@@ -127,7 +127,16 @@ export default {
 		if (p === '/api/etat') return apiEtat(env);
 		if (p.startsWith('/api/logo/')) return apiLogo(p.slice(10), env);
 		if (p.startsWith('/api/')) return env.ASSETS.fetch(request);
-		return pageFfr(request, url, env, ctx);
+		try {
+			return await pageFfr(request, url, env, ctx);
+		} catch (e) {
+			// Données indisponibles : la page telle qu'exportée ; sinon l'animation de chargement, qui retente toute seule
+			console.error('page', p, e.message);
+			const page = await env.ASSETS.fetch(new Request(url, { headers: { accept: 'text/html' } })).catch(() => null);
+			if (page?.ok) return page;
+			const panne = await env.ASSETS.fetch(new URL('/panne/', url)).catch(() => null);
+			return new Response(panne?.ok ? panne.body : 'Site momentanément indisponible.', { status: 503, headers: { 'content-type': panne?.ok ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '10' } });
+		}
 	},
 
 	/** Toutes les 5 minutes : une étape de lecture FFR si un tour est en cours ou si les données ont une heure. */

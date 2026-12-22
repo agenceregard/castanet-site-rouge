@@ -87,6 +87,9 @@ if __name__ == '__main__':
     code, corps = lire('/page-introuvable-404/')
     assert code == 404
     ecrire('404.html', nettoyer(corps.decode()))
+    # Page de panne : la même animation, qui retente toute seule (servie par worker/index.js)
+    anim = re.search(r'<!-- acr-load -->.*?</div>\n(?=<script>)', tout['/'], re.S).group(0)
+    ecrire('panne.html', open(os.path.join(DEPOT, 'outils/panne.html')).read().replace('{{animation}}', anim))
     # Fichiers cités dans les pages, puis dans les feuilles de style
     for p, pub in list(fichiers.items()):
         code, corps = lire(p)

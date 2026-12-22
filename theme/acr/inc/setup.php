@@ -60,17 +60,12 @@ add_action( 'wp_body_open', function () {
 	include ACR_DIR . '/sprite.svg.php';
 } );
 
-/* Motion design d'ouverture : une seule lecture par session (voir parts/intro.php). */
+/* Animation de chargement (voir parts/chargement.php). */
 function acr_intro_enabled() {
 	return ! is_admin() && ! is_customize_preview() && apply_filters( 'acr_show_intro', true );
 }
-add_action( 'wp_head', function () {
-	if ( acr_intro_enabled() ) {
-		echo "<script>try{if(sessionStorage.getItem('acrIntro'))document.documentElement.classList.add('acr-intro-seen')}catch(e){}</script>\n";
-	}
-}, 1 );
 add_action( 'wp_body_open', function () {
 	if ( acr_intro_enabled() ) {
-		get_template_part( 'parts/intro' );
+		get_template_part( 'parts/chargement' );
 	}
 }, 1 );
