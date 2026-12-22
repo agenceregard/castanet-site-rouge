@@ -1,0 +1,11 @@
+{
+	"name": "Avenir Castanéen Rugby",
+	"short_name": "ACR",
+	"lang": "fr",
+	"start_url": "/appli/",
+	"scope": "/appli/",
+	"display": "standalone",
+	"background_color": "#DC2626",
+	"theme_color": "#DC2626",
+	"icons": [{ "src": "img/icone.png", "sizes": "512x512", "type": "image/png" }]
+}

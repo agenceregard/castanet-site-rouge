@@ -12,7 +12,7 @@ while ( have_posts() ) :
 	?>
 	<section class="content"><div class="wrap">
 		<?php if ( trim( get_the_content() ) ) { echo '<div class="prose">'; the_content(); echo '</div>'; } ?>
-		<?php acr_render_team_tabs( $key, get_permalink() ); ?>
+		<!--ffr:classement:<?php echo esc_attr( $key ); ?>--><?php acr_render_team_tabs( $key, get_permalink() ); ?>
 		<?php if ( $team ) : ?>
 			<h2 class="s-title"><?php echo esc_html( $team['label'] . ' · ' . $team['competition'] ); ?></h2>
 			<?php if ( ! empty( $team['classement_final'] ) ) : ?><p class="upd"><?php echo esc_html( 'Classement final de la ' . lcfirst( $team['classement_phase'] ?: 'phase de poule' ) . ( 'Phases finales' === ( $team['phase'] ?? '' ) ? '. L\'équipe dispute maintenant les phases finales : les matchs sont dans le calendrier.' : '.' ) ); ?></p><?php endif; ?>
@@ -21,7 +21,7 @@ while ( have_posts() ) :
 		<?php else : ?>
 			<p>Le classement sera bientôt disponible.</p>
 		<?php endif; ?>
-	</div></section>
+	<!--/ffr--></div></section>
 	<?php
 endwhile;
 get_footer();

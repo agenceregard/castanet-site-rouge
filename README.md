@@ -1,19 +1,36 @@
-# Site de l'Avenir Castanéen Rugby
+# Site et appli de l'Avenir Castanéen Rugby
 
-Thème WordPress sur mesure du nouveau site de l'ACR, à héberger chez Hostinger.
+Le site et l'appli sont hébergés sur Cloudflare Workers, avec déploiement automatique depuis ce dépôt :
+
+- `main` est la version en ligne ;
+- chaque autre branche a sa propre adresse d'aperçu.
 
 | Dossier | Contenu |
 | --- | --- |
-| `theme/acr/` | Le thème WordPress (à zipper puis installer dans Apparence › Thèmes). |
-| `apercu/site-acr-apercu.html` | Aperçu complet du site en un seul fichier, à ouvrir dans un navigateur. Données FFR figées à la date de génération. |
-| `outils/` | Scripts qui génèrent l'aperçu depuis un WordPress local. |
-| `notice-installation-hostinger.md` | Étapes d'installation chez Hostinger. |
-| `index.html` | Maquette d'origine (novembre 2026). |
+| `site/` | **Ce qui est en ligne** : toutes les pages en fichiers statiques, l'appli dans `site/appli/`. Généré, ne pas modifier à la main. |
+| `theme/acr/` | Le thème et les contenus (`data/*.json`) à partir desquels les pages sont générées. |
+| `appli/` | Sources de l'appli et bottin des partenaires (`bottin.json`). |
+| `worker/` | Programme Cloudflare : résultats FFR, formulaires « Nous écrire » et « Newsletter ». |
+| `donnees/` | Données FFR de départ et logos adverses, affichés tant que la première lecture n'est pas faite. |
+| `outils/` | Scripts de génération. `statique/` contient les fichiers ajoutés tels quels (polices, en-têtes, robots.txt). |
+| `wrangler.jsonc` | Réglages Cloudflare. |
+| `apercu/`, `index.html`, `notice-installation-hostinger.md` | Anciens aperçus, maquette et notice WordPress, gardés pour mémoire. |
+
+## Modifier le site
+
+1. Changer le thème, ses contenus ou l'appli.
+2. Régénérer `site/` :
+   ```
+   npm install
+   ./outils/preparer-wordpress.sh      # WordPress local jetable, à laisser tourner dans un autre terminal
+   python3 outils/exporter-site.py
+   npm test
+   npx wrangler dev                    # vérifier sur http://localhost:8787
+   ```
+3. Pousser une branche, vérifier son aperçu, puis fusionner dans `main`.
 
 ## Fonctionnement en ligne
 
-- Résultats, calendriers, classements et logos adverses de 6 équipes lus sur Mon Club House (FFR) toutes les heures, sans intervention.
-- Bandeau matchs de l'accueil : Fédérale 2, Fédérale 2B, Cadets nationaux, Cadets U16 Ligue.
-- Newsletter : récapitulatif des nouveaux inscrits envoyé chaque lundi au responsable.
-- Assistant pour les visiteurs : Réglages ACR › Assistant.
-- Une tâche cron Hostinger qui appelle `wp-cron.php` est recommandée pour des mises à jour à l'heure.
+- **FFR** : calendriers, résultats et classements de 6 équipes relus chaque heure sur Mon Club House, par petites étapes toutes les 5 minutes (limites de l'offre gratuite Cloudflare). Si la FFR ne répond pas, les dernières données restent affichées. État de la lecture : `/api/etat`. Données pour l'appli : `/api/ffr` (voir `docs/format-donnees-ffr.md`).
+- **Aperçus de branche** : base de données séparée et pas de tâche planifiée, ce sont les visites qui lancent la mise à jour.
+- **Formulaires** : enregistrés dans la base Cloudflare D1 `avenir-castaneen` (tables `messages` et `newsletter`). Aucun e-mail n'est envoyé pour l'instant : il faudra une adresse d'expédition sur le domaine du club.

@@ -35,7 +35,7 @@ $une = $une ? $une[0] : null;
 	</div>
 </section>
 
-<?php acr_render_next_card(); ?>
+<!--ffr:prochain--><?php acr_render_next_card(); ?><!--/ffr-->
 
 <section class="news-sec" id="actualites">
 	<div class="wrap news-layout news-solo">
@@ -66,7 +66,7 @@ $band      = array();
 foreach ( $band_keys as $k ) { $t = acr_ffr_team( $k ); if ( $t ) { $band[ $k ] = $t; } }
 $labels    = wp_list_pluck( acr_ffr_teams(), 'label' );
 ?>
-<section class="band bg-texture" id="matchs">
+<!--ffr:bandeau--><section class="band bg-texture" id="matchs">
 	<div class="wrap">
 		<?php if ( count( $band ) > 1 ) : ?>
 		<div class="tm-switch">
@@ -99,7 +99,7 @@ $labels    = wp_list_pluck( acr_ffr_teams(), 'label' );
 		</div>
 		<p class="upd-band"><?php echo esc_html( acr_ffr_updated_text() ); ?></p>
 	</div>
-</section>
+</section><!--/ffr-->
 
 <div class="shop-strip" id="boutique">
 	<div class="wrap">

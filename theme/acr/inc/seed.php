@@ -157,6 +157,9 @@ function acr_seed() {
 		}
 	}
 
+	// Joueurs et staff des équipes séniors (data/effectifs.json).
+	acr_effectifs_sync();
+
 	// Accueil et page des actualités.
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $ids['accueil'] );
@@ -330,7 +333,7 @@ function acr_inscriptions_content() {
  * ceux qui ne sont plus partenaires (récupérables dans Partenaires › Brouillons).
  * Ne tourne qu'une fois par version de la liste : les changements faits ensuite à la main sont gardés.
  */
-define( 'ACR_PARTNERS_VERSION', '2026-27g' );
+define( 'ACR_PARTNERS_VERSION', '2026-27h' );
 function acr_partners_sync() {
 	$list = json_decode( (string) file_get_contents( ACR_DIR . '/data/partners.json' ), true ) ?: array(); // phpcs:ignore
 	$find = function ( $title ) {
@@ -355,6 +358,14 @@ function acr_partners_sync() {
 		if ( ! empty( $p['url'] ) && '' === (string) get_post_meta( $id, 'acr_url', true ) ) { update_post_meta( $id, 'acr_url', $p['url'] ); }
 		foreach ( (array) ( $p['fiche'] ?? array() ) as $fk => $fv ) {
 			if ( '' === (string) get_post_meta( $id, 'acr_' . $fk, true ) ) { update_post_meta( $id, 'acr_' . $fk, $fv ); }
+		}
+		// Logo : posé s'il manque, ou remplacé quand le logo actuel vient du thème et que le fichier a changé
+		// (un logo choisi à la main dans l'administration n'est jamais remplacé).
+		$thumb = (int) get_post_thumbnail_id( $id );
+		$from  = $thumb ? (string) get_post_meta( $thumb, '_acr_seed_file', true ) : '';
+		if ( $thumb && $from && ! empty( $p['logo'] ) && $from !== $p['logo'] ) {
+			$logo = acr_seed_media( ACR_DIR . '/assets/partners/' . $p['logo'], $p['nom'] );
+			if ( $logo ) { set_post_thumbnail( $id, $logo ); }
 		}
 		if ( ! has_post_thumbnail( $id ) && ! empty( $p['logo'] ) ) {
 			$logo = acr_seed_media( ACR_DIR . '/assets/partners/' . $p['logo'], $p['nom'] );
@@ -393,3 +404,52 @@ function acr_masquer_offres_emploi() {
 add_action( 'init', function () {
 	if ( ! get_option( 'acr_emploi_masque' ) ) { acr_masquer_offres_emploi(); }
 }, 31 );
+
+/**
+ * Effectifs et staffs fournis par le club (data/effectifs.json, compositions du 21/12/2026).
+ * Pour chaque équipe listée : crée les fiches manquantes, met à jour poste/fonction et ordre,
+ * et met en brouillon les fiches de cette équipe qui ne sont plus dans la liste, seulement si
+ * personne ne les a complétées (ni photo, ni texte, ni champ rempli) : rien n'est supprimé.
+ * Ne tourne qu'une fois par version du fichier : les changements faits ensuite à la main sont gardés.
+ */
+function acr_effectifs_sync() {
+	$data = json_decode( (string) file_get_contents( ACR_DIR . '/data/effectifs.json' ), true ); // phpcs:ignore
+	if ( empty( $data['equipes'] ) ) { return 0; }
+	$new = 0;
+	foreach ( $data['equipes'] as $team => $list ) {
+		if ( ! term_exists( $team, 'acr_equipe' ) ) { continue; }
+		$keep = array();
+		foreach ( $list as $k => $m ) {
+			$type = 'staff' === $m['type'] ? 'staff' : 'joueur';
+			$have = get_posts( array( 'post_type' => 'acr_membre', 'title' => $m['nom'], 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => 'acr_equipe', 'field' => 'slug', 'terms' => $team ) ) ) );
+			if ( $have ) {
+				$id = (int) $have[0];
+				wp_update_post( array( 'ID' => $id, 'menu_order' => $k, 'post_status' => 'publish' ) );
+			} else {
+				$id = wp_insert_post( array( 'post_type' => 'acr_membre', 'post_status' => 'publish', 'post_title' => $m['nom'], 'menu_order' => $k ) );
+				if ( ! $id || is_wp_error( $id ) ) { continue; }
+				wp_set_object_terms( $id, $team, 'acr_equipe' );
+				$new++;
+			}
+			update_post_meta( $id, 'acr_type', $type );
+			// Une fonction déjà précisée à la main n'est pas écrasée par « Encadrement ».
+			if ( 'Encadrement' !== $m['role'] || '' === (string) get_post_meta( $id, 'acr_role', true ) ) { update_post_meta( $id, 'acr_role', $m['role'] ); }
+			$keep[] = $id;
+		}
+		$old = get_posts( array( 'post_type' => 'acr_membre', 'numberposts' => -1, 'post_status' => 'publish', 'fields' => 'ids', 'post__not_in' => $keep ?: array( 0 ), 'tax_query' => array( array( 'taxonomy' => 'acr_equipe', 'field' => 'slug', 'terms' => $team ) ) ) );
+		foreach ( $old as $oid ) {
+			$filled = has_post_thumbnail( $oid ) || '' !== trim( (string) get_post_field( 'post_content', $oid ) );
+			foreach ( array_keys( acr_membre_fields() ) as $f ) { $filled = $filled || '' !== (string) get_post_meta( $oid, $f, true ); }
+			if ( ! $filled ) { wp_update_post( array( 'ID' => $oid, 'post_status' => 'draft' ) ); }
+		}
+	}
+	update_option( 'acr_effectifs_version', $data['version'] ?? '' );
+	return $new;
+}
+add_action( 'init', function () {
+	if ( ! function_exists( 'acr_membre_fields' ) ) { return; }
+	$v = (string) ( json_decode( (string) file_get_contents( ACR_DIR . '/data/effectifs.json' ), true )['version'] ?? '' ); // phpcs:ignore
+	if ( $v && get_option( 'acr_effectifs_version' ) !== $v && get_posts( array( 'post_type' => 'acr_membre', 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids' ) ) ) {
+		acr_effectifs_sync();
+	}
+}, 32 );

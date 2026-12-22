@@ -52,7 +52,8 @@ function acr_crest( $t, $cls = 'away', $dark = false ) {
 	return '<span class="crest ' . esc_attr( $cls ) . ' has-logo"><img src="' . acr_logo_src( $t['logo'] ) . '" alt="' . esc_attr( $t['nom'] ) . '" loading="lazy"></span>';
 }
 
-function acr_ts( $m ) { return strtotime( $m['date'] ); }
+/** Heure du match : la FFR donne l'heure de Paris, avec un « Z » trompeur en fin de date. */
+function acr_ts( $m ) { return strtotime( substr( $m['date'], 0, 19 ) . ' Europe/Paris' ); }
 
 /** Matchs à venir / joués d'une équipe. */
 function acr_ffr_upcoming( $team ) {

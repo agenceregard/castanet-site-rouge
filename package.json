@@ -1,0 +1,13 @@
+{
+	"name": "avenir-castaneen",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"test": "node --test worker/tests/ffr.test.js",
+		"deploy": "wrangler deploy"
+	},
+	"devDependencies": {
+		"wrangler": "^4.176.2"
+	}
+}

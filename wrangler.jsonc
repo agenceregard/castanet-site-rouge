@@ -1,0 +1,40 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "avenir-castaneen",
+	"main": "worker/index.js",
+	"compatibility_date": "2026-12-17",
+	"workers_dev": true,
+	"preview_urls": true,
+
+	// Pages du site et de l'appli, générées par outils/exporter-site.py
+	"assets": {
+		"directory": "./site",
+		"binding": "ASSETS",
+		"html_handling": "force-trailing-slash",
+		"not_found_handling": "404-page",
+		// Seules ces adresses passent par le Worker (données FFR et formulaires)
+		"run_worker_first": [
+			"/",
+			"/nos-equipes/calendrier-resultats/",
+			"/nos-equipes/classement/",
+			"/academie/calendrier/",
+			"/academie/classement/",
+			"/api/*"
+		]
+	},
+
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "avenir-castaneen", "database_id": "d40e236e-8692-45b3-9274-8929f2bb76d2", "migrations_dir": "worker/migrations" }
+	],
+	"triggers": { "crons": ["*/5 * * * *"] },
+	"observability": { "enabled": true },
+
+	// Aperçus de branche : base séparée, pour que les essais ne touchent pas aux vraies données
+	"previews": {
+		"vars": { "APERCU": "1" },
+		"d1_databases": [
+			{ "binding": "DB", "database_name": "avenir-castaneen-apercu", "database_id": "2636898f-5a2d-4500-ba46-417ea98082c0" }
+		],
+		"observability": { "enabled": true }
+	}
+}

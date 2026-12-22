@@ -55,7 +55,7 @@ function acr_render_team_page( $type ) {
 		unset( $groups[ $poste ] );
 	}
 	if ( $groups ) {
-		echo '<h2 class="s-title">Autres</h2><div class="pgrid">';
+		echo '<h2 class="s-title">Autres joueurs</h2><div class="pgrid">';
 		foreach ( $groups as $list ) { foreach ( $list as $p ) { acr_member_card( $p ); } }
 		echo '</div>';
 	}
