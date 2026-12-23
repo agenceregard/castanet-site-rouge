@@ -476,3 +476,5 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .mois{font-family:var(--fh);font-weight:400;font-size:19px;letter-spacing:.8px;color:var(--ink);margin:14px 2px 2px;text-align:left}
 .mois:first-child{margin-top:0}
 .nacts{grid-template-columns:repeat(2,1fr)}
+/* Le cadre de la page lui-même doit aussi prendre toute la hauteur, sinon il coupe l'appli (vide de la hauteur de la barre d'état) */
+@media (max-width:520px){html,body{top:0;bottom:auto;height:var(--app-h,100%)!important;min-height:var(--app-h,100%)}}
