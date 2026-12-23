@@ -1,3 +1,9 @@
+/* Hauteur réelle de l'écran : en mode appli sur iPhone, 100 % s'arrête avant le bas de l'écran */
+(function(){var seul=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ function h(){var v=Math.max(window.innerHeight,document.documentElement.clientHeight);
+  if(seul&&/iPhone|iPod/.test(navigator.userAgent))v=Math.max(v,window.matchMedia('(orientation: portrait)').matches?screen.height:screen.width);
+  document.documentElement.style.setProperty('--app-h',v+'px')}
+ h();window.addEventListener('resize',h);window.addEventListener('orientationchange',function(){setTimeout(h,300)})})();
 /* DATA vient de donnees.js (généré par outils/appli.py) : articles et bottin. */
 var ACR='img/acr.webp';
 /* Données FFR (format de docs/format-donnees-ffr.md) -> format court de l'appli */
