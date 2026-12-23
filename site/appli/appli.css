@@ -500,3 +500,11 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .pshim img:not([src]){visibility:hidden}
 .pshb{display:grid;gap:10px}.pshb .btn{width:100%}.pshb .btn:disabled{opacity:.5}
 #pshare .lien{border:0;background:none;color:var(--mut);font:600 15px var(--fb);margin-top:12px;padding:6px 16px;cursor:pointer}
+/* Barre d'onglets façon appli native : compacte, icônes au ras de la barre d'accueil, pas de pastille */
+@media (max-width:520px){
+ nav.tabs{padding:5px 2px max(4px,calc(env(safe-area-inset-bottom) - 16px));box-shadow:0 -0.5px 0 rgba(0,0,0,.12)}
+ nav.tabs button{padding:3px 0;gap:2px;border-radius:0;background:none!important}
+ nav.tabs button.on{background:none!important}
+ nav.tabs button svg{width:25px;height:25px}
+ main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}

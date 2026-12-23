@@ -72,6 +72,13 @@ export async function routePush(chemin, request, env, ctx) {
 	if (chemin === '/api/push/cle') return json({ cle: c.publique });
 	if (request.method !== 'POST') return json({ erreur: 'méthode' }, 405);
 	const corps = await request.json().catch(() => null);
+	if (chemin === '/api/push/diag') {
+		/* Mesures d'affichage de l'appli installée (aperçu seulement, pour régler la bande du bas sur iPhone) */
+		const v = JSON.stringify(corps || {}).slice(0, 3000);
+		await env.DB.prepare('INSERT INTO cache (cle, valeur, maj) VALUES (?1, ?2, ?3) ON CONFLICT(cle) DO UPDATE SET valeur = ?2, maj = ?3')
+			.bind('diag:' + Date.now(), v, Date.now()).run();
+		return json({ ok: true });
+	}
 	if (chemin === '/api/push/abonner') {
 		const abo = corps?.abonnement;
 		if (!abo?.endpoint?.startsWith('https://') || !abo.keys?.p256dh || !abo.keys?.auth || JSON.stringify(abo).length > 2000) return json({ erreur: 'abonnement invalide' }, 400);

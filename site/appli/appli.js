@@ -305,3 +305,12 @@ majFfr();document.addEventListener('visibilitychange',function(){if(!document.hi
 /* Comportement d'appli : pas de zoom au pincement ni de menu au doigt long sur les images */
 document.addEventListener('gesturestart',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){if(e.target.tagName=='IMG')e.preventDefault()});
+
+/* Mesures d'affichage (aperçu de démo) : envoyées une fois au lancement de l'appli installée */
+(function(){if(!/workers\.dev$/.test(location.hostname))return;var out=[],t0=Date.now(),pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;width:1px;visibility:hidden;pointer-events:none;height:100vh;top:0';document.body.appendChild(pr);
+ var sa=document.createElement('div');sa.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(sa);
+ function m(){var n=document.getElementById('tabs').getBoundingClientRect(),ph=document.querySelector('.phone').getBoundingClientRect(),cs=getComputedStyle(sa);
+  out.push({t:Date.now()-t0,ih:innerHeight,vv:window.visualViewport?Math.round(visualViewport.height):0,ch:document.documentElement.clientHeight,sh:screen.height,vh:pr.offsetHeight,
+   sat:cs.paddingTop,sab:cs.paddingBottom,nav:[Math.round(n.top),Math.round(n.bottom)],phone:[Math.round(ph.top),Math.round(ph.bottom)],bh:document.body.offsetHeight})}
+ [50,600,1500,3500].forEach(function(d){setTimeout(m,d)});
+ setTimeout(function(){fetch('/api/push/diag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ua:navigator.userAgent,sa:!!navigator.standalone,dm:matchMedia('(display-mode: standalone)').matches?'standalone':matchMedia('(display-mode: fullscreen)').matches?'fullscreen':'browser',m:out})}).catch(function(){})},3800)})();
