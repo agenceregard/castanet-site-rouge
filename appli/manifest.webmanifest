@@ -6,7 +6,7 @@
 	"start_url": "/appli/",
 	"scope": "/appli/",
 	"display": "standalone",
-	"orientation": "portrait",
+	"orientation": "any",
 	"background_color": "#FFFFFF",
 	"theme_color": "#DC2626",
 	"icons": [

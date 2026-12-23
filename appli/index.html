@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#DC2626">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
@@ -48,9 +48,9 @@
       <div id="classement"></div>
     </section>
     <section class="view" id="v-partenaires">
-      <div class="pt-hero"><h2>Les partenaires</h2><b class="y" style="margin-top:0">Saison 2027</b></div>
+      <div class="sec"><h2 class="st">Partenaires</h2></div><p class="psub" id="psub"></p>
       <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="pq" type="search" placeholder="Plombier, banque, resto…" autocomplete="off"></div>
-      <div class="chips" id="pcats"></div>
+      <div class="chips" id="pcats" hidden></div>
       <div id="pmaj"></div>
       <p class="pcount" id="pcount"></p>
       <div id="plist"></div>
@@ -67,6 +67,8 @@
         <a href="mailto:contact@avenir-castaneen.fr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><b>Écrire au club</b><small>contact@<wbr>avenir-castaneen.fr</small></a>
       </div>
       <button class="stade" id="menuStade"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>Venir au stade</b><small>Complexe sportif du Lautard</small></span><i>›</i></button>
+      <h3 class="sub">Notifications</h3>
+      <div class="notif" id="notif"><p id="notifTxt">Recevez les nouvelles actus et les scores du club dès qu'ils tombent.</p><button class="btn" id="notifBtn">Activer les notifications</button></div>
       <h3 class="sub">Suivez le club</h3>
       <div class="socials">
         <a href="https://www.instagram.com/avenir_castaneen_rugby/" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg><span>Instagram</span></a>
@@ -83,6 +85,8 @@
     <button data-v="partenaires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>Partenaires</button>
     <button data-v="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
   </nav>
+  <div class="sheet" id="pshare"><div class="in"><h3>Partager la fiche</h3><p class="pshp">Par SMS, e-mail, WhatsApp, Instagram…</p><div class="pshim"><img id="pshImg" alt="Fiche du partenaire"></div>
+    <div class="pshb"><button class="btn" id="pshI">Envoyer la fiche</button><button class="btn ghost" id="pshT">Envoyer en texte</button></div><button class="lien" id="pshX">Annuler</button></div></div>
   <div class="sheet" id="navs"><div class="in"><h3 id="navT">Venir au stade</h3><p style="color:var(--mut);margin-top:4px" id="navA"></p>
     <div class="navl"><a id="nWaze" target="_blank" rel="noopener"><span style="background:#33CCFF">W</span>Ouvrir dans Waze</a><a id="nPlans" target="_blank" rel="noopener"><span style="background:#34C759">P</span>Ouvrir dans Plans (iPhone)</a><a id="nGmaps" target="_blank" rel="noopener"><span style="background:#4285F4">G</span>Ouvrir dans Google Maps</a></div>
     <button class="btn ghost" id="navX">Annuler</button></div></div>
