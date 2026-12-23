@@ -10,6 +10,7 @@ import { ASSETS_FFR, LIBELLES, etape } from './ffr-lecture.js';
 import { injecter, urlLogo } from './ffr-affichage.js';
 import { assistant } from './assistant.js';
 import { contact, newsletter, purger } from './formulaires.js';
+import { routePush } from './push.js';
 
 const HEURE = 3600e3;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -116,6 +117,7 @@ export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
 		const p = url.pathname;
+		if (p.startsWith('/api/push/')) return routePush(p, request, env, ctx);
 		if (request.method === 'POST') {
 			if (p === '/api/contact') return contact(request, url, env);
 			if (p === '/api/newsletter') return newsletter(request, url, env);

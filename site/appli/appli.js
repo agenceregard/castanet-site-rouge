@@ -209,3 +209,18 @@ var luA=0;
 function majFfr(){if(Date.now()-luA<5*60e3)return;luA=Date.now();
  fetch('/api/ffr').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lireFfr(d);rendreFfr()}).catch(function(){luA=0})}
 majFfr();document.addEventListener('visibilitychange',function(){if(!document.hidden)majFfr()});
+/* Notifications (démo) : service worker + abonnement Web Push */
+(function(){var box=$('#notif'),txt=$('#notifTxt'),btn=$('#notifBtn');
+ var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),seul=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ function etat(t,ok){txt.textContent=t;box.classList.toggle('ok',!!ok)}
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)){etat(ios&&!seul?'Pour recevoir les notifications, ajoutez d\'abord l\'appli à l\'écran d\'accueil : Partager › Sur l\'écran d\'accueil, puis ouvrez-la depuis son icône.':'Ce navigateur ne reçoit pas les notifications.');btn.style.display='none';return}
+ var reg=navigator.serviceWorker.register('/appli/sw.js',{scope:'/appli/'});
+ function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+ reg.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s&&Notification.permission=='granted')etat('Notifications activées sur ce téléphone.',1)}).catch(function(){});
+ btn.onclick=function(){btn.disabled=true;
+  Notification.requestPermission().then(function(p){if(p!='granted')throw new Error('refus');return Promise.all([reg,fetch('/api/push/cle').then(function(r){return r.json()})])})
+  .then(function(x){return x[0].pushManager.getSubscription().then(function(s){return s||x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(x[1].cle)})})})
+  .then(function(s){return fetch('/api/push/abonner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({abonnement:s.toJSON()})})})
+  .then(function(r){if(!r.ok)throw new Error('serveur');etat('Notifications activées sur ce téléphone.',1)})
+  .catch(function(e){btn.disabled=false;etat(e.message=='refus'?'Notifications refusées. Autorisez-les dans les Réglages du téléphone, rubrique Notifications.':'Activation impossible pour le moment, réessayez.')})};
+})();

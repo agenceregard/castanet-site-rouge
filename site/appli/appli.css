@@ -376,3 +376,4 @@ nav.tabs button:active svg{transform:scale(.88)}
 
 /* Appli ajoutée à l'écran d'accueil : le bandeau rouge passe sous la barre d'état */
 @media (max-width:520px){.top{padding-top:calc(10px + env(safe-area-inset-top))}.push{top:calc(10px + env(safe-area-inset-top))}#splash{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+.notif{margin:0 16px;background:#fff;border-radius:var(--r-ct,18px);box-shadow:var(--sh-low);padding:18px 16px;text-align:center}.notif p{color:var(--mut);font-size:14px;margin-bottom:12px}.notif.ok .btn{display:none}.notif.ok p{color:#15803D;font-weight:700;margin:0}
