@@ -478,3 +478,5 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .nacts{grid-template-columns:repeat(2,1fr)}
 /* Le cadre de la page lui-même doit aussi prendre toute la hauteur, sinon il coupe l'appli (vide de la hauteur de la barre d'état) */
 @media (max-width:520px){html,body{top:0;bottom:auto;height:var(--app-h,100%)!important;min-height:var(--app-h,100%)}}
+/* iPhone, appli installée : la racine en 100vh force iOS à donner tout l'écran (sinon il manque la hauteur de la barre d'état en bas). */
+@media (display-mode: standalone),(display-mode: fullscreen){html,body{height:100vh!important;min-height:100vh}.phone{height:100%!important}}
