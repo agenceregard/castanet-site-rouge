@@ -480,3 +480,12 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 @media (max-width:520px){html,body{top:0;bottom:auto;height:var(--app-h,100%)!important;min-height:var(--app-h,100%)}}
 /* iPhone, appli installée : la racine en 100vh force iOS à donner tout l'écran (sinon il manque la hauteur de la barre d'état en bas). */
 @media (display-mode: standalone),(display-mode: fullscreen){html,body{height:100vh!important;min-height:100vh}.phone{height:100%!important}}
+/* Barre d'onglets collée en bas, pleine largeur, comme une appli iPhone : le fond de la page (blanc, rouge pendant le lancement)
+   prolonge la barre dans la zone de la barre d'accueil, où iOS ne dessine pas toujours la page. */
+@media (max-width:520px){
+ html,body{background:#fff}
+ html.spl,html.spl body{background:#7F1D1D}
+ nav.tabs{position:absolute;left:0;right:0;bottom:0;border-radius:0;margin:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 -1px 0 var(--line),0 -6px 20px rgba(60,12,12,.05);padding:6px 4px max(8px,env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}

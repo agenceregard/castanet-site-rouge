@@ -227,8 +227,9 @@ $('#tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.datase
 /* Message bref en haut de l'écran */
 var pt;function toast(t,b,cb){$('#pushT').textContent=t;$('#pushB').textContent=b;var p=$('#push');p.classList.add('on');p.onclick=function(){p.classList.remove('on');cb&&cb()};clearTimeout(pt);pt=setTimeout(function(){p.classList.remove('on')},4500)}
 function clock(){var d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}clock();setInterval(clock,30000);
-$('#splash').onclick=function(){this.classList.add('out')};
-window.addEventListener('load',function(){setTimeout(function(){$('#splash').classList.add('out')},2600)});
+document.documentElement.classList.add('spl');function finSplash(){$('#splash').classList.add('out');document.documentElement.classList.remove('spl')}
+$('#splash').onclick=finSplash;
+window.addEventListener('load',function(){setTimeout(finSplash,2600)});
 function rendreFfr(){renderNext();renderMatchs();renderClass()}
 rendreFfr();renderCats();renderFeed();renderP();
 /* Données FFR du moment : à l'ouverture, puis au retour dans l'appli */
