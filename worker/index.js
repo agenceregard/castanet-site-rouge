@@ -11,6 +11,7 @@ import { injecter, urlLogo } from './ffr-affichage.js';
 import { assistant } from './assistant.js';
 import { contact, newsletter, purger } from './formulaires.js';
 import { routePush } from './push.js';
+import { agenda } from './agenda.js';
 
 const HEURE = 3600e3;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -127,6 +128,7 @@ export default {
 		if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Méthode non autorisée', { status: 405 });
 		if (p === '/api/ffr') return apiFfr(env, ctx);
 		if (p === '/api/etat') return apiEtat(env);
+		if (p === '/api/agenda') return agenda(url);
 		if (p.startsWith('/api/logo/')) return apiLogo(p.slice(10), env);
 		if (p.startsWith('/api/')) return env.ASSETS.fetch(request);
 		try {

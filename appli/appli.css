@@ -415,3 +415,46 @@ button,a{touch-action:manipulation}
 nav.tabs{-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);background:rgba(255,255,255,.88)}
 .cls{margin-top:12px}#teamsM+*,#teamsC+*{margin-top:4px}
 @media (max-width:360px){.cls .hd,.cls .rw{grid-template-columns:22px minmax(0,1fr) 20px 36px 32px;padding:0 10px 0 8px}.cls .hd span:nth-child(n+4):nth-child(-n+6),.cls .rw span:nth-child(n+4):nth-child(-n+6){display:none}}
+/* ===== Barre d'onglets flottante (plus de bloc blanc en bas) ===== */
+html,body{background:var(--paper)}
+@media (min-width:521px){body{background:#18181b radial-gradient(circle at 50% 0,#3b0d0d 0,#18181b 60%)}}
+nav.tabs{position:absolute;z-index:20;left:12px;right:12px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));border-radius:30px;padding:6px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 0 0 1px rgba(20,10,10,.06),0 8px 28px rgba(40,10,10,.16)}
+nav.tabs button{border-radius:24px;padding:7px 0 6px;gap:2px;font-size:10.5px}
+nav.tabs button:before{display:none}
+nav.tabs button.on{background:rgba(220,38,38,.10)}
+nav.tabs button svg{width:23px;height:23px}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.push{z-index:30}
+/* ===== Partenaires ===== */
+.psub{text-align:center;color:#8A7F82;font-size:14px;margin:-6px 16px 0}
+#v-partenaires .search{position:sticky;top:0;z-index:6;margin:0;padding:12px 16px 10px;background:linear-gradient(var(--paper) 80%,rgba(244,241,238,0))}
+#v-partenaires .search svg{left:32px}
+.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.ptile{border:0;background:#fff;border-radius:var(--r-ct,18px);box-shadow:var(--sh-low);padding:14px 12px 12px;text-align:left;font-family:var(--fb);cursor:pointer;display:flex;flex-direction:column;min-height:104px;transition:transform 90ms}
+.ptile:active{transform:scale(.97)}
+.ptile .lgs{display:flex;height:34px;margin-bottom:auto}
+.ptile .lgs i{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.14);display:grid;place-items:center;overflow:hidden;margin-right:-8px}
+.ptile .lgs img{width:26px;height:26px;object-fit:contain}
+.ptile b{font-size:15px;color:var(--ink);line-height:1.2;margin-top:10px}
+.ptile small{font-size:12.5px;color:#8A7F82;margin-top:2px}
+.pall{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:14px 16px 0;border:0;background:var(--ink);color:#fff;font:700 15px var(--fb);padding:15px;border-radius:16px;cursor:pointer}
+.pall span{font-size:20px;line-height:1}
+.pall:active{transform:scale(.98)}
+.phead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:6px 16px 10px}
+.phead .pback{justify-self:start;border:0;background:none;color:var(--red);font:700 15px var(--fb);padding:6px 0;cursor:pointer}
+.phead b{font-family:var(--fh);font-weight:400;font-size:24px;letter-spacing:.5px;color:var(--ink)}
+.phead small{justify-self:end;background:#E9E3DE;color:#5B5254;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.plist{display:flex;flex-direction:column;gap:8px;margin:0 16px}
+.pcard{text-align:left;padding:10px 34px 10px 10px;position:relative}
+.pcard:after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);font-size:24px;color:#C9C1BE}
+.pcard b{font-size:15.5px}
+#pcount{margin:4px 16px 10px}
+/* Prochain match : actions */
+.nacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;width:100%}
+.nacts button{border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:700 12px var(--fb);display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nacts button svg{width:22px;height:22px}
+.nacts button:active{transform:scale(.95);background:rgba(255,255,255,.26)}
+#pcats{display:none!important}
+.ptile .lgs{height:30px;gap:4px}
+.ptile .lgs i{width:46px;height:30px;border-radius:8px;margin-right:0;box-shadow:0 0 0 1px rgba(20,10,10,.08);padding:3px}
+.ptile .lgs img{width:100%;height:100%}

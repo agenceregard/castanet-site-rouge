@@ -41,8 +41,13 @@ function renderNext(){var m=nextOf('federale-2'),el=$('#nextHome');
  if(!m){var last=allM('federale-2').filter(function(x){return x[7]!=null}).sort(function(a,b){return a[1]<b[1]?-1:1}).pop();if(!last){el.style.display='none';return}
   el.innerHTML='<div class="k">Dernier match · Fédérale 2 · '+esc(rlabel(last))+'</div><div class="vs"><div class="t"><i>'+logo(last[3])+'</i>'+esc(nice(last[3]))+'</div><div class="c">'+last[7]+'–'+last[8]+'</div><div class="t"><i>'+logo(last[5])+'</i>'+esc(nice(last[5]))+'</div></div><div class="w">Fin de saison · Merci pour votre soutien et rendez-vous la saison prochaine !</div>';el.onclick=function(){go('matchs')};return}
  el.classList.toggle('pf',isFinal(m));
- el.innerHTML=(isFinal(m)?'<span class="pfb">Phase finale · '+esc(rlabel(m))+'</span><div class="k">Prochain match · Fédérale 2</div>':'<div class="k">Prochain match · Fédérale 2 · '+esc(rlabel(m))+'</div>')+'<div class="vs"><div class="t"><i>'+logo(m[3])+'</i>'+esc(nice(m[3]))+'</div><div class="c">VS</div><div class="t"><i>'+logo(m[5])+'</i>'+esc(nice(m[5]))+'</div></div><div class="cd" id="cd"></div><div class="w">'+fdate(m[1])+(isUs(m[3])?' · Stade du Lautard':' · À l\'extérieur')+'</div>'+(isUs(m[3])?'<button class="btn" id="goStade" style="margin-top:12px;background:#fff;color:var(--red)">Venir au stade</button>':'');
- el.onclick=function(e){if(e.target.id=='goStade')return navTo('Stade du Lautard','Complexe sportif du Lautard, 31320 Castanet-Tolosan');go('matchs')};
+ el.innerHTML=(isFinal(m)?'<span class="pfb">Phase finale · '+esc(rlabel(m))+'</span><div class="k">Prochain match · Fédérale 2</div>':'<div class="k">Prochain match · Fédérale 2 · '+esc(rlabel(m))+'</div>')+'<div class="vs"><div class="t"><i>'+logo(m[3])+'</i>'+esc(nice(m[3]))+'</div><div class="c">VS</div><div class="t"><i>'+logo(m[5])+'</i>'+esc(nice(m[5]))+'</div></div><div class="cd" id="cd"></div><div class="w">'+fdate(m[1])+(isUs(m[3])?' · Stade du Lautard':' · À l\'extérieur')+'</div>'+'<div class="nacts"><button data-na="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Calendrier</button><button data-na="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Itinéraire</button><button data-na="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>Partager</button></div>';
+ var dom=isUs(m[3]),adv=nice(dom?m[5]:m[3]),titre=nice(m[3])+' – '+nice(m[5])+' (Fédérale 2)',lieu=dom?'Complexe sportif du Lautard, 31320 Castanet-Tolosan':'';
+ el.onclick=function(e){var b=e.target.closest('[data-na]');if(!b)return go('matchs');var a=b.dataset.na;
+  if(a=='go')return dom?navTo('Stade du Lautard',lieu):navTo(adv,adv);
+  if(a=='share'){var txt='Match '+titre+', '+fdate(m[1]).replace(' · ',' à ')+(dom?' au Stade du Lautard':'')+'. Allez Castanet !';if(navigator.share)navigator.share({title:titre,text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Copié','Collez-le dans votre message.')});return}
+  var d=new Date(m[1]),z=function(n){return String(n).padStart(2,'0')};
+  location.href='/api/agenda?d='+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00&t='+encodeURIComponent(titre)+'&l='+encodeURIComponent(lieu||'À l\'extérieur')};
  var t=new Date(m[1]).getTime();clearInterval(cdTimer);
  function tick(){var s=Math.max(0,(t-Date.now())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mn=Math.floor(s%3600/60),sc=Math.floor(s%60);
   $('#cd').innerHTML=s<=0?'<div style="padding:8px 16px"><b>En cours</b><small>Coup d\'envoi donné</small></div>':[[d,'jours'],[h,'heures'],[mn,'min'],[sc,'sec']].map(function(x){return'<div><b>'+String(x[0]).padStart(2,'0')+'</b><small>'+x[1]+'</small></div>'}).join('')}
@@ -165,19 +170,26 @@ function smart(q){var toks=norm(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filte
  return{list:res.map(function(r){return r.p}),themes:themes,town:twn}}
 var SUG=["Une fuite d'eau","Refaire ma toiture","Un resto à Castanet","Assurer ma voiture","Trouver un job","Des lunettes"];
 function renderP(){
- $('#pcats').innerHTML=PC.map(function(c){return'<button class="chip'+(c==pcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
- var q=pq.trim(),r=q?smart(q):null,ls=r?r.list:PS.slice();
- ls=ls.filter(function(p){return pcat=='Tous'||p.cat==pcat});
- $('#pmaj').innerHTML=(pcat=='Tous'&&!q)?'<h3 class="sub">Partenaires majeurs</h3><div class="majors">'+PS.filter(function(p){return p.maj&&p.logo}).map(function(p){return'<div data-p="'+p.i+'"><img src="'+p.logo+'" alt="'+esc(p.n)+'"></div>'}).join('')+'</div>':'';
+ var q=pq.trim(),r=q?smart(q):null,ls=r?r.list:PS.slice(),h='';
+ $('#psub').textContent='Saison 2027 · '+PS.length+' entreprises partenaires';
+ $('#pmaj').innerHTML='';
+ if(!q&&pcat=='Tous'){
+  /* Accueil : à la une + activités */
+  h+='<h3 class="sub">À la une</h3><div class="majors">'+PS.filter(function(p){return p.maj&&p.logo}).map(function(p){return'<div data-p="'+p.i+'"><img src="'+p.logo+'" alt="'+esc(p.n)+'"></div>'}).join('')+'</div>';
+  var cats=PC.slice(1).map(function(c){return[c,PS.filter(function(p){return p.cat==c})]}).sort(function(x,y){return y[1].length-x[1].length||x[0].localeCompare(y[0])});
+  h+='<h3 class="sub">Par activité</h3><div class="ptiles">'+cats.map(function(x){var lg=x[1].filter(function(p){return p.logo}).slice(0,3);
+   return'<button class="ptile" data-c="'+esc(x[0])+'"><span class="lgs">'+lg.map(function(p){return'<i><img src="'+p.logo+'" alt=""></i>'}).join('')+'</span><b>'+esc(x[0])+'</b><small>'+x[1].length+' partenaire'+(x[1].length>1?'s':'')+'</small></button>'}).join('')+'</div>';
+  h+='<button class="pall" data-c="A–Z">Voir les '+PS.length+' partenaires de A à Z<span>›</span></button>';
+  $('#pcount').innerHTML='';$('#plist').innerHTML=h;return}
+ if(!q){ls=pcat=='A–Z'?ls.sort(function(x,y){return x.n.localeCompare(y.n,'fr')}):ls.filter(function(p){return p.cat==pcat});
+  h='<div class="phead"><button class="pback" id="pback2">‹ Activités</button><b>'+esc(pcat=='A–Z'?'Tous les partenaires':pcat)+'</b><small>'+ls.length+'</small></div><div class="plist">'+ls.map(pcard).join('')+'</div>';
+  $('#pcount').innerHTML='';$('#plist').innerHTML=h;$('#pback2').onclick=function(){pcat='Tous';renderP();$('#main').scrollTop=0};return}
  var hint='';if(r&&(r.themes.length||r.town))hint='<span class="hint">On cherche : '+esc(r.themes.join(', ')+(r.town?(r.themes.length?' · ':'')+'autour de '+town({city:PS.find(function(p){return norm(town(p)).indexOf(r.town.slice(0,4))>=0})?.city||r.town}):''))+'</span>';
- $('#pcount').innerHTML=hint+ls.length+' partenaire'+(ls.length>1?'s':'')+(q||pcat!='Tous'?' trouvé'+(ls.length>1?'s':''):'');
- var h='',last='';
- if(q){h='<div class="plist" style="margin-top:12px">';ls.forEach(function(p){h+=pcard(p)});h+='</div>'}
- else{ls.forEach(function(p){if(p.cat!=last){if(last)h+='</div>';h+='<h4 class="pcat">'+esc(p.cat)+'</h4><div class="plist">';last=p.cat}h+=pcard(p)});if(last)h+='</div>'}
- $('#plist').innerHTML=ls.length?h:'<p class="empty">Aucun partenaire ne correspond. Essayez avec d\'autres mots, par exemple « garage » ou « banque ».</p>'}
+ $('#pcount').innerHTML=hint+ls.length+' résultat'+(ls.length>1?'s':'');
+ $('#plist').innerHTML=ls.length?'<div class="plist">'+ls.map(pcard).join('')+'</div>':'<p class="empty">Aucun partenaire ne correspond. Essayez avec d\'autres mots, par exemple « garage » ou « banque ».</p>'}
 function pcard(p){return'<div class="pcard" data-p="'+p.i+'">'+plogo(p)+'<div><b>'+esc(p.n)+'</b><small>'+esc(p.act||p.cat)+(town(p)?' · '+esc(town(p)):'')+'</small>'+(p.maj?'<span class="mj">Partenaire majeur</span>':'')+'</div></div>'}
 $('#pmaj').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b){e.stopPropagation();pq=b.dataset.s;$('#pq').value=pq;renderP()}},true);
-$('#pcats').onclick=function(e){var b=e.target.closest('.chip');if(b){pcat=b.dataset.c;renderP()}};
+$('#plist').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){pcat=b.dataset.c;renderP();$('#main').scrollTop=0}});
 $('#pq').oninput=function(){pq=this.value;renderP()};
 $('#v-partenaires').addEventListener('click',function(e){var c=e.target.closest('[data-p]');if(c)openP(+c.dataset.p)});
 function openP(i){var p=PS[i],tel=(p.tel||'').replace(/[^\d+]/g,''),okm=okMail(p.mail),adr=[p.addr,p.city].filter(Boolean).join(', ');
