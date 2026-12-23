@@ -214,15 +214,65 @@ function openP(i){var p=PS[i],tel=(p.tel||'').replace(/[^\d+]/g,''),okm=okMail(p
   +((p.contact||adr||p.web)?'<div class="who">'+(p.contact?'<b>'+esc(p.contact)+'</b><br>':'')+(p.addr?esc(p.addr)+'<br>':'')+(p.city?esc(p.city)+'<br>':'')+(p.tel?esc(p.tel)+'<br>':'')+(p.mail?esc(p.mail)+'<br>':'')+(p.web?esc(p.web):'')+'</div>':'')
   +'<div class="acts"><a href="tel:'+tel+'" class="'+(tel?'':'off')+'">'+ic.tel+'Appeler</a><a href="'+(okm?'mailto:'+encodeURIComponent(p.mail).replace('%40','@'):'#')+'?subject='+encodeURIComponent('Contact via l\'appli de l\'Avenir Castanéen Rugby')+'" class="'+(okm?'':'off')+'">'+ic.mail+'E-mail</a><a href="#" id="pnav" class="'+(adr?'':'off')+'">'+ic.map+'Itinéraire</a></div>'
   +'<div class="tip"><b>Le réflexe partenaire</b>Dites que vous venez de la part de l\'Avenir Castanéen Rugby !</div>'
-  +'<div class="share"><button class="btn" data-partage="/partenaires/" data-titre="'+esc(p.n+(p.act?' ('+p.act+')':'')+', partenaire de l\'Avenir Castanéen Rugby'+(p.tel?' : '+p.tel:''))+'">Partager la fiche</button></div></div>';
- show('fiche');$('#pnav').onclick=function(e){e.preventDefault();navTo(p.n,adr)};$('#main').scrollTop=0;$('#pback').onclick=function(){go('partenaires')}}
+  +'<div class="pacts"><a href="'+vcardUrl(p)+'" class="pa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M19 8v6M16 11h6"/></svg>Ajouter aux contacts</a><button class="pa" id="pshare1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>Partager la fiche</button></div></div>';
+ show('fiche');$('#pnav').onclick=function(e){e.preventDefault();navTo(p.n,adr)};$('#main').scrollTop=0;$('#pback').onclick=function(){go('partenaires')};$('#pshare1').onclick=function(){ouvrirPartage(p)};history.replaceState(null,'','#p-'+pslug(p))}
+/* Fiche partenaire : contact (.vcf) et partage (image soignée + texte + lien) */
+function pslug(p){return p.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()}
+function vcardUrl(p){var q=new URLSearchParams();[['org',p.n],['nom',p.contact],['tel',p.tel],['mail',okMail(p.mail)?p.mail:''],['rue',p.addr],['ville',p.city],['web',p.web],['act',p.act]].forEach(function(x){if(x[1])q.set(x[0],x[1])});return '/api/vcard?'+q}
+function pTexte(p){return [p.n+(p.act?' – '+p.act:''),p.contact,p.tel?'Tél. '+p.tel:'',okMail(p.mail)?p.mail:'',[p.addr,p.city].filter(Boolean).join(', '),p.web||'','','Partenaire de l\'Avenir Castanéen Rugby 🏉','Dites que vous venez de la part du club !'].filter(function(l,i,a){return l||(i>0&&a[i-1])}).join('\n')}
+function pLien(p){return location.origin+'/appli/#p-'+pslug(p)}
+function chargeImg(src){return new Promise(function(ok){if(!src)return ok(null);var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=src})}
+function lignes(c,t,max){var m=t.split(' '),l=[],cur='';m.forEach(function(w){var e=cur?cur+' '+w:w;if(c.measureText(e).width>max&&cur){l.push(cur);cur=w}else cur=e});if(cur)l.push(cur);return l}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+var PICO={tel:'M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z',mail:'M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM22 6l-10 7L2 6',map:'M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0zM15 10a3 3 0 11-6 0 3 3 0 016 0z',web:'M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20',who:'M16 8a4 4 0 11-8 0 4 4 0 018 0zM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8'};
+function carteP(p){var W=1080,H=1350;
+ return Promise.all([chargeImg(p.logo),chargeImg('img/acr-blanc.webp'),document.fonts?Promise.all([document.fonts.load('80px "Bebas Neue"'),document.fonts.load('700 30px "Source Sans 3"'),document.fonts.load('30px "Source Sans 3"')]).catch(function(){}):0]).then(function(r){
+ var lg=r[0],acr=r[1],cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#B91C1C');g.addColorStop(.5,'#DC2626');g.addColorStop(1,'#7F1D1D');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.save();c.globalAlpha=.07;c.fillStyle='#fff';for(var k=-2;k<9;k++){c.beginPath();c.moveTo(k*180,H);c.lineTo(k*180+90,H);c.lineTo(k*180+90+H*.6,0);c.lineTo(k*180+H*.6,0);c.fill()}c.restore();
+ /* en-tête club */
+ if(acr){var ah=92,aw=acr.width*ah/acr.height;c.drawImage(acr,70,58,aw,ah)}
+ c.fillStyle='#fff';c.textAlign='left';c.font='58px "Bebas Neue"';c.fillText('AVENIR CASTANÉEN RUGBY',acr?70+92*acr.width/acr.height+26:70,112);
+ c.font='600 25px "Source Sans 3"';c.globalAlpha=.85;c.fillText('P A R T E N A I R E   D U   C L U B',acr?70+92*acr.width/acr.height+28:70,146);c.globalAlpha=1;
+ /* carte blanche */
+ var X=60,Y=210,CW=W-120,CH=H-210-150;c.save();c.shadowColor='rgba(40,0,0,.35)';c.shadowBlur=50;c.shadowOffsetY=18;c.fillStyle='#fff';rr(c,X,Y,CW,CH,44);c.fill();c.restore();
+ var y=Y+60,cx=W/2;
+ if(lg){var mw=600,mh=230,s=Math.min(mw/lg.width,mh/lg.height),lw=lg.width*s,lh=lg.height*s;c.drawImage(lg,cx-lw/2,y+(mh-lh)/2,lw,lh);y+=mh+40}
+ else{c.fillStyle='#FBE9E9';c.beginPath();c.arc(cx,y+90,90,0,7);c.fill();c.fillStyle='#DC2626';c.font='90px "Bebas Neue"';c.textAlign='center';c.fillText(p.n.replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase(),cx,y+122);y+=220}
+ c.textAlign='center';c.fillStyle='#1A1414';c.font='84px "Bebas Neue"';var nl=lignes(c,p.n.toUpperCase(),CW-100).slice(0,2);nl.forEach(function(l){c.fillText(l,cx,y+62);y+=80});
+ if(p.act){c.fillStyle='#5A4E4E';c.font='34px "Source Sans 3"';lignes(c,p.act,CW-120).slice(0,2).forEach(function(l){c.fillText(l,cx,y+34);y+=44})}
+ if(p.cat){c.font='700 24px "Source Sans 3"';var tw=c.measureText(p.cat.toUpperCase()).width+44;c.fillStyle='#FBE9E9';rr(c,cx-tw/2,y+14,tw,46,23);c.fill();c.fillStyle='#B91C1C';c.fillText(p.cat.toUpperCase(),cx,y+46);y+=76}
+ y+=18;c.fillStyle='#EFE8E5';c.fillRect(X+70,y,CW-140,3);y+=46;
+ var rows=[['who',p.contact],['tel',p.tel],['mail',okMail(p.mail)?p.mail:''],['map',[p.addr,p.city].filter(Boolean).join(', ')],['web',p.web]].filter(function(x){return x[1]});
+ var free=Y+CH-50-y,rh=Math.min(92,Math.max(70,free/Math.max(rows.length,1)));
+ rows.forEach(function(rw){c.fillStyle='#DC2626';c.beginPath();c.arc(X+110,y+28,30,0,7);c.fill();
+  c.save();c.translate(X+110-15,y+28-15);c.scale(30/24,30/24);c.strokeStyle='#fff';c.lineWidth=2.2;c.lineCap='round';c.lineJoin='round';c.stroke(new Path2D(PICO[rw[0]]));c.restore();
+  c.textAlign='left';c.fillStyle='#1A1414';c.font=(rw[0]=='tel'?'700 40px':rw[0]=='who'?'700 36px':'34px')+' "Source Sans 3"';
+  var ls=lignes(c,rw[1],CW-210).slice(0,2);ls.forEach(function(l,i){c.fillText(l,X+165,y+(ls.length>1?14:40)+i*40)});y+=rh+(ls.length>1?20:0)});
+ /* pied */
+ c.textAlign='center';c.fillStyle='#fff';c.font='700 30px "Source Sans 3"';c.fillText('Dites que vous venez de la part de l\'Avenir Castanéen Rugby !',cx,H-82);
+ c.globalAlpha=.75;c.font='24px "Source Sans 3"';c.fillText('Retrouvez tous nos partenaires dans l\'appli du club',cx,H-44);c.globalAlpha=1;
+ return cv})}
+var PSH=null;
+function ouvrirPartage(p){PSH={p:p,f:null};$('#pshImg').removeAttribute('src');$('#pshare').classList.add('on');$('#pshI').disabled=true;
+ carteP(p).then(function(cv){$('#pshImg').src=cv.toDataURL('image/png');cv.toBlob(function(b){if(PSH&&PSH.p===p){PSH.f=new File([b],'fiche-'+pslug(p)+'.png',{type:'image/png'});$('#pshI').disabled=false}},'image/png')})}
+$('#pshX').onclick=function(){$('#pshare').classList.remove('on')};
+$('#pshare').addEventListener('click',function(e){if(e.target.id=='pshare')this.classList.remove('on')});
+$('#pshI').onclick=function(){if(!PSH||!PSH.f)return;var p=PSH.p,d={files:[PSH.f],title:p.n,text:pTexte(p)+'\n'+pLien(p)};
+ if(navigator.canShare&&navigator.canShare({files:[PSH.f]}))navigator.share(d).catch(function(){});
+ else{var a=document.createElement('a');a.href=$('#pshImg').src;a.download=PSH.f.name;document.body.appendChild(a);a.click();a.remove();toast('Fiche enregistrée','Envoyez-la depuis vos fichiers.')}};
+$('#pshT').onclick=function(){if(!PSH)return;var p=PSH.p,t=pTexte(p);
+ if(navigator.share)navigator.share({title:p.n,text:t,url:pLien(p)}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(t+'\n'+pLien(p)).then(function(){toast('Fiche copiée','Collez-la dans votre message.')})};
+/* Lien direct vers une fiche : /appli/#p-nom-du-partenaire */
+(function(){var m=location.hash.match(/^#p-(.+)$/);if(!m)return;var p=PS.find(function(x){return pslug(x)==m[1]});if(p){go('partenaires');openP(p.i);var sp=$('#splash');if(sp)setTimeout(finSplash,600)}})();
 function navTo(t,a){var q=encodeURIComponent(a);$('#navT').textContent=t;$('#navA').textContent=a;
  $('#nWaze').href='https://waze.com/ul?q='+q+'&navigate=yes';$('#nPlans').href='https://maps.apple.com/?daddr='+q;$('#nGmaps').href='https://www.google.com/maps/dir/?api=1&destination='+q;$('#navs').classList.add('on')}
 $('#navX').onclick=function(){$('#navs').classList.remove('on')};$('#navs').onclick=function(e){if(e.target.id=='navs'||e.target.closest('.navl a'))$('#navs').classList.remove('on')};
 $('#menuStade').onclick=function(){navTo('Stade du Lautard','Complexe sportif du Lautard, 31320 Castanet-Tolosan')};
 /* Navigation */
 function show(v){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id=='v-'+v)})}
-function go(v){show(v);if(v=='partenaires')pq=pq;$('#main').scrollTop=0;document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v==v)})}
+function go(v){show(v);if(/^#p-/.test(location.hash))history.replaceState(null,'',location.pathname);if(v=='partenaires')pq=pq;$('#main').scrollTop=0;document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v==v)})}
 $('#tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.v)};
 /* Message bref en haut de l'écran */
 var pt;function toast(t,b,cb){$('#pushT').textContent=t;$('#pushB').textContent=b;var p=$('#push');p.classList.add('on');p.onclick=function(){p.classList.remove('on');cb&&cb()};clearTimeout(pt);pt=setTimeout(function(){p.classList.remove('on')},4500)}

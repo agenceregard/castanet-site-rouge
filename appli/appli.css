@@ -489,3 +489,14 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   box-shadow:0 -1px 0 var(--line),0 -6px 20px rgba(60,12,12,.05);padding:6px 4px max(8px,env(safe-area-inset-bottom))}
  main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* Fiche partenaire : contact et partage */
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 22px}
+.pacts .pa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;border:0;border-radius:16px;background:#fff;color:var(--ink);box-shadow:var(--sh-low);font:700 14px var(--fb);text-decoration:none;cursor:pointer;padding:12px 6px}
+.pacts .pa svg{width:24px;height:24px;color:var(--red)}
+.pacts .pa:active{transform:scale(.97)}
+#pshare .pshp{color:var(--mut);font-size:14px;margin-top:4px}
+.pshim{margin:14px auto 16px;width:min(62vw,250px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#B91C1C,#7F1D1D);box-shadow:0 10px 30px rgba(60,10,10,.25)}
+.pshim img{width:100%;height:100%;display:block;object-fit:cover}
+.pshim img:not([src]){visibility:hidden}
+.pshb{display:grid;gap:10px}.pshb .btn{width:100%}.pshb .btn:disabled{opacity:.5}
+#pshare .lien{border:0;background:none;color:var(--mut);font:600 15px var(--fb);margin-top:12px;padding:6px 16px;cursor:pointer}
