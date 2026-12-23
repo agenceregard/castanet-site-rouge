@@ -223,7 +223,7 @@ nav.tabs button{font-size:10.5px}
 /* push */
 .push{position:absolute;left:10px;right:10px;top:54px;z-index:60;background:rgba(250,250,250,.97);backdrop-filter:blur(10px);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;text-align:left}
 .push.on{transform:none}
-.push img{width:40px;height:40px;border-radius:10px;background:var(--red);padding:5px;flex:none}
+.push img{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .push b{font-size:14px;color:var(--ink);display:block}
 .push p{font-size:13px;color:var(--txt);line-height:1.3}
 .push small{position:absolute;top:10px;right:14px;color:var(--mut);font-size:11px}
@@ -373,3 +373,6 @@ nav.tabs button:active svg{transform:scale(.88)}
 /* message bref : invisible tant qu'il n'est pas affiché ; page ordinateur : le haut reste accessible sur un petit écran */
 .push:not(.on){visibility:hidden}
 @media (min-width:521px){html,body{height:auto}}
+
+/* Appli ajoutée à l'écran d'accueil : le bandeau rouge passe sous la barre d'état */
+@media (max-width:520px){.top{padding-top:calc(10px + env(safe-area-inset-top))}.push{top:calc(10px + env(safe-area-inset-top))}#splash{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
