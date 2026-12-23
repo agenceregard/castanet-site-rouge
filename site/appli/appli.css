@@ -10,7 +10,7 @@ body{font-family:var(--fb);background:#18181b radial-gradient(circle at 50% 0,#3
 .phone{width:390px;height:844px;border-radius:54px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #333;position:relative;flex:none}
 .phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:50}
 .app{width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--soft);position:relative;display:flex;flex-direction:column}
-@media (max-width:520px){body{padding:0;display:block;background:var(--soft)}.intro{display:none}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.phone:before{display:none}.app{border-radius:0}.status{display:none!important}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){body{padding:0;display:block;background:var(--soft)}.intro{display:none}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.phone:before{display:none}.app{border-radius:0}.status{display:none!important}}
 .status{height:46px;background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:14px;font-weight:700;flex:none}
 .top{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;padding:10px 16px 12px;position:relative;flex:none;border-bottom:3px solid var(--deep)}
 .top img{width:40px;height:40px}
@@ -227,7 +227,7 @@ nav.tabs button{font-size:10.5px}
 .push b{font-size:14px;color:var(--ink);display:block}
 .push p{font-size:13px;color:var(--txt);line-height:1.3}
 .push small{position:absolute;top:10px;right:14px;color:var(--mut);font-size:11px}
-@media (max-width:520px){.push{top:10px}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){.push{top:10px}}
 .sheet{position:absolute;inset:0;z-index:70;background:rgba(0,0,0,.45);display:none;align-items:flex-end}
 .sheet.on{display:flex}
 .sheet .in{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 30px;text-align:center;animation:up .3s}
@@ -372,10 +372,10 @@ nav.tabs button:active svg{transform:scale(.88)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* message bref : invisible tant qu'il n'est pas affiché ; page ordinateur : le haut reste accessible sur un petit écran */
 .push:not(.on){visibility:hidden}
-@media (min-width:521px){html,body{height:auto}}
+@media (min-width:521px) and (pointer:fine) and (display-mode:browser){html,body{height:auto}}
 
 /* Appli ajoutée à l'écran d'accueil : le bandeau rouge passe sous la barre d'état */
-@media (max-width:520px){.top{padding-top:calc(10px + env(safe-area-inset-top))}.push{top:calc(10px + env(safe-area-inset-top))}#splash{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){.top{padding-top:calc(10px + env(safe-area-inset-top))}.push{top:calc(10px + env(safe-area-inset-top))}#splash{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
 .notif{margin:0 16px;background:#fff;border-radius:var(--r-ct,18px);box-shadow:var(--sh-low);padding:18px 16px;text-align:center}.notif p{color:var(--mut);font-size:14px;margin-bottom:12px}.notif.ok .btn{display:none}.notif.ok p{color:#15803D;font-weight:700;margin:0}
 
 /* ===== Rendu « appli native » ===== */
@@ -386,7 +386,7 @@ img{-webkit-user-drag:none}
 main{overscroll-behavior-y:contain}
 .chips{overscroll-behavior-x:contain}
 button,a{touch-action:manipulation}
-@media (max-width:520px){html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}.phone{height:100%}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}.phone{height:100%}}
 /* Choix d'équipe : grille 3 × 2, tout est visible d'un coup */
 #teamsM,#teamsC{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:16px;overflow:visible}
 #teamsM .chip,#teamsC .chip{padding:9px 4px;border-radius:12px;text-align:center;font-size:13px;white-space:nowrap}
@@ -417,7 +417,7 @@ nav.tabs{-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:satura
 @media (max-width:360px){.cls .hd,.cls .rw{grid-template-columns:22px minmax(0,1fr) 20px 36px 32px;padding:0 10px 0 8px}.cls .hd span:nth-child(n+4):nth-child(-n+6),.cls .rw span:nth-child(n+4):nth-child(-n+6){display:none}}
 /* ===== Barre d'onglets flottante (plus de bloc blanc en bas) ===== */
 html,body{background:var(--paper)}
-@media (min-width:521px){body{background:#18181b radial-gradient(circle at 50% 0,#3b0d0d 0,#18181b 60%)}}
+@media (min-width:521px) and (pointer:fine) and (display-mode:browser){body{background:#18181b radial-gradient(circle at 50% 0,#3b0d0d 0,#18181b 60%)}}
 nav.tabs{position:absolute;z-index:20;left:12px;right:12px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));border-radius:30px;padding:6px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 0 0 1px rgba(20,10,10,.06),0 8px 28px rgba(40,10,10,.16)}
 nav.tabs button{border-radius:24px;padding:7px 0 6px;gap:2px;font-size:10.5px}
 nav.tabs button:before{display:none}
@@ -459,7 +459,7 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .ptile .lgs i{width:46px;height:30px;border-radius:8px;margin-right:0;box-shadow:0 0 0 1px rgba(20,10,10,.08);padding:3px}
 .ptile .lgs img{width:100%;height:100%}
 /* Plein écran exact sur iPhone (l'appli ajoutée à l'écran d'accueil calcule mal 100 %) */
-@media (max-width:520px){.phone{position:fixed;top:0;left:0;right:0;width:100%;height:var(--app-h,100%);margin:0}.app{height:100%}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){.phone{position:fixed;top:0;left:0;right:0;width:100%;height:var(--app-h,100%);margin:0}.app{height:100%}}
 /* Matchs : À venir / Résultats / Calendrier */
 .mseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:12px 16px 14px;padding:4px;background:#E9E3DE;border-radius:14px}
 .mseg button{border:0;background:transparent;border-radius:10px;padding:8px 4px;font:700 13.5px var(--fb);color:#5B5254;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
@@ -477,12 +477,12 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .mois:first-child{margin-top:0}
 .nacts{grid-template-columns:repeat(2,1fr)}
 /* Le cadre de la page lui-même doit aussi prendre toute la hauteur, sinon il coupe l'appli (vide de la hauteur de la barre d'état) */
-@media (max-width:520px){html,body{top:0;bottom:auto;height:var(--app-h,100%)!important;min-height:var(--app-h,100%)}}
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){html,body{top:0;bottom:auto;height:var(--app-h,100%)!important;min-height:var(--app-h,100%)}}
 /* iPhone, appli installée : la racine en 100vh force iOS à donner tout l'écran (sinon il manque la hauteur de la barre d'état en bas). */
 @media (display-mode: standalone),(display-mode: fullscreen){html,body{height:100vh!important;min-height:100vh}.phone{height:100%!important}}
 /* Barre d'onglets collée en bas, pleine largeur, comme une appli iPhone : le fond de la page (blanc, rouge pendant le lancement)
    prolonge la barre dans la zone de la barre d'accueil, où iOS ne dessine pas toujours la page. */
-@media (max-width:520px){
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){
  html,body{background:#fff}
  html.spl,html.spl body{background:#7F1D1D}
  nav.tabs{position:absolute;left:0;right:0;bottom:0;border-radius:0;margin:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
@@ -501,7 +501,7 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .pshb{display:grid;gap:10px}.pshb .btn{width:100%}.pshb .btn:disabled{opacity:.5}
 #pshare .lien{border:0;background:none;color:var(--mut);font:600 15px var(--fb);margin-top:12px;padding:6px 16px;cursor:pointer}
 /* Barre d'onglets façon appli native : compacte, icônes au ras de la barre d'accueil, pas de pastille */
-@media (max-width:520px){
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){
  nav.tabs{padding:5px 2px max(4px,calc(env(safe-area-inset-bottom) - 16px));box-shadow:0 -0.5px 0 rgba(0,0,0,.12)}
  nav.tabs button{padding:3px 0;gap:2px;border-radius:0;background:none!important}
  nav.tabs button.on{background:none!important}
@@ -514,3 +514,22 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  html,body{position:static!important;inset:auto!important;top:auto!important;height:100vh!important;min-height:100vh!important;overflow:hidden;overscroll-behavior:none}
  .phone{position:relative!important;top:auto!important;height:100vh!important;margin:0}
 }
+
+/* Tous formats : téléphones (portrait et paysage), tablettes, Android. Sur grand écran, le contenu reste centré et lisible,
+   l'en-tête et la barre d'onglets prennent toute la largeur ; encoches latérales respectées en paysage. */
+@media (max-width:520px),(pointer:coarse),(display-mode:standalone),(display-mode:fullscreen){
+ .top,nav.tabs{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+ main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
+@media (min-width:700px) and (pointer:coarse),(min-width:700px) and (display-mode:standalone){
+ main{padding-left:max(env(safe-area-inset-left),calc((100% - 680px)/2));padding-right:max(env(safe-area-inset-right),calc((100% - 680px)/2))}
+ nav.tabs{justify-content:center}nav.tabs button{flex:0 1 130px}
+ .sheet{align-items:center;justify-content:center}.sheet .in{max-width:520px;border-radius:28px;margin:20px}
+ .push{left:50%;right:auto;width:420px;margin-left:-210px}
+}
+/* Paysage sur téléphone : en-tête plus bas pour laisser la place au contenu */
+@media (orientation:landscape) and (max-height:500px){
+ .top{padding-top:6px!important;padding-bottom:6px!important}
+ #splash .sp-logo{transform:scale(.6)}
+}
+@media (orientation:landscape) and (max-height:500px){nav.tabs button{flex-direction:row;gap:8px;font-size:12px}nav.tabs button svg{width:22px;height:22px}nav.tabs{padding-top:3px}}
