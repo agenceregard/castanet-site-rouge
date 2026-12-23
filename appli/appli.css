@@ -508,3 +508,9 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
  nav.tabs button svg{width:25px;height:25px}
  main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
+/* Appli installée (tous les iPhone) : la racine ne doit PAS être en position fixe, sinon iOS ne voit pas qu'elle fait
+   toute la hauteur de l'écran et laisse une bande vide en bas (hauteur de la barre d'état : 47 px sur iPhone 13). */
+@media (display-mode: standalone),(display-mode: fullscreen){
+ html,body{position:static!important;inset:auto!important;top:auto!important;height:100vh!important;min-height:100vh!important;overflow:hidden;overscroll-behavior:none}
+ .phone{position:relative!important;top:auto!important;height:100vh!important;margin:0}
+}
