@@ -77,9 +77,9 @@ $('#teamsM').onclick=function(e){var b=e.target.closest('.chip');if(b){teamM=b.d
 function renderClass(){chips('#teamsC',teamC);var c=DATA.live[teamC].c||[],fs=finalsOf(teamC),fin=DATA.live[teamC].fige||fs.length>0||qualDone(teamC);
  if(!c.length){$('#classement').innerHTML='<p class="empty">Classement bientôt disponible.</p>';return}
  var h=fin?'<div class="frozen"><b>Classement final</b>Phase de qualification · figé à la fin de la poule'+(fs.length?'<button class="btn" id="seeFin">Voir les phases finales</button>':'')+'</div>':'';
- h+='<div class="tbl"><table><tr><th>#</th><th style="text-align:left">Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Diff</th></tr>';
- c.forEach(function(r){var l=logo(r[1]);h+='<tr class="'+(isUs(r[1])?'me':'')+'"><td>'+r[0]+'</td><td class="n"><span>'+(l.indexOf('<img')==0?l:'<i>'+l+'</i>')+esc(nice(r[1]))+'</span></td><td class="p">'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td><td>'+(r[10]>0?'+':'')+r[10]+'</td></tr>'});
- $('#classement').innerHTML=h+'</table></div><p class="note">'+(fin?'Les phases finales se jouent par élimination directe : ce classement ne bouge plus.':'Classement officiel FFR, mis à jour automatiquement.')+'</p>';
+ h+='<div class="cls"><div class="hd"><span>#</span><span class="t">Équipe</span><span>J</span><span>G</span><span>N</span><span>P</span><span>Diff</span><span class="pt">Pts</span></div>';
+ c.forEach(function(r){var l=logo(r[1]),d=+r[10];h+='<div class="rw'+(isUs(r[1])?' me':'')+'"><span class="rk">'+r[0]+'</span><span class="t">'+(l.indexOf('<img')==0?l:'<i>'+l+'</i>')+'<b>'+esc(nice(r[1]))+'</b></span><span>'+r[4]+'</span><span>'+r[5]+'</span><span>'+r[6]+'</span><span>'+r[7]+'</span><span class="df '+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'+':'')+d+'</span><span class="pt">'+r[3]+'</span></div>'});
+ $('#classement').innerHTML=h+'</div><p class="note">'+(fin?'Les phases finales se jouent par élimination directe : ce classement ne bouge plus.':'Classement officiel FFR, mis à jour automatiquement.')+'</p>';
  if($('#seeFin'))$('#seeFin').onclick=function(){teamM=teamC;renderMatchs();go('matchs')}}
 $('#teamsC').onclick=function(e){var b=e.target.closest('.chip');if(b){teamC=b.dataset.t;renderClass()}};
 
@@ -224,3 +224,6 @@ majFfr();document.addEventListener('visibilitychange',function(){if(!document.hi
   .then(function(r){if(!r.ok)throw new Error('serveur');etat('Notifications activées sur ce téléphone.',1)})
   .catch(function(e){btn.disabled=false;etat(e.message=='refus'?'Notifications refusées. Autorisez-les dans les Réglages du téléphone, rubrique Notifications.':'Activation impossible pour le moment, réessayez.')})};
 })();
+/* Comportement d'appli : pas de zoom au pincement ni de menu au doigt long sur les images */
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('contextmenu',function(e){if(e.target.tagName=='IMG')e.preventDefault()});

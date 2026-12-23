@@ -377,3 +377,41 @@ nav.tabs button:active svg{transform:scale(.88)}
 /* Appli ajoutée à l'écran d'accueil : le bandeau rouge passe sous la barre d'état */
 @media (max-width:520px){.top{padding-top:calc(10px + env(safe-area-inset-top))}.push{top:calc(10px + env(safe-area-inset-top))}#splash{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
 .notif{margin:0 16px;background:#fff;border-radius:var(--r-ct,18px);box-shadow:var(--sh-low);padding:18px 16px;text-align:center}.notif p{color:var(--mut);font-size:14px;margin-bottom:12px}.notif.ok .btn{display:none}.notif.ok p{color:#15803D;font-weight:700;margin:0}
+
+/* ===== Rendu « appli native » ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,textarea,.art .body,.fiche .who{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+main{overscroll-behavior-y:contain}
+.chips{overscroll-behavior-x:contain}
+button,a{touch-action:manipulation}
+@media (max-width:520px){html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}.phone{height:100%}}
+/* Choix d'équipe : grille 3 × 2, tout est visible d'un coup */
+#teamsM,#teamsC{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:16px;overflow:visible}
+#teamsM .chip,#teamsC .chip{padding:9px 4px;border-radius:12px;text-align:center;font-size:13px;white-space:nowrap}
+/* Fondu à droite des listes qui défilent */
+#cats,#pcats{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+/* Classement */
+.cls{margin:0 16px;background:#fff;border-radius:var(--r-ct,18px);box-shadow:var(--sh-low);overflow:hidden;font-variant-numeric:tabular-nums}
+.cls .hd,.cls .rw{display:grid;grid-template-columns:24px minmax(0,1fr) 20px 20px 20px 20px 34px 34px;align-items:center;column-gap:4px;padding:0 12px 0 10px;text-align:center}
+.cls .hd{height:34px;background:#FBF9F8;font:700 10px var(--fb);letter-spacing:1px;text-transform:uppercase;color:#8A7F82}
+.cls .hd .t{text-align:left;padding-left:2px}
+.cls .rw{min-height:54px;border-top:1px solid var(--line,#EEE8E4);font-size:14px;color:#6B6468}
+.cls .rk{font-family:var(--fh);font-size:19px;color:#8A7F82;line-height:1}
+.cls .t{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+.cls .t img,.cls .t i{width:28px;height:28px;object-fit:contain;flex:none}
+.cls .t i{border-radius:50%;background:var(--soft);font:700 9px var(--fb);font-style:normal;display:grid;place-items:center;color:var(--mut)}
+.cls .t b{font-weight:700;font-size:14px;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cls .df{font-size:13px;font-weight:600}.cls .df.up{color:#15803D}.cls .df.dn{color:#B91C1C}
+.cls .pt{font-weight:800;font-size:16px;color:var(--ink);text-align:right}
+.cls .hd .pt{font-size:10px;color:#8A7F82;font-weight:700}
+.cls .rw.me{background:var(--red);color:#FDE2E2;border-top-color:var(--red)}
+.cls .rw.me .rk,.cls .rw.me .t b,.cls .rw.me .pt,.cls .rw.me .df{color:#fff}
+.cls .rw.me .t img{background:#fff;border-radius:50%;padding:2px}
+.cls .rw.me+.rw{border-top-color:transparent}
+/* Retour au toucher */
+.chip:active,.btn:active,.card:active,.pcard:active,.mrow:active,.stade:active,nav.tabs button:active{transform:scale(.97);transition:transform 90ms}
+nav.tabs{-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);background:rgba(255,255,255,.88)}
+.cls{margin-top:12px}#teamsM+*,#teamsC+*{margin-top:4px}
+@media (max-width:360px){.cls .hd,.cls .rw{grid-template-columns:22px minmax(0,1fr) 20px 36px 32px;padding:0 10px 0 8px}.cls .hd span:nth-child(n+4):nth-child(-n+6),.cls .rw span:nth-child(n+4):nth-child(-n+6){display:none}}
