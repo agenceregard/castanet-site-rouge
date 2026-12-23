@@ -1,0 +1,334 @@
+{
+ "version": "2026-12-21",
+ "source": "Compositions 1 et B envoyées par le club le 21/12/2026",
+ "equipes": {
+  "federale-2": [
+   {
+    "nom": "Célian BEAUVAIS",
+    "type": "joueur",
+    "role": "Pilier",
+    "numero": 1
+   },
+   {
+    "nom": "Maxime AVEROUS",
+    "type": "joueur",
+    "role": "Talonneur",
+    "numero": 2
+   },
+   {
+    "nom": "Jules DESMAISON",
+    "type": "joueur",
+    "role": "Pilier",
+    "numero": 3
+   },
+   {
+    "nom": "Paul SIDOBRE",
+    "type": "joueur",
+    "role": "Deuxième ligne",
+    "numero": 4
+   },
+   {
+    "nom": "Matteo CASTEL",
+    "type": "joueur",
+    "role": "Deuxième ligne",
+    "numero": 5
+   },
+   {
+    "nom": "Yoan LAURENS",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 6
+   },
+   {
+    "nom": "Tom ROUSSEL",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 7
+   },
+   {
+    "nom": "Lukas LEITE",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 8
+   },
+   {
+    "nom": "Hugo CALVET",
+    "type": "joueur",
+    "role": "Demi de mêlée",
+    "numero": 9
+   },
+   {
+    "nom": "Luca TIGNERES",
+    "type": "joueur",
+    "role": "Demi d'ouverture",
+    "numero": 10
+   },
+   {
+    "nom": "Arnaud BOUYGUES",
+    "type": "joueur",
+    "role": "Ailier",
+    "numero": 11
+   },
+   {
+    "nom": "Matthias BARDON",
+    "type": "joueur",
+    "role": "Centre",
+    "numero": 12
+   },
+   {
+    "nom": "Antoine PRUNET",
+    "type": "joueur",
+    "role": "Centre",
+    "numero": 13
+   },
+   {
+    "nom": "Remi CALMET",
+    "type": "joueur",
+    "role": "Ailier",
+    "numero": 14
+   },
+   {
+    "nom": "Simon HAMEL",
+    "type": "joueur",
+    "role": "Arrière",
+    "numero": 15
+   },
+   {
+    "nom": "Enzo BELLOC",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 16
+   },
+   {
+    "nom": "Sami MOUNAFEK",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 17
+   },
+   {
+    "nom": "Maxime ANGLES",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 18
+   },
+   {
+    "nom": "Tim MARTIN",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 19
+   },
+   {
+    "nom": "Clément BRAUD",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 20
+   },
+   {
+    "nom": "Juan GATTI",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 21
+   },
+   {
+    "nom": "Baptiste BRUN",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 22
+   },
+   {
+    "nom": "Yannick RICARDO",
+    "type": "staff",
+    "role": "Manager général"
+   },
+   {
+    "nom": "Louis DAVO",
+    "type": "staff",
+    "role": "Entraîneur des trois-quarts"
+   },
+   {
+    "nom": "Mathieu TIGNERES",
+    "type": "staff",
+    "role": "Encadrement"
+   },
+   {
+    "nom": "Mathis CASSAN",
+    "type": "staff",
+    "role": "Préparateur physique"
+   },
+   {
+    "nom": "Paulin ROLLAND",
+    "type": "staff",
+    "role": "Encadrement"
+   },
+   {
+    "nom": "Maxime VIVIN",
+    "type": "staff",
+    "role": "Encadrement"
+   },
+   {
+    "nom": "Eros CALLI",
+    "type": "staff",
+    "role": "Préparateur physique"
+   }
+  ],
+  "federale-2b": [
+   {
+    "nom": "Nathan ALLARD",
+    "type": "joueur",
+    "role": "Pilier",
+    "numero": 1
+   },
+   {
+    "nom": "Clément LIGNEAU",
+    "type": "joueur",
+    "role": "Talonneur",
+    "numero": 2
+   },
+   {
+    "nom": "Gaetan MEAUDRE",
+    "type": "joueur",
+    "role": "Pilier",
+    "numero": 3
+   },
+   {
+    "nom": "Noha SANCHEZ",
+    "type": "joueur",
+    "role": "Deuxième ligne",
+    "numero": 4
+   },
+   {
+    "nom": "Thibaut ALLA",
+    "type": "joueur",
+    "role": "Deuxième ligne",
+    "numero": 5
+   },
+   {
+    "nom": "Baptiste ELISSALDE",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 6
+   },
+   {
+    "nom": "Clément BOUDET",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 7
+   },
+   {
+    "nom": "Yanis MANYA",
+    "type": "joueur",
+    "role": "Troisième ligne",
+    "numero": 8
+   },
+   {
+    "nom": "Jeremy GIRARD",
+    "type": "joueur",
+    "role": "Demi de mêlée",
+    "numero": 9
+   },
+   {
+    "nom": "Raphael BASTIE",
+    "type": "joueur",
+    "role": "Demi d'ouverture",
+    "numero": 10
+   },
+   {
+    "nom": "Quentin HELLEBOIS",
+    "type": "joueur",
+    "role": "Ailier",
+    "numero": 11
+   },
+   {
+    "nom": "Clément LAPORTE",
+    "type": "joueur",
+    "role": "Centre",
+    "numero": 12
+   },
+   {
+    "nom": "Noah TESSAROTTO",
+    "type": "joueur",
+    "role": "Centre",
+    "numero": 13
+   },
+   {
+    "nom": "Ilian LECLERC",
+    "type": "joueur",
+    "role": "Ailier",
+    "numero": 14
+   },
+   {
+    "nom": "John TOWO",
+    "type": "joueur",
+    "role": "Arrière",
+    "numero": 15
+   },
+   {
+    "nom": "Vidian LEPOINT",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 16
+   },
+   {
+    "nom": "Mathéo GONZALVEZ",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 17
+   },
+   {
+    "nom": "Noam LALA",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 18
+   },
+   {
+    "nom": "Raphael SUSINI",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 19
+   },
+   {
+    "nom": "Thomas CARCEL",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 20
+   },
+   {
+    "nom": "Esteban SOLOMAS",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 21
+   },
+   {
+    "nom": "Guillaume MARTY",
+    "type": "joueur",
+    "role": "Joueur",
+    "numero": 22
+   },
+   {
+    "nom": "Adrien BALONAS",
+    "type": "staff",
+    "role": "Entraîneur des avants"
+   },
+   {
+    "nom": "Michael PURET",
+    "type": "staff",
+    "role": "Entraîneur des trois-quarts"
+   },
+   {
+    "nom": "Mathis LEVILLY",
+    "type": "staff",
+    "role": "Encadrement"
+   },
+   {
+    "nom": "Emma DI LULLO",
+    "type": "staff",
+    "role": "Encadrement"
+   },
+   {
+    "nom": "Eros CALLI",
+    "type": "staff",
+    "role": "Préparateur physique"
+   }
+  ]
+ }
+}

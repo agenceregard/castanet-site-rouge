@@ -1,0 +1,211 @@
+/* DATA vient de donnees.js (généré par outils/appli.py) : articles et bottin. */
+var ACR='img/acr.webp';
+/* Données FFR (format de docs/format-donnees-ffr.md) -> format court de l'appli */
+function lireFfr(d){DATA.logos={};DATA.live={};Object.keys(d.equipes).forEach(function(k){var e=d.equipes[k];
+ DATA.live[k]={m:e.matchs.map(function(m){[m.locale,m.visiteuse].forEach(function(t){if(t.logo)DATA.logos[t.nom]=t.logo});
+   return[m.id,m.date.slice(0,16),m.journee.replace(/^Journée /,''),m.locale.nom,'',m.visiteuse.nom,'',m.termine?m.score_l:null,m.termine?m.score_v:null]}),
+  c:e.classement.map(function(r){if(r.logo)DATA.logos[r.nom]=r.logo;return[r.position,r.nom,'',r.pts,r.j,r.g,r.n,r.p,r.pm,r.pc,r.diff,r.bonus]}),fige:e.classement_final}})}
+lireFfr(DATA.ffr);
+var TEAMS=[["federale-2","Fédérale 2"],["federale-2b","Réserve"],["juniors-nationaux","Juniors nat."],["juniors-regionaux","Juniors rég."],["cadets-nationaux","Cadets nat."],["cadets-regionaux","Cadets rég."]];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* Nettoyage du HTML venu de WordPress : balises et liens autorisés seulement */
+var OKTAG={P:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,UL:1,OL:1,LI:1,H2:1,H3:1,H4:1,A:1,BLOCKQUOTE:1};
+function clean(html){var doc=new DOMParser().parseFromString('<div>'+html+'</div>','text/html'),root=doc.body.firstChild;
+ (function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3)return;if(c.nodeType!=1){c.remove();return}
+  if(!OKTAG[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|SVG|MATH|TEMPLATE|LINK|META)$/.test(c.tagName)){c.remove();return}walk(c);c.replaceWith.apply(c,[].slice.call(c.childNodes));return}
+  var href=c.tagName=='A'?c.getAttribute('href'):null;[].slice.call(c.attributes).forEach(function(at){c.removeAttribute(at.name)});
+  if(c.tagName=='A'){if(href&&/^(https?:|mailto:|tel:|\/(?!\/))/i.test(href)){c.setAttribute('href',href);c.setAttribute('target','_blank');c.setAttribute('rel','noopener noreferrer')}else c.removeAttribute('href')}
+  walk(c)})})(root);return root.innerHTML}
+function okMail(m){return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[a-z]{2,}$/.test(m||'')&&!/\.@|@.*\+/.test(m)}
+/* Partage : menu du téléphone, sinon copie du lien */
+document.addEventListener('click',function(e){var t=e.target.closest('[data-partage]');if(!t)return;
+ var url=new URL(t.dataset.partage,location.href).href,titre=t.dataset.titre;
+ if(navigator.share)navigator.share({title:titre,text:titre,url:url}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(titre+' '+url).then(function(){toast('Lien copié','Collez-le dans votre message.')})});
+function isUs(n){return /Avenir Castaneen|Castanet/i.test(n)}
+function nice(n){if(/Avenir Castaneen/i.test(n))return"Avenir Castanéen";if(/Castanet/i.test(n))return"Castanet / St-Orens";return n.replace(/^Ras /,'').replace(/C ACastelsarrasinois/,'CA Castelsarrasinois').replace("Us Quillan Limoux Haute Vallee de L'aude","US Quillan Limoux").replace('Jeunesse Olympique Pradeenne Conflent Canigou','JO Prades Conflent')}
+function logo(n,cls){if(isUs(n))return'<img src="'+ACR+'" alt="">';var l=DATA.logos[n];if(l)return'<img src="'+l+'" alt="">';var ini=nice(n).split(/[\s\/]+/).filter(function(w){return w.length>2}).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();return ini}
+var J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function fdate(s){var d=new Date(s);return J[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' · '+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')}
+/* Phases finales : détectées automatiquement (journée non numérique ou liste f des données FFR) */
+function isFinal(m){return !/^\d+$/.test(String(m[2]))}
+function rlabel(m){return isFinal(m)?String(m[2]):'J'+m[2]}
+function allM(k){var d=DATA.live[k];return d.m.concat(d.f||[])}
+function finalsOf(k){return allM(k).filter(isFinal).sort(function(a,b){return a[1]<b[1]?-1:1})}
+function qualDone(k){var q=DATA.live[k].m.filter(function(m){return !isFinal(m)});return q.length>0&&q.every(function(m){return m[7]!=null||new Date(m[1]).getTime()<Date.now()-14*864e5})}
+function nextOf(k){var now=Date.now(),ms=allM(k).slice().sort(function(a,b){return a[1]<b[1]?-1:1});for(var i=0;i<ms.length;i++)if(new Date(ms[i][1]).getTime()+2*3600e3>now&&ms[i][7]==null)return ms[i];return null}
+/* Prochain match (accueil) */
+var cdTimer;
+function renderNext(){var m=nextOf('federale-2'),el=$('#nextHome');
+ if(!m){var last=allM('federale-2').filter(function(x){return x[7]!=null}).sort(function(a,b){return a[1]<b[1]?-1:1}).pop();if(!last){el.style.display='none';return}
+  el.innerHTML='<div class="k">Dernier match · Fédérale 2 · '+esc(rlabel(last))+'</div><div class="vs"><div class="t"><i>'+logo(last[3])+'</i>'+esc(nice(last[3]))+'</div><div class="c">'+last[7]+'–'+last[8]+'</div><div class="t"><i>'+logo(last[5])+'</i>'+esc(nice(last[5]))+'</div></div><div class="w">Fin de saison · Merci pour votre soutien et rendez-vous la saison prochaine !</div>';el.onclick=function(){go('matchs')};return}
+ el.classList.toggle('pf',isFinal(m));
+ el.innerHTML=(isFinal(m)?'<span class="pfb">Phase finale · '+esc(rlabel(m))+'</span><div class="k">Prochain match · Fédérale 2</div>':'<div class="k">Prochain match · Fédérale 2 · '+esc(rlabel(m))+'</div>')+'<div class="vs"><div class="t"><i>'+logo(m[3])+'</i>'+esc(nice(m[3]))+'</div><div class="c">VS</div><div class="t"><i>'+logo(m[5])+'</i>'+esc(nice(m[5]))+'</div></div><div class="cd" id="cd"></div><div class="w">'+fdate(m[1])+(isUs(m[3])?' · Stade du Lautard':' · À l\'extérieur')+'</div>'+(isUs(m[3])?'<button class="btn" id="goStade" style="margin-top:12px;background:#fff;color:var(--red)">Venir au stade</button>':'');
+ el.onclick=function(e){if(e.target.id=='goStade')return navTo('Stade du Lautard','Complexe sportif du Lautard, 31320 Castanet-Tolosan');go('matchs')};
+ var t=new Date(m[1]).getTime();clearInterval(cdTimer);
+ function tick(){var s=Math.max(0,(t-Date.now())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mn=Math.floor(s%3600/60),sc=Math.floor(s%60);
+  $('#cd').innerHTML=s<=0?'<div style="padding:8px 16px"><b>En cours</b><small>Coup d\'envoi donné</small></div>':[[d,'jours'],[h,'heures'],[mn,'min'],[sc,'sec']].map(function(x){return'<div><b>'+String(x[0]).padStart(2,'0')+'</b><small>'+x[1]+'</small></div>'}).join('')}
+ tick();cdTimer=setInterval(tick,1000)}
+/* Actus */
+var CATS=['Tout'];DATA.posts.forEach(function(p){if(CATS.indexOf(p.cat)<0)CATS.push(p.cat)});var cat='Tout';
+function renderCats(){$('#cats').innerHTML=CATS.map(function(c){return'<button class="chip'+(c==cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')}
+function renderFeed(){var ps=DATA.posts.map(function(p,i){p.i=i;return p}).filter(function(p){return cat=='Tout'||p.cat==cat});
+ if(!ps.length){$('#feed').innerHTML='<p class="empty">Aucune actualité pour le moment.</p>';return}
+ var f=ps[0],h='<div class="sec" style="padding-top:14px"><h2 class="st">Actualités</h2></div><div class="feat" data-i="'+f.i+'"><img src="'+f.img+'" alt=""><div class="o"><span class="tag">'+esc(f.cat)+'</span><h3>'+esc(f.t)+'</h3><small>'+esc(f.d)+'</small></div></div><div class="list">';
+ ps.slice(1).forEach(function(p){h+='<div class="card" data-i="'+p.i+'"><img src="'+p.img+'" alt="" loading="lazy"><div><span class="tag">'+esc(p.cat)+'</span><h4>'+esc(p.t)+'</h4><small>'+esc(p.d)+'</small></div></div>'});
+ $('#feed').innerHTML=h+'</div>'}
+$('#cats').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderCats();renderFeed()};
+$('#feed').onclick=function(e){var c=e.target.closest('[data-i]');if(c)openArt(+c.dataset.i)};
+var prev='actus';
+function openArt(i){var p=DATA.posts[i];
+ $('#v-article').innerHTML='<div class="art-hero"><button class="back" id="artBack" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><img src="'+p.img+'" alt=""></div><article class="art"><span class="tag">'+esc(p.cat)+'</span><h1>'+esc(p.t)+'</h1><div class="meta">'+esc(p.d)+'</div><div class="body">'+clean(p.b)+'</div><div class="share"><button class="btn" data-partage="'+esc(p.u)+'" data-titre="'+esc(p.t)+'">Partager</button><button class="btn ghost" id="artBack2">Toutes les actus</button></div></article>';
+ show('article');$('#main').scrollTop=0;$('#artBack').onclick=$('#artBack2').onclick=function(){go('actus')}}
+/* Matchs */
+var teamM='federale-2',teamC='federale-2';
+function chips(id,cur){$(id).innerHTML=TEAMS.map(function(t){return'<button class="chip'+(t[0]==cur?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')}
+function mrow(m,showRes){var played=m[7]!=null,us=isUs(m[3])?0:1,r='';
+ if(played){var a=us?m[8]:m[7],b=us?m[7]:m[8];r=a>b?'V':a<b?'D':'N'}
+ return'<div class="mrow'+(isFinal(m)?' fin':'')+'"><div class="d">'+esc(rlabel(m))+' · '+fdate(m[1])+'</div><div class="mline"><div class="t"><span class="lg">'+logo(m[3])+'</span>'+esc(nice(m[3]))+'</div><div class="sc'+(played?'':' tbd')+'">'+(played?m[7]+' – '+m[8]:(new Date(m[1])<new Date()?'En attente':'À venir'))+'</div><div class="t"><span class="lg">'+logo(m[5])+'</span>'+esc(nice(m[5]))+'</div></div>'+(played&&showRes?'<span class="res '+r+'">'+{V:'Victoire',N:'Match nul',D:'Défaite'}[r]+'</span>':'')+'</div>'}
+function renderMatchs(){chips('#teamsM',teamM);var fs=finalsOf(teamM),ms=DATA.live[teamM].m.filter(function(m){return !isFinal(m)}).sort(function(a,b){return a[1]<b[1]?-1:1});
+ var played=ms.filter(function(m){return m[7]!=null}).reverse(),todo=ms.filter(function(m){return m[7]==null&&new Date(m[1]).getTime()+2*3600e3>Date.now()});
+ var h='';if(fs.length){h+='<div class="pfhead"><span class="pfb">Phases finales</span></div><div class="rows">'+fs.slice().reverse().map(function(m){return mrow(m,1)}).join('')+'</div><h3 class="sub">Phase de qualification</h3>';todo=[]}if(todo.length)h+='<h3 class="sub" style="margin-top:10px">À venir</h3><div class="rows">'+todo.slice(0,4).map(function(m){return mrow(m)}).join('')+'</div>';
+ h+=(fs.length?'':'<h3 class="sub">Derniers résultats</h3>')+'<div class="rows">'+(played.length?played.slice(0,6).map(function(m){return mrow(m,1)}).join(''):'<p class="empty">Pas encore de résultat.</p>')+'</div><p class="note">Données FFR mises à jour automatiquement toutes les heures.</p>';
+ $('#matchs').innerHTML=h}
+$('#teamsM').onclick=function(e){var b=e.target.closest('.chip');if(b){teamM=b.dataset.t;renderMatchs()}};
+/* Classement */
+function renderClass(){chips('#teamsC',teamC);var c=DATA.live[teamC].c||[],fs=finalsOf(teamC),fin=DATA.live[teamC].fige||fs.length>0||qualDone(teamC);
+ if(!c.length){$('#classement').innerHTML='<p class="empty">Classement bientôt disponible.</p>';return}
+ var h=fin?'<div class="frozen"><b>Classement final</b>Phase de qualification · figé à la fin de la poule'+(fs.length?'<button class="btn" id="seeFin">Voir les phases finales</button>':'')+'</div>':'';
+ h+='<div class="tbl"><table><tr><th>#</th><th style="text-align:left">Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Diff</th></tr>';
+ c.forEach(function(r){var l=logo(r[1]);h+='<tr class="'+(isUs(r[1])?'me':'')+'"><td>'+r[0]+'</td><td class="n"><span>'+(l.indexOf('<img')==0?l:'<i>'+l+'</i>')+esc(nice(r[1]))+'</span></td><td class="p">'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td><td>'+(r[10]>0?'+':'')+r[10]+'</td></tr>'});
+ $('#classement').innerHTML=h+'</table></div><p class="note">'+(fin?'Les phases finales se jouent par élimination directe : ce classement ne bouge plus.':'Classement officiel FFR, mis à jour automatiquement.')+'</p>';
+ if($('#seeFin'))$('#seeFin').onclick=function(){teamM=teamC;renderMatchs();go('matchs')}}
+$('#teamsC').onclick=function(e){var b=e.target.closest('.chip');if(b){teamC=b.dataset.t;renderClass()}};
+
+/* Bottin des partenaires */
+var B=DATA.bottin,PS=B.partners,pcat='Tous',pq='';
+PS.forEach(function(p,i){p.i=i});
+var PC=['Tous'];PS.forEach(function(p){if(PC.indexOf(p.cat)<0)PC.push(p.cat)});
+function norm(s){return(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function town(p){return(p.city||'').replace(/^\d+\s*/,'')}
+function plogo(p,big){if(p.logo)return'<div class="'+(big?'lg2':'plogo')+'"><img src="'+p.logo+'" alt="'+esc(p.n)+'"></div>';return'<div class="'+(big?'lg2':'plogo ini')+'">'+(big?'':esc(p.n.replace(/[^A-Za-z0-9]/g,'').slice(0,3).toUpperCase()))+'</div>'}
+/* Recherche intelligente : besoins du quotidien -> métiers, fautes de frappe tolérées */
+var STOP='je j ai a au aux avec besoin besoins un une des de du d l le la les pour cherche chercher recherche trouver qui quelqu quelque quelqu un mon ma mes sur en dans vers pres proche est il faut veux voudrais voudrait aimerais bon bonne bons meilleur conseil conseiller svp stp et ou ce cet cette chez quel quelle quoi comment faire refaire nouveau nouvelle me m moi nous on y son sa ses leur leurs pas plus tres urgent urgence vite rapide'.split(' ');
+var NEEDS=[
+ [['fuite','eau','robinet','wc','toilette','evier','canalisation','chauffe','ballon','sanitaire','douche','baignoire','plombier','plomberie'],'plomberie debouchage chauffage'],
+ [['bouche','bouchee','debouchage','deboucher','egout','vidange'],'debouchage'],
+ [['toit','toiture','tuile','gouttiere','charpente','couvreur','couverture'],'toiture charpente bois tuiles cuites'],
+ [['chauffage','chaudiere','clim','climatisation','pompe','chaleur','froid','chaud','gaz','radiateur'],'chauffage climatisation gaz energie'],
+ [['electricite','electricien','panneau','solaire','photovoltaique','energie'],'electricite photovoltaique energie'],
+ [['peinture','peintre','facade','mur','tapisserie'],'peintres batiment'],
+ [['construire','construction','travaux','renovation','renover','agrandissement','extension','maconnerie','macon','chantier','batiment'],'batiment btp travaux renovation'],
+ [['route','goudron','enrobe','terrassement','voirie','tp'],'travaux publics routiers'],
+ [['fenetre','porte','volet','pergola','store','veranda','menuiserie','vitre','vitrage'],'menuiseries pergolas volets vitrage'],
+ [['cuisine','dressing','salle','bain','placard','agencement','meuble','deco','decoration','interieur','architecte'],'cuisines agencement interieur'],
+ [['isolation','combles','thermique','dpe','diagnostic'],'thermiques isolation'],
+ [['terrain','bornage','geometre','cadastre'],'geometres'],
+ [['jardin','haie','tonte','pelouse','arbre','elagage','paysagiste','espaces','verts'],'espaces verts jardin motoculture'],
+ [['tondeuse','motoculture','debroussailleuse','tronconneuse'],'motoculture'],
+ [['voiture','auto','automobile','garage','garagiste','mecano','mecanique','mecanicien','revision','vidange','pneu','controle','ct','carrosserie','concession'],'automobile garage controle technique concession'],
+ [['pare','brise','parebrise'],'vitrage automobile'],
+ [['permis','conduite','conduire','code'],'ecole conduite'],
+ [['banque','compte','pret','credit','emprunt','immobilier','financement','finance','argent'],'banque credits courtier finance'],
+ [['assurance','assurer','assureur','mutuelle','sinistre'],'assurance'],
+ [['comptable','comptabilite','bilan','expert','fiscalite'],'expertise comptable'],
+ [['maison','acheter','vendre','vente','achat','louer','location','appartement','logement','immo','agence','syndic','estimation'],'immobilier'],
+ [['manger','resto','restaurant','dejeuner','diner','repas','bar','tapas','pizza','burger','boire','cafe','apero'],'restauration restaurant'],
+ [['courses','supermarche','magasin','epicerie','alimentation','superette'],'supermarche superette'],
+ [['viande','boucher','boucherie','charcuterie'],'boucherie'],
+ [['pain','boulangerie','patisserie','gateau'],'mareti boulangerie'],
+ [['vin','vins','cave','alcool','cadeau'],'vins'],
+ [['lunette','lunettes','vue','opticien','optique','lentille'],'opticien optique'],
+ [['audition','oreille','appareil','auditif','sourd','entendre'],'audioprothesiste audition'],
+ [['sante','soin','recuperation','cryo','cryotherapie','blessure'],'sante cryotherapie'],
+ [['sport','muscu','musculation','salle','fitness','coach','entrainement','training'],'sport salle training equipement sportif'],
+ [['maillot','equipement','chaussure','crampon','ballon','tenue'],'equipement sportif intersport'],
+ [['dormir','hotel','nuit','chambre','hebergement'],'hotel'],
+ [['fete','mariage','seminaire','reception','evenement','soiree','salle'],'reception evenementiel'],
+ [['imprimer','impression','flyer','affiche','carte','visite','photocopie','imprimerie'],'imprimerie impression'],
+ [['pub','publicite','communication','logo','site','internet','web','reseaux','sociaux','marketing','instagram','facebook'],'communication marketing digital'],
+ [['photo','photographe','video','film','drone','podcast'],'photographe film drone'],
+ [['panneau','enseigne','signaletique','marquage'],'signaletique'],
+ [['emploi','travail','job','interim','recrutement','recruter','embauche','cdi','cdd','rh','salarie'],'interim ressources humaines recrutement'],
+ [['avocat','juridique','droit','licenciement','prudhommes','contrat'],'avocats droit'],
+ [['papier','papiers','administratif','secretariat','courrier','impots'],'gestion administrative secretariat'],
+ [['menage','nettoyage','proprete','repassage','domicile','aide','garde','enfant'],'proprete domicile'],
+ [['pressing','linge','vetement','teinturerie'],'pressing'],
+ [['bus','car','autocar','voyage','transport','deplacement'],'autocars voyages transport'],
+ [['camion','livraison','affretement','transporteur'],'affretement transport'],
+ [['ordinateur','informatique','serveur','stockage','reseau','cloud','it'],'informatique infrastructures'],
+ [['alarme','securite','camera','surveillance','cambriolage'],'alarme videosurveillance'],
+ [['electromenager','frigo','lave','linge','literie','matelas','lit','tele','television'],'electromenager literie'],
+ [['mobilier','collectivite','mairie','ecole'],'mobilier collectivites']
+];
+function stem(w){return w.length>4?w.replace(/(ement|ements|eur|eurs|euse|euses)$/,'').replace(/[sx]$/,''):w.replace(/s$/,'')}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var d=[],i,j;for(i=0;i<=a.length;i++)d[i]=[i];for(j=0;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+function near(t,w,strict){if(w==t)return 3;if(t.length>=3&&w.indexOf(t)==0)return 2;if(w.length>=4&&t.indexOf(w)==0)return 2;var cp=0;while(cp<t.length&&cp<w.length&&t[cp]==w[cp])cp++;if(cp>=7)return 2;var st=stem(t),sw=stem(w);if(st.length>=4&&st==sw)return 2;if(!strict&&t.length>=4){var L=lev(t,w);if(L<=(t.length>=7?2:1))return 1}return 0}
+PS.forEach(function(p){p.words=norm([p.n,p.cat,p.act,town(p),p.contact].join(' ')).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>1})});
+var TOWNS=[];PS.forEach(function(p){var t=norm(town(p));if(t&&TOWNS.indexOf(t)<0)TOWNS.push(t)});
+function smart(q){var toks=norm(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(t){return t&&STOP.indexOf(t)<0});
+ if(!toks.length)return null;
+ var groups=[],themes=[],twn=null;
+ toks.forEach(function(t){
+  var tw=TOWNS.filter(function(x){return x.split(/[\s-]+/).some(function(w){return near(t,w)>=2})});
+  if(tw.length&&t.length>=4){twn=t;return}
+  var g=[t],hitN=NEEDS.filter(function(n){return n[0].some(function(k){return near(t,k)>=2})});
+  if(!hitN.length&&t.length>=5)hitN=NEEDS.filter(function(n){return n[0].some(function(k){return lev(t,k)<=1})});
+  hitN.forEach(function(n){g=g.concat(n[1].split(' '));if(themes.indexOf(n[1].split(' ')[0])<0)themes.push(n[1].split(' ')[0])});
+  groups.push(g)});
+ var res=PS.map(function(p){var s=0,hit=0;
+  groups.forEach(function(g,gi){var best=0;g.forEach(function(k,ki){p.words.forEach(function(w){var v=ki==0?near(k,w)*1.5:near(k,w,1)*(ki==1?1.3:1);if(v>best)best=v})});if(best>0){hit++;s+=best*(1+0.15*(groups.length-gi))}});
+  if(twn){var tb=norm(town(p)).split(/[\s-]+/).some(function(w){return near(twn,w)>=2});if(groups.length&&!hit)return null;if(tb)s+=2;else if(!groups.length)return null}
+  else if(!hit)return null;
+  return{p:p,s:s+hit*3}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
+ return{list:res.map(function(r){return r.p}),themes:themes,town:twn}}
+var SUG=["Une fuite d'eau","Refaire ma toiture","Un resto à Castanet","Assurer ma voiture","Trouver un job","Des lunettes"];
+function renderP(){
+ $('#pcats').innerHTML=PC.map(function(c){return'<button class="chip'+(c==pcat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+ var q=pq.trim(),r=q?smart(q):null,ls=r?r.list:PS.slice();
+ ls=ls.filter(function(p){return pcat=='Tous'||p.cat==pcat});
+ $('#pmaj').innerHTML=(pcat=='Tous'&&!q)?'<h3 class="sub">Partenaires majeurs</h3><div class="majors">'+PS.filter(function(p){return p.maj&&p.logo}).map(function(p){return'<div data-p="'+p.i+'"><img src="'+p.logo+'" alt="'+esc(p.n)+'"></div>'}).join('')+'</div>':'';
+ var hint='';if(r&&(r.themes.length||r.town))hint='<span class="hint">On cherche : '+esc(r.themes.join(', ')+(r.town?(r.themes.length?' · ':'')+'autour de '+town({city:PS.find(function(p){return norm(town(p)).indexOf(r.town.slice(0,4))>=0})?.city||r.town}):''))+'</span>';
+ $('#pcount').innerHTML=hint+ls.length+' partenaire'+(ls.length>1?'s':'')+(q||pcat!='Tous'?' trouvé'+(ls.length>1?'s':''):'');
+ var h='',last='';
+ if(q){h='<div class="plist" style="margin-top:12px">';ls.forEach(function(p){h+=pcard(p)});h+='</div>'}
+ else{ls.forEach(function(p){if(p.cat!=last){if(last)h+='</div>';h+='<h4 class="pcat">'+esc(p.cat)+'</h4><div class="plist">';last=p.cat}h+=pcard(p)});if(last)h+='</div>'}
+ $('#plist').innerHTML=ls.length?h:'<p class="empty">Aucun partenaire ne correspond. Essayez avec d\'autres mots, par exemple « garage » ou « banque ».</p>'}
+function pcard(p){return'<div class="pcard" data-p="'+p.i+'">'+plogo(p)+'<div><b>'+esc(p.n)+'</b><small>'+esc(p.act||p.cat)+(town(p)?' · '+esc(town(p)):'')+'</small>'+(p.maj?'<span class="mj">Partenaire majeur</span>':'')+'</div></div>'}
+$('#pmaj').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b){e.stopPropagation();pq=b.dataset.s;$('#pq').value=pq;renderP()}},true);
+$('#pcats').onclick=function(e){var b=e.target.closest('.chip');if(b){pcat=b.dataset.c;renderP()}};
+$('#pq').oninput=function(){pq=this.value;renderP()};
+$('#v-partenaires').addEventListener('click',function(e){var c=e.target.closest('[data-p]');if(c)openP(+c.dataset.p)});
+function openP(i){var p=PS[i],tel=(p.tel||'').replace(/[^\d+]/g,''),okm=okMail(p.mail),adr=[p.addr,p.city].filter(Boolean).join(', ');
+ var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+adr);
+ var ic={tel:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>',mail:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',map:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'};
+ $('#v-fiche').innerHTML='<div class="fiche"><button class="bk" id="pback">‹ Tous les partenaires</button>'+plogo(p,1)+'<h1>'+esc(p.n)+'</h1><span class="tag">'+esc(p.cat)+'</span>'+(p.act?'<p class="act">'+esc(p.act)+'</p>':'')+(p.txt?'<div class="txt">'+p.txt.split('\n').map(function(l){var k=l.indexOf(' : ');return '<p>'+(k>0?'<b>'+esc(l.slice(0,k))+'</b> : '+esc(l.slice(k+3)):esc(l))+'</p>'}).join('')+'</div>':'')
+  +((p.contact||adr||p.web)?'<div class="who">'+(p.contact?'<b>'+esc(p.contact)+'</b><br>':'')+(p.addr?esc(p.addr)+'<br>':'')+(p.city?esc(p.city)+'<br>':'')+(p.tel?esc(p.tel)+'<br>':'')+(p.mail?esc(p.mail)+'<br>':'')+(p.web?esc(p.web):'')+'</div>':'')
+  +'<div class="acts"><a href="tel:'+tel+'" class="'+(tel?'':'off')+'">'+ic.tel+'Appeler</a><a href="'+(okm?'mailto:'+encodeURIComponent(p.mail).replace('%40','@'):'#')+'?subject='+encodeURIComponent('Contact via l\'appli de l\'Avenir Castanéen Rugby')+'" class="'+(okm?'':'off')+'">'+ic.mail+'E-mail</a><a href="#" id="pnav" class="'+(adr?'':'off')+'">'+ic.map+'Itinéraire</a></div>'
+  +'<div class="tip"><b>Le réflexe partenaire</b>Dites que vous venez de la part de l\'Avenir Castanéen Rugby !</div>'
+  +'<div class="share"><button class="btn" data-partage="/partenaires/" data-titre="'+esc(p.n+(p.act?' ('+p.act+')':'')+', partenaire de l\'Avenir Castanéen Rugby'+(p.tel?' : '+p.tel:''))+'">Partager la fiche</button></div></div>';
+ show('fiche');$('#pnav').onclick=function(e){e.preventDefault();navTo(p.n,adr)};$('#main').scrollTop=0;$('#pback').onclick=function(){go('partenaires')}}
+function navTo(t,a){var q=encodeURIComponent(a);$('#navT').textContent=t;$('#navA').textContent=a;
+ $('#nWaze').href='https://waze.com/ul?q='+q+'&navigate=yes';$('#nPlans').href='https://maps.apple.com/?daddr='+q;$('#nGmaps').href='https://www.google.com/maps/dir/?api=1&destination='+q;$('#navs').classList.add('on')}
+$('#navX').onclick=function(){$('#navs').classList.remove('on')};$('#navs').onclick=function(e){if(e.target.id=='navs'||e.target.closest('.navl a'))$('#navs').classList.remove('on')};
+$('#menuStade').onclick=function(){navTo('Stade du Lautard','Complexe sportif du Lautard, 31320 Castanet-Tolosan')};
+/* Navigation */
+function show(v){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id=='v-'+v)})}
+function go(v){show(v);if(v=='partenaires')pq=pq;$('#main').scrollTop=0;document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v==v)})}
+$('#tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.v)};
+/* Message bref en haut de l'écran */
+var pt;function toast(t,b,cb){$('#pushT').textContent=t;$('#pushB').textContent=b;var p=$('#push');p.classList.add('on');p.onclick=function(){p.classList.remove('on');cb&&cb()};clearTimeout(pt);pt=setTimeout(function(){p.classList.remove('on')},4500)}
+function clock(){var d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}clock();setInterval(clock,30000);
+$('#splash').onclick=function(){this.classList.add('out')};
+window.addEventListener('load',function(){setTimeout(function(){$('#splash').classList.add('out')},2600)});
+function rendreFfr(){renderNext();renderMatchs();renderClass()}
+rendreFfr();renderCats();renderFeed();renderP();
+/* Données FFR du moment : à l'ouverture, puis au retour dans l'appli */
+var luA=0;
+function majFfr(){if(Date.now()-luA<5*60e3)return;luA=Date.now();
+ fetch('/api/ffr').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){lireFfr(d);rendreFfr()}).catch(function(){luA=0})}
+majFfr();document.addEventListener('visibilitychange',function(){if(!document.hidden)majFfr()});

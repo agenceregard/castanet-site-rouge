@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un instant | Avenir Castanéen Rugby</title>
+<style>#acr-load{cursor:default}</style>
+</head>
+<body>
+{{animation}}
+<script>
+(function () {
+	// Affichée à la place d'une page en panne : on retente toutes les 5 secondes, puis de moins en moins souvent
+	var el = document.getElementById('acr-load'), attente = 5000;
+	el.classList.add('on'); el.removeAttribute('aria-hidden');
+	el.querySelector('p').textContent = 'Le site rencontre un souci momentané. La page va se recharger toute seule.';
+	(function essayer() {
+		setTimeout(function () {
+			fetch(location.href, { cache: 'no-store' }).then(function (r) { if (r.ok) location.reload(); else essayer(); }, essayer);
+			attente = Math.min(attente * 1.5, 60000);
+		}, attente);
+	})();
+})();
+</script>
+</body>
+</html>

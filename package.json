@@ -1,0 +1,16 @@
+{
+	"name": "avenir-castaneen",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"test": "node --test \"worker/tests/*.test.js\"",
+		"deploy": "wrangler deploy"
+	},
+	"devDependencies": {
+		"wrangler": "^4.176.2"
+	},
+	"engines": {
+		"node": ">=22.15"
+	}
+}
